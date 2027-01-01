@@ -208,6 +208,10 @@ internal static class ProgressPanel
             {
                 Plugin.StartFromPanel();
             }
+            else if (localX >= width - 430 && localX <= width - 250 && localY >= 84 && localY <= 112)
+            {
+                Plugin.RefreshScoutsFromPanel();
+            }
             else if (localX >= width - 418 && localX <= width - 390 && localY >= 132 && localY <= height - 78)
             {
                 NudgeScroll(localY < height / 2 ? -96 : 96);
@@ -476,6 +480,9 @@ internal static class ProgressPanel
                 SelectObject(hdc, font);
             }
 
+            var canRefresh = !Plugin.Runner.IsRunning && !Plugin.Runner.IsReadingScouts;
+            DrawButton(hdc, scoutLeft, 84, scoutLeft + 170, 112, "Refresh scouts", canRefresh);
+
             SetTextColor(hdc, 0x00D8C71B);
             Draw(hdc, "SCOUT", scoutLeft, 118);
             Draw(hdc, "JCA", scoutLeft + PanelLayout.ScoutJcaOffset, 118);
@@ -484,7 +491,7 @@ internal static class ProgressPanel
             if (scouts.Count == 0)
             {
                 SetTextColor(hdc, 0x00B0B0B0);
-                Draw(hdc, Plugin.Runner.IsReadingScouts ? "Reading scouts..." : "No scouts found", scoutLeft, scoutY);
+                Draw(hdc, Plugin.Runner.IsReadingScouts ? "Reading scouts..." : "Press Refresh scouts", scoutLeft, scoutY);
             }
             else
             {

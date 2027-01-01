@@ -31,7 +31,7 @@ internal static class SquadMenu
             return false;
         }
 
-        if (IsHeaderSquadTab(text) || TextRules.IsIgnoredLabel(text))
+        if (TextRules.IsIgnoredLabel(text))
         {
             return false;
         }
@@ -47,7 +47,14 @@ internal static class SquadMenu
             return false;
         }
 
-        if (itemY < reportY - 24f || itemY > reportY + 340f)
+        // The squad submenu sits just beside Get Team Report. Club-page table
+        // names such as Sunderland sit much farther right and lower.
+        if (itemX > reportRight + 280f)
+        {
+            return false;
+        }
+
+        if (itemY < reportY - 24f || itemY > reportY + 160f)
         {
             return false;
         }

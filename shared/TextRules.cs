@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Fm27LeagueTeamReports;
 
@@ -63,6 +64,7 @@ internal static class TextRules
         }
 
         var trimmed = StripMarkup(text).Trim();
+        trimmed = StringSuffix.Replace(trimmed, string.Empty).Trim();
         var builder = new StringBuilder(trimmed.Length);
         var pendingSpace = false;
         foreach (var ch in trimmed)
@@ -179,6 +181,9 @@ internal static class TextRules
             folded.Contains("estimated value", StringComparison.Ordinal) ||
             folded.Contains("youth coaching", StringComparison.Ordinal) ||
             folded.Contains("coaching", StringComparison.Ordinal) ||
+            folded.Contains("stadium", StringComparison.Ordinal) ||
+            folded.Contains("facilit", StringComparison.Ordinal) ||
+            folded.Contains("corporate", StringComparison.Ordinal) ||
             value.Contains("job", StringComparison.OrdinalIgnoreCase) ||
             value.Contains(':') ||
             value.StartsWith("Navigation", StringComparison.OrdinalIgnoreCase) ||
@@ -262,4 +267,6 @@ internal static class TextRules
     {
         return value.Count(ch => ch == '/' || ch == '-' || ch == '.') >= 2 && value.Any(char.IsDigit);
     }
+
+    private static readonly Regex StringSuffix = new(@"\s+-\s+string#\d+\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 }

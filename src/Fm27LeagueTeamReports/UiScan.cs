@@ -752,7 +752,7 @@ internal static class UiScan
                 }
             }
 
-            if (!exists)
+            if (!exists && TextRules.IsLikelyScoutName(person.Text))
             {
                 rows.Add(new ScoutRow(person.Text, jca, jpa));
             }

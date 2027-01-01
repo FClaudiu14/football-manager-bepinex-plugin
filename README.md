@@ -4,15 +4,15 @@ BepInEx plugin for Football Manager 27 on Windows. Open a league, click the smal
 
 Normally you right-click each club, pick **Get Team Report**, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
 
-**Current release: 1.0.16**
+**Current release: 1.0.17**
 
 ## Download
 
-1. Open the [1.0.16 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.16).
-2. Download **Fm27LeagueTeamReports-1.0.16.zip**.
+1. Open the [1.0.17 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.17).
+2. Download **Fm27LeagueTeamReports-1.0.17.zip**.
 3. Unzip it. You should see a folder named `Fm27LeagueTeamReports`.
 
-You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.16.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.16.zip).
+You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.17.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.17.zip).
 
 The latest download is always on the [Releases](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases) page.
 
@@ -41,10 +41,12 @@ The latest download is always on the [Releases](https://github.com/FClaudiu14/fo
 
 1. Open the league overview or league table, the screen that lists the clubs.
 2. Click the small report icon in the top bar, just right of the gear. The icon appears only while a league page is open.
-3. A panel lists every club in that league. Your own club is marked skipped. The helper reads the scouts by itself. It first tries the live game data. If that is not safe, it opens Club, Staff, Recruitment Team, scrolls until every scout is found, then returns to the league. You do not press Start for that.
-4. Pick one scout, then press **Start** once.
-5. While the helper is working, the panel hides so it cannot cover a menu. Press `F8` to cancel.
-6. Click Close, the icon again, or press `F8`, to cancel.
+3. A panel lists every club in that league. Your own club is marked skipped. The saved scout list is shown. Opening the panel does not visit Recruitment Team.
+4. If the scout list is empty or out of date, press **Refresh scouts**. The helper opens Club, Staff, Recruitment Team, scrolls until every scout is found, saves that list, then returns to the league.
+5. Pick one scout, then press **Start** once.
+6. While the helper is working, the panel hides so it cannot cover a menu. Press `F8` to cancel.
+7. Click Close, the icon again, or press `F8`, to cancel.
+8. If you stop and press Start again, clubs whose squad reports all finished are skipped until Football Manager is fully closed.
 
 If the icon does not appear, stay on the league screen and press `F8`.
 
@@ -66,6 +68,7 @@ The plugin follows the same menus you already use. A game patch or a different s
 
 Short notes for each version. Full notes are in [CHANGELOG.md](CHANGELOG.md).
 
+- **1.0.17** — Shows the saved scout list, adds Refresh scouts, keeps club progress, and skips finished clubs until the game is closed.
 - **1.0.16** — Clicks the Recruitment Team list before scrolling, and confirms the Scout Team popup with Yes.
 - **1.0.15** — Scrolls Recruitment Team from the center of the screen, and clicks Get Team Report so the squad submenu opens.
 - **1.0.14** — Ignores club-page labels after the right-click, hides the panel while clicking, and scrolls Recruitment Team until every scout is found.

@@ -54,6 +54,7 @@ internal sealed class ReportRunner
     private readonly List<ClubPlan> _clubs = new();
     private readonly List<ScoutRow> _scouts = new();
     private readonly HashSet<string> _textsBeforeScoutList = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, ClubPlan> _sessionProgress = new(StringComparer.OrdinalIgnoreCase);
 
     private Step _step = Step.Idle;
     private float _stepStarted;
@@ -78,6 +79,10 @@ internal sealed class ReportRunner
     public ReportRunner(PluginConfig config)
     {
         _config = config;
+        foreach (var scout in ScoutCache.Load())
+        {
+            _cachedScouts.Add(scout);
+        }
     }
 
     public bool IsRunning => _step is not Step.Idle and not Step.Finished and not Step.Failed;
@@ -100,6 +105,7 @@ internal sealed class ReportRunner
             return;
         }
 
+        RememberVisibleProgress();
         _clubs.Clear();
         _clubIndex = 0;
         _squadIndex = 0;
@@ -111,6 +117,7 @@ internal sealed class ReportRunner
         foreach (var club in clubs)
         {
             var plan = new ClubPlan(club);
+            RestoreSessionProgress(plan);
             if (_config.SkipOwnClub.Value && HumanClub.Matches(club, _managedClub))
             {
                 plan.Skipped = true;
@@ -126,23 +133,23 @@ internal sealed class ReportRunner
         }
 
         RestoreCachedScouts();
+        _readingScouts = false;
+        _step = Step.Idle;
         if (_scouts.Count > 0)
         {
-            _readingScouts = false;
-            _step = Step.Idle;
             _status = "Pick a scout, then press Start.";
             Plugin.Log.LogInfo("Using the saved scout list. Pick a scout, then press Start.");
             return;
         }
 
-        var live = StaffLiveRead.TryRead();
-        if (live.Count > 0)
+        _status = "Press Refresh scouts to read the scout list.";
+        Plugin.Log.LogInfo(_status);
+    }
+
+    public void RefreshScouts()
+    {
+        if (IsRunning)
         {
-            _scouts.AddRange(live);
-            RememberScouts();
-            _readingScouts = false;
-            _step = Step.Idle;
-            _status = "Pick a scout, then press Start.";
             return;
         }
 
@@ -164,8 +171,7 @@ internal sealed class ReportRunner
 
         if (_scouts.Count == 0)
         {
-            _resumeStartAfterScouts = !string.IsNullOrWhiteSpace(_chosenScout);
-            BeginScoutRead("The scout list is missing. Reading it now...");
+            _status = "Press Refresh scouts, then pick a scout.";
             return;
         }
 
@@ -182,12 +188,18 @@ internal sealed class ReportRunner
         _readingScouts = false;
         foreach (var club in _clubs)
         {
-            club.Done = 0;
-            club.Squads.Clear();
             if (_config.SkipOwnClub.Value && HumanClub.Matches(club.Name, _managedClub))
             {
                 club.Skipped = true;
             }
+
+            if (IsFinished(club))
+            {
+                continue;
+            }
+
+            club.Done = 0;
+            club.Squads.Clear();
         }
 
         SetStep(Step.OpenClub, "Starting the team reports.");
@@ -529,7 +541,7 @@ internal sealed class ReportRunner
                 }
             }
 
-            if (!exists)
+            if (!exists && TextRules.IsLikelyScoutName(scout.Name))
             {
                 _scouts.Add(scout);
             }
@@ -567,7 +579,15 @@ internal sealed class ReportRunner
     {
         while (_clubIndex < _clubs.Count && ShouldSkip(_clubs[_clubIndex]))
         {
-            MarkSkipped(_clubs[_clubIndex].Name);
+            if (_clubs[_clubIndex].Skipped || (_config.SkipOwnClub.Value && HumanClub.Matches(_clubs[_clubIndex].Name, _managedClub)))
+            {
+                MarkSkipped(_clubs[_clubIndex].Name);
+            }
+            else
+            {
+                Plugin.Log.LogInfo("Skipping " + _clubs[_clubIndex].Name + ": squad reports already finished.");
+            }
+
             _clubIndex++;
         }
 
@@ -759,6 +779,7 @@ internal sealed class ReportRunner
         var club = _clubs[_clubIndex];
         club.Squads.Clear();
         club.Squads.AddRange(found);
+        RememberClub(club);
         Plugin.Log.LogInfo($"{_currentClub} squads: {string.Join(", ", club.Squads)}");
         SetStep(Step.RequestSquad, $"{_currentClub}: {club.Squads.Count} squads.");
     }
@@ -849,6 +870,7 @@ internal sealed class ReportRunner
         }
 
         _clubs[_clubIndex].Done = _squadIndex + 1;
+        RememberClub(_clubs[_clubIndex]);
         Plugin.Log.LogInfo($"Requested {_currentSquad} with {_chosenScout}.");
         _hidPopupAgain = false;
         SetStep(Step.ConfirmReport, "Confirming the team report...");
@@ -870,7 +892,7 @@ internal sealed class ReportRunner
         var hide = UiScan.FindHidePopupAgain();
         if (hide != null && !_hidPopupAgain)
         {
-            UiClick.LeftClick(hide);
+            UiClick.LeftClickCheckbox(hide);
             _hidPopupAgain = true;
             PauseClick();
             return;
@@ -895,6 +917,7 @@ internal sealed class ReportRunner
         _squadIndex++;
         if (_squadIndex >= _clubs[_clubIndex].Squads.Count)
         {
+            RememberClub(_clubs[_clubIndex]);
             SetStep(Step.ReturnToLeague, $"Finished {_currentClub}.");
             return;
         }
@@ -999,7 +1022,49 @@ internal sealed class ReportRunner
 
     private bool ShouldSkip(ClubPlan club)
     {
-        return club.Skipped || (_config.SkipOwnClub.Value && HumanClub.Matches(club.Name, _managedClub));
+        return club.Skipped ||
+               IsFinished(club) ||
+               (_config.SkipOwnClub.Value && HumanClub.Matches(club.Name, _managedClub));
+    }
+
+    private static bool IsFinished(ClubPlan club)
+    {
+        return club.Squads.Count > 0 && club.Done >= club.Squads.Count;
+    }
+
+    private void RememberClub(ClubPlan club)
+    {
+        var copy = new ClubPlan(club.Name)
+        {
+            Done = club.Done,
+            Skipped = club.Skipped
+        };
+        copy.Squads.AddRange(club.Squads);
+        _sessionProgress[club.Name] = copy;
+    }
+
+    private void RememberVisibleProgress()
+    {
+        foreach (var club in _clubs)
+        {
+            if (club.Squads.Count > 0 || club.Done > 0)
+            {
+                RememberClub(club);
+            }
+        }
+    }
+
+    private void RestoreSessionProgress(ClubPlan plan)
+    {
+        if (!_sessionProgress.TryGetValue(plan.Name, out var saved))
+        {
+            return;
+        }
+
+        plan.Done = saved.Done;
+        plan.Skipped = saved.Skipped || plan.Skipped;
+        plan.Squads.Clear();
+        plan.Squads.AddRange(saved.Squads);
     }
 
     private void MarkSkipped(string clubName)
@@ -1073,7 +1138,10 @@ internal sealed class ReportRunner
         _scouts.Clear();
         foreach (var scout in _cachedScouts)
         {
-            _scouts.Add(scout);
+            if (TextRules.IsLikelyScoutName(scout.Name))
+            {
+                _scouts.Add(scout);
+            }
         }
     }
 
@@ -1087,8 +1155,13 @@ internal sealed class ReportRunner
         _cachedScouts.Clear();
         foreach (var scout in _scouts)
         {
-            _cachedScouts.Add(scout);
+            if (TextRules.IsLikelyScoutName(scout.Name))
+            {
+                _cachedScouts.Add(scout);
+            }
         }
+
+        ScoutCache.Save(_cachedScouts);
     }
 
     private List<string> ReadScoutNames()

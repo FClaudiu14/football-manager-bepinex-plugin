@@ -29,10 +29,12 @@ You play as a manager, open a league, and normally have to right-click each club
 
 1. Open the league overview or league table, the screen that lists the clubs.
 2. Click the small report icon in the top bar, just right of the gear. The icon appears only while a league page is open.
-3. A panel lists every club in that league. Your own club is marked skipped. The helper reads the scouts by itself. It first tries the live game data. If that is not safe, it opens Club, Staff, Recruitment Team, scrolls until every scout is found, then returns to the league. You do not press Start for that.
-4. Pick one scout, then press Start once.
-5. While the helper is working, the panel hides so it cannot cover a menu. Press F8 to cancel.
-6. Click Close, the icon again, or press F8, to cancel.
+3. A panel lists every club in that league. Your own club is marked skipped. The saved scout list is shown. Opening the panel does not visit Recruitment Team.
+4. If the scout list is empty or out of date, press Refresh scouts. The helper opens Club, Staff, Recruitment Team, scrolls until every scout is found, saves that list, then returns to the league.
+5. Pick one scout, then press Start once.
+6. While the helper is working, the panel hides so it cannot cover a menu. Press F8 to cancel.
+7. Click Close, the icon again, or press F8, to cancel.
+8. If you stop and press Start again, clubs whose squad reports all finished are skipped until Football Manager is fully closed.
 
 If the icon does not appear, stay on the league screen and press `F8`.
 
@@ -50,4 +52,4 @@ Those two files show what the plugin could see on screen.
 
 The first version follows the same menus you already use. A game patch or a different skin can move those menus, and then the helper may need a small update.
 
-Current release: 1.0.16.
+Current release: 1.0.17.

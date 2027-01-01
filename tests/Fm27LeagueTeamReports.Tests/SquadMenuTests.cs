@@ -27,5 +27,8 @@ public class SquadMenuTests
         Assert.False(SquadMenu.IsSubmenuSquad("Sunderland", 500, 250, 90, 277, 235, 136, "Spurs"));
         Assert.True(SquadMenu.IsSubmenuSquad("Tottenham Hotspur", 430, 235, 140, 277, 235, 136, "Spurs", "Tottenham Hotspur"));
         Assert.False(SquadMenu.IsSubmenuSquad("Premier League", 430, 174, 109, 277, 235, 136, "Spurs", "Tottenham Hotspur"));
+        Assert.True(SquadMenu.IsSubmenuSquad("Under 21s", 430, 174, 90, 280, 150, 120, "Sunderland"));
+        Assert.False(SquadMenu.IsSubmenuSquad("Sunderland", 1199, 556, 60, 345, 250, 136, "Sunderland"));
+        Assert.True(SquadMenu.IsSubmenuSquad("Sunderland", 542, 250, 90, 345, 250, 136, "Sunderland"));
     }
 }

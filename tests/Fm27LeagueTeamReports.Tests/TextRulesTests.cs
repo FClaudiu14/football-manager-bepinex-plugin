@@ -10,6 +10,8 @@ public class TextRulesTests
     {
         Assert.Equal("Premier League", TextRules.Normalize("<color=\"#FFFFFF\"><link=\"0\"><style=\"Embed\">Premier League</style></link></color>"));
         Assert.Equal("Ipswich", TextRules.Normalize("<link=\"0\"><style=\"Norml\">Ipswich</style></link>"));
+        Assert.Equal("Tottenham Hotspur", TextRules.Normalize("Tottenham Hotspur - string#2"));
+        Assert.True(TextRules.SameName("Tottenham Hotspur Under 21s - string#2", "Tottenham Hotspur Under 21s"));
     }
 
     [Fact]
@@ -56,6 +58,8 @@ public class TextRulesTests
         Assert.False(TextRules.IsLikelyScoutName("Average Age"));
         Assert.False(TextRules.IsLikelyScoutName("Estimated Value"));
         Assert.False(TextRules.IsLikelyScoutName("Youth Coaching"));
+        Assert.False(TextRules.IsLikelyScoutName("AFC Telford Stadium"));
+        Assert.False(TextRules.IsLikelyScoutName("Corporate Facilities"));
     }
 
     [Fact]

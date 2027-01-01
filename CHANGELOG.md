@@ -2,6 +2,16 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.0.17
+
+- Opening the panel shows the saved scout list. It does not visit Recruitment Team by itself.
+- Refresh scouts reads the scout list, including the scroll, and saves it until the next Refresh scouts.
+- Squad clicks stay on the Get Team Report submenu. A club name in the league table is not treated as a squad.
+- The panel keeps each club's squad count, such as 3/3, after the reports finish.
+- The Scout Team popup is confirmed by clicking the checkbox to the left of Do not show this message again, then Yes.
+- Clubs whose squad reports all finished are skipped if Start is pressed again, until Football Manager is fully closed.
+- Stadium and facilities labels are not treated as scout names. Menu names that end with string#2 are cleaned before a squad is chosen.
+
 ## 1.0.16
 
 - Recruitment Team is clicked in the center of the screen, then scrolled with the mouse wheel until no new scouts appear.

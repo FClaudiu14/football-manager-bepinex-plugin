@@ -16,6 +16,29 @@ internal static class UiClick
         return Click(node, rightButton: false);
     }
 
+    public static bool LeftClickCheckbox(UiNode node)
+    {
+        if (node?.Panel == null || !TryClientPoint(node.Panel, new Vector2(node.Bound.x - 18f, node.Bound.center.y), out var clientX, out var clientY))
+        {
+            return node != null && LeftClick(node);
+        }
+
+        if (!Win32.TryClientToScreen(clientX, clientY, Screen.width, Screen.height, out var x, out var y))
+        {
+            return LeftClick(node);
+        }
+
+        if (!Win32.IsGameVisible())
+        {
+            Plugin.Log.LogWarning("The Football Manager window is not available, so the click was skipped.");
+            return false;
+        }
+
+        Plugin.Log.LogInfo($"Left click checkbox beside '{node.Text}' at {x},{y}.");
+        Win32.LeftClick(x, y);
+        return true;
+    }
+
     public static bool LeftClickArrow(UiNode node)
     {
         if (node?.Panel == null || !TryClientPoint(node.Panel, new Vector2(node.Bound.xMax - 8f, node.Bound.center.y), out var clientX, out var clientY))
