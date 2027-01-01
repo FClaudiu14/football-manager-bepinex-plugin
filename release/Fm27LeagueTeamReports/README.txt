@@ -27,9 +27,10 @@ You play as a manager, open a league, and normally have to right-click each club
 
 1. Open the league overview or league table, the screen that lists the clubs.
 2. Click the small report icon in the top bar, just left of the settings icons. The icon appears only while a league page is open.
-3. A large panel lists the clubs and their squads. Pick one scout, then press Start.
-4. Leave the game focused and do not click around while it runs. The panel shows progress such as 0/3, 1/3, 2/3, 3/3.
-5. Click the icon again, or press F8, to cancel.
+3. A large panel lists every club in that league. Your own club is marked skipped. The helper then opens one other club long enough to read your scouts, and returns to the league.
+4. Pick one scout, then press Start.
+5. Leave the game focused and do not click around while it runs. The panel shows progress such as 0/3, 1/3, 2/3, 3/3. Scroll the club list if a long league does not all fit.
+6. Click the icon again, or press F8, to cancel.
 
 If the icon does not appear, stay on the league screen and press `F8`.
 
@@ -45,4 +46,4 @@ Those two files show what the plugin could see on screen.
 
 The first version follows the same menus you already use. A game patch or a different skin can move those menus, and then the helper may need a small update.
 
-Current release: 1.0.9.
+Current release: 1.0.10.

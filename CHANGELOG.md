@@ -2,6 +2,15 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.0.10
+
+- The panel lists every club from the league table, and the list can scroll if the clubs do not all fit.
+- Your own club is read first and skipped at once. A missing Get Team Report no longer skips the next clubs.
+- Clicks go to the Football Manager window. A point outside that window is refused.
+- The helper opens each club, then right-clicks the club name. Squad rows come from the Get Team Report menu, not from the league table.
+- Scout names come from the real scout list. Footer shortcuts such as Navigation: Back are ignored.
+- The icon opens the panel only. Start begins the report run after you pick a scout.
+
 ## 1.0.9
 
 - Clicks now use the same top-left screen position as the club name, so a found club can be opened.

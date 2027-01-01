@@ -497,6 +497,126 @@ internal static class UiScan
         return result;
     }
 
+    public static string? FindManagedClub()
+    {
+        return HumanClub.Read(CollectLeagueClubs());
+    }
+
+    public static bool MenuLooksLikeOwnClub(string clubName)
+    {
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen)
+            {
+                continue;
+            }
+
+            if (TextRules.SameName(node.Text, "Hold Team Meeting"))
+            {
+                return true;
+            }
+
+            if (TextRules.SameName(node.Text, clubName + " Overview") || TextRules.SameName(node.Text, clubName + " Squad"))
+            {
+                if (FindByText("Get Team Report") == null)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public static bool ClubMenuOpen(string clubName)
+    {
+        return FindByText("Get Team Report") != null ||
+               FindByText("Hold Team Meeting") != null ||
+               FindByText("In-Game Editor") != null ||
+               FindByText(clubName + " Overview") != null;
+    }
+
+    public static UiNode? FindSquadMenuItem(string squadName, UiNode? report)
+    {
+        UiNode? best = null;
+        foreach (var node in FindMenuItems())
+        {
+            if (!TextRules.SameName(node.Text, squadName))
+            {
+                continue;
+            }
+
+            if (report != null && node.Bound.x + 8f < report.Bound.x)
+            {
+                continue;
+            }
+
+            if (best == null || node.Bound.x > best.Bound.x)
+            {
+                best = node;
+            }
+        }
+
+        return best;
+    }
+
+    public static List<string> CollectTeamScouts()
+    {
+        var nodes = CollectTextNodes();
+        var names = new List<string>();
+        foreach (var role in nodes)
+        {
+            if (!role.OnScreen || !TextRules.IsScoutRole(role.Text))
+            {
+                continue;
+            }
+
+            UiNode? person = null;
+            foreach (var node in nodes)
+            {
+                if (!node.OnScreen || Math.Abs(node.Bound.y - role.Bound.y) > 12f)
+                {
+                    continue;
+                }
+
+                if (node.Bound.x >= role.Bound.x - 4f)
+                {
+                    continue;
+                }
+
+                if (!TextRules.IsLikelyScoutName(node.Text) || !node.Text.Contains(' '))
+                {
+                    continue;
+                }
+
+                if (person == null || node.Bound.x > person.Bound.x)
+                {
+                    person = node;
+                }
+            }
+
+            if (person != null)
+            {
+                var exists = false;
+                foreach (var seen in names)
+                {
+                    if (TextRules.SameName(seen, person.Text))
+                    {
+                        exists = true;
+                        break;
+                    }
+                }
+
+                if (!exists)
+                {
+                    names.Add(person.Text);
+                }
+            }
+        }
+
+        return names;
+    }
+
     public static UiNode? FindLeagueClub(string clubName)
     {
         foreach (var node in CollectLeagueClubNodes())
@@ -630,7 +750,7 @@ internal static class UiScan
                 continue;
             }
 
-            if (node.Text.Length == 0)
+            if (node.Text.Length == 0 || string.Equals(node.Name, "desc", StringComparison.OrdinalIgnoreCase))
             {
                 continue;
             }
@@ -650,7 +770,7 @@ internal static class UiScan
 
         _lastVisited++;
 
-        var text = ReadText(element);
+        var text = string.Equals(SafeName(element), "desc", StringComparison.OrdinalIgnoreCase) ? "" : ReadText(element);
         if (!string.IsNullOrWhiteSpace(text))
         {
             Rect bound;
@@ -776,18 +896,6 @@ internal static class UiScan
             {
                 // Try the next text field.
             }
-        }
-
-        try
-        {
-            if (!string.IsNullOrWhiteSpace(element.tooltip))
-            {
-                return element.tooltip;
-            }
-        }
-        catch (Exception)
-        {
-            // Ignore unreadable tooltips.
         }
 
         return string.Empty;

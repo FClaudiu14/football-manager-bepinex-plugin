@@ -4,15 +4,15 @@ BepInEx plugin for Football Manager 27 on Windows. Open a league, click the smal
 
 Normally you right-click each club, pick **Get Team Report**, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
 
-**Current release: 1.0.9**
+**Current release: 1.0.10**
 
 ## Download
 
-1. Open the [1.0.9 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.9).
-2. Download **Fm27LeagueTeamReports-1.0.9.zip**.
+1. Open the [1.0.10 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.10).
+2. Download **Fm27LeagueTeamReports-1.0.10.zip**.
 3. Unzip it. You should see a folder named `Fm27LeagueTeamReports`.
 
-You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.9.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.9.zip).
+You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.10.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.10.zip).
 
 The latest download is always on the [Releases](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases) page.
 
@@ -39,9 +39,10 @@ The latest download is always on the [Releases](https://github.com/FClaudiu14/fo
 
 1. Open the league overview or league table, the screen that lists the clubs.
 2. Click the small report icon in the top bar, just left of the settings icons. The icon appears only while a league page is open.
-3. A large panel lists the clubs and their squads. Pick one scout, then press **Start**.
-4. Leave the game focused and do not click around while it runs. The panel shows progress such as 0/3, 1/3, 2/3, 3/3.
-5. Click the icon again, or press `F8`, to cancel.
+3. A large panel lists every club in that league. Your own club is marked skipped. The helper then opens one other club long enough to read your scouts, and returns to the league.
+4. Pick one scout, then press **Start**.
+5. Leave the game focused and do not click around while it runs. The panel shows progress such as 0/3, 1/3, 2/3, 3/3. Scroll the club list if a long league does not all fit.
+6. Click the icon again, or press `F8`, to cancel.
 
 If the icon does not appear, stay on the league screen and press `F8`.
 
@@ -61,6 +62,7 @@ The plugin follows the same menus you already use. A game patch or a different s
 
 Short notes for each version. Full notes are in [CHANGELOG.md](CHANGELOG.md).
 
+- **1.0.10** — Shows every club, skips your own club at once, and reads scouts from the real scout list.
 - **1.0.9** — Fixes club clicks that landed too low, and adds the report panel with scout choice and live progress.
 - **1.0.8** — Small top-bar icon, shown only on a league page. Reads the clubs actually shown in that league table.
 - **1.0.7** — Walks the league screen in a way this FM27 build supports, so the league page can be recognised and the button can appear.

@@ -15,8 +15,7 @@ internal static class TextRules
         "declare interest in job", "in-game editor", "continue", "search", "messages",
         "portal", "squad", "tactics", "recruitment", "training", "club", "competitions",
         "pos", "p", "w", "d", "l", "pts", "gd", "gf", "ga", "form", "club", "team",
-        "played", "points", "home", "away", "first team", "reserves", "under 20s",
-        "under 18s", "under 21s", "main stadium", "used capacity", "surface",
+        "played", "points", "home", "away", "main stadium", "used capacity", "surface",
         "stadium condition", "pitch dimensions", "year built", "season ticket holders",
         "average season ticket price", "average ticket price", "key people", "veterans",
         "league history", "nickname", "region", "nation", "division", "professional status",
@@ -163,7 +162,11 @@ internal static class TextRules
 
         // Scout rows are person names. A single token is allowed, but menu verbs are not.
         if (value.Contains("report", StringComparison.OrdinalIgnoreCase) ||
-            value.Contains("job", StringComparison.OrdinalIgnoreCase))
+            value.Contains("job", StringComparison.OrdinalIgnoreCase) ||
+            value.Contains(':') ||
+            value.StartsWith("Navigation", StringComparison.OrdinalIgnoreCase) ||
+            value.StartsWith("Jump to", StringComparison.OrdinalIgnoreCase) ||
+            value.StartsWith("Go To", StringComparison.OrdinalIgnoreCase))
         {
             return false;
         }
@@ -174,6 +177,24 @@ internal static class TextRules
     public static bool IsLikelySquadName(string? text, string? clubName)
     {
         var value = Normalize(text);
+        var folded = Fold(value);
+        if (folded.EndsWith(" overview", StringComparison.Ordinal) ||
+            folded.EndsWith(" squad", StringComparison.Ordinal) ||
+            folded.Contains("hold team meeting", StringComparison.Ordinal) ||
+            folded.Contains("in-game editor", StringComparison.Ordinal))
+        {
+            return false;
+        }
+        if (folded is "first team" or "reserves" or "reserve team" or "b team" or "under 23s" or "under 21s" or "under 20s" or "under 19s" or "under 18s" or "under 17s" or "under 16s")
+        {
+            return true;
+        }
+
+        if (folded.StartsWith("under ", StringComparison.Ordinal) && folded.EndsWith("s", StringComparison.Ordinal))
+        {
+            return true;
+        }
+
         if (!IsLikelyClubName(value) && !ContainsName(value, clubName))
         {
             return false;
@@ -190,6 +211,12 @@ internal static class TextRules
         }
 
         return ContainsName(value, clubName) || Fold(clubName).Contains(Fold(value), StringComparison.Ordinal);
+    }
+
+    public static bool IsScoutRole(string? text)
+    {
+        var folded = Fold(text);
+        return folded is "scout" or "chief scout" or "first team scout" or "youth scout" or "recruitment analyst";
     }
 
     public static bool LooksLikeLeagueTableHeader(IEnumerable<string> labels)

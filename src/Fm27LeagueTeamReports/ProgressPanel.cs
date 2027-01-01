@@ -19,6 +19,9 @@ internal static class ProgressPanel
     private const uint WsExTransparent = 0x00000020;
     private const uint WmPaint = 0x000F;
     private const uint WmEraseBkgnd = 0x0014;
+    private const uint WmMouseWheel = 0x020A;
+    private const int VkPrior = 0x21;
+    private const int VkNext = 0x22;
     private const int GwlExStyle = -20;
     private const string ClassName = "Fm27TeamReportsPanel";
 
@@ -80,14 +83,13 @@ internal static class ProgressPanel
             return;
         }
 
-        var width = Math.Min(1180, Math.Max(860, client.Right - client.Left - 160));
-        var height = Math.Min(760, Math.Max(560, client.Bottom - client.Top - 140));
-        var x = origin.X + Math.Max(20, ((client.Right - client.Left) - width) / 2);
-        var y = origin.Y + Math.Max(40, ((client.Bottom - client.Top) - height) / 2);
+        var width = Math.Max(900, client.Right - client.Left - 48);
+        var height = Math.Max(640, client.Bottom - client.Top - 96);
+        var x = origin.X + Math.Max(16, ((client.Right - client.Left) - width) / 2);
+        var y = origin.Y + 72;
         _panelRect = new Rect { Left = x, Top = y, Right = x + width, Bottom = y + height };
 
-        var discovering = Plugin.Runner.IsDiscovering;
-        SetClickThrough(discovering || Plugin.Runner.IsRunning);
+        SetClickThrough(Plugin.Runner.IsReadingScouts || Plugin.Runner.IsRunning);
         SetWindowPos(_panel, new IntPtr(-1), x, y, width, height, SwpNoActivate | SwpShowWindow);
         ShowWindow(_panel, SwShowNoActivate);
 
@@ -98,6 +100,7 @@ internal static class ProgressPanel
             InvalidateRect(_panel, IntPtr.Zero, true);
         }
 
+        PollScrollKeys();
         if (!_clickThrough)
         {
             HandleClick();
@@ -165,6 +168,10 @@ internal static class ProgressPanel
             else if (localY >= height - 58 && localY <= height - 22 && localX >= width - 150 && localX <= width - 28)
             {
                 Plugin.StartFromPanel();
+            }
+            else if (localX >= width - 340 && localX <= width - 316 && localY >= 136 && localY <= height - 78)
+            {
+                NudgeScroll(localY < height / 2 ? -96 : 96);
             }
             else
             {
@@ -258,7 +265,52 @@ internal static class ProgressPanel
             return IntPtr.Zero;
         }
 
+        if (message == WmMouseWheel)
+        {
+            var delta = (short)((wParam.ToInt64() >> 16) & 0xFFFF);
+            NudgeScroll(delta > 0 ? -48 : 48);
+            return IntPtr.Zero;
+        }
+
         return DefWindowProc(hwnd, message, wParam, lParam);
+    }
+
+    private static void PollScrollKeys()
+    {
+        if (Win32.IsKeyDown(VkPrior))
+        {
+            NudgeScroll(-48);
+        }
+        else if (Win32.IsKeyDown(VkNext))
+        {
+            NudgeScroll(48);
+        }
+    }
+
+    private static void NudgeScroll(int delta)
+    {
+        var next = Math.Max(0, _scroll + delta);
+        if (next == _scroll)
+        {
+            return;
+        }
+
+        _scroll = next;
+        _paintKey = "";
+        if (_panel != IntPtr.Zero)
+        {
+            InvalidateRect(_panel, IntPtr.Zero, true);
+        }
+    }
+
+    private static int ClubRowHeight(ClubPlan club)
+    {
+        if (club.Skipped || club.Squads.Count == 0)
+        {
+            return 36;
+        }
+
+        return 28 + club.Squads.Count * 20;
     }
 
     private static void Paint(IntPtr hwnd)
@@ -280,9 +332,11 @@ internal static class ProgressPanel
             inner.Bottom -= 1;
             Frame(hdc, rect, 0x00C4C42E);
 
+            var font = EnsureFont();
+            var oldFont = font != IntPtr.Zero ? SelectObject(hdc, font) : IntPtr.Zero;
             SetBkMode(hdc, 1);
             SetTextColor(hdc, 0x00C4C42E);
-            Draw(hdc, "TEAM REPORTS", 24, 18);
+            Draw(hdc, "TEAM REPORTS", 28, 22);
             SetTextColor(hdc, 0x00E8E8E8);
             Draw(hdc, "Pick a scout, then press Start. Progress updates as each squad is requested.", 24, 46);
             SetTextColor(hdc, 0x00B0B0B0);
@@ -310,44 +364,49 @@ internal static class ProgressPanel
             }
 
             SetTextColor(hdc, 0x00C4C42E);
-            Draw(hdc, "CLUBS", 24, 96);
-            var y = 124 - _scroll;
-            foreach (var club in Plugin.Runner.Clubs)
+            Draw(hdc, "CLUBS", 28, 108);
+            var columnWidth = Math.Max(280, (rect.Right - 360) / 2);
+            var clubs = Plugin.Runner.Clubs;
+            var rows = (clubs.Count + 1) / 2;
+            var contentHeight = 0;
+            for (var row = 0; row < rows; row++)
             {
-                if (y > 110 && y < rect.Bottom - 80)
+                var left = ClubRowHeight(clubs[row * 2]);
+                var right = row * 2 + 1 < clubs.Count ? ClubRowHeight(clubs[row * 2 + 1]) : 0;
+                contentHeight += Math.Max(left, right);
+            }
+
+            var viewTop = 136;
+            var viewBottom = rect.Bottom - 78;
+            var maxScroll = Math.Max(0, contentHeight - (viewBottom - viewTop));
+            if (_scroll > maxScroll)
+            {
+                _scroll = maxScroll;
+            }
+
+            var yCursor = viewTop - _scroll;
+            for (var row = 0; row < rows; row++)
+            {
+                var leftClub = clubs[row * 2];
+                var rightClub = row * 2 + 1 < clubs.Count ? clubs[row * 2 + 1] : null;
+                var rowHeight = Math.Max(ClubRowHeight(leftClub), rightClub == null ? 0 : ClubRowHeight(rightClub));
+                PaintClub(hdc, leftClub, 28, yCursor, viewTop, viewBottom);
+                if (rightClub != null)
                 {
-                    SetTextColor(hdc, 0x00E8E8E8);
-                    var total = Math.Max(club.Squads.Count, 0);
-                    Draw(hdc, club.Name + "    " + club.Done + "/" + total, 24, y);
+                    PaintClub(hdc, rightClub, 28 + columnWidth, yCursor, viewTop, viewBottom);
                 }
 
-                y += 22;
-                if (club.Squads.Count == 0)
-                {
-                    if (y > 110 && y < rect.Bottom - 80)
-                    {
-                        SetTextColor(hdc, 0x00888888);
-                        Draw(hdc, "Squads will appear here", 44, y);
-                    }
+                yCursor += rowHeight;
+            }
 
-                    y += 20;
-                }
-                else
-                {
-                    for (var i = 0; i < club.Squads.Count; i++)
-                    {
-                        if (y > 110 && y < rect.Bottom - 80)
-                        {
-                            var done = i < club.Done ? club.Done : club.Done;
-                            SetTextColor(hdc, i < club.Done ? 0x00C4C42E : 0x00C8C8C8);
-                            Draw(hdc, club.Squads[i] + "    " + club.Done + "/" + club.Squads.Count, 44, y);
-                        }
-
-                        y += 20;
-                    }
-                }
-
-                y += 8;
+            if (maxScroll > 0)
+            {
+                var track = new Rect { Left = rect.Right - 332, Top = viewTop, Right = rect.Right - 324, Bottom = viewBottom };
+                Fill(hdc, track, 0x00241C18);
+                var thumbHeight = Math.Max(28, (viewBottom - viewTop) * (viewBottom - viewTop) / Math.Max(1, contentHeight));
+                var thumbTop = viewTop + (maxScroll == 0 ? 0 : _scroll * (viewBottom - viewTop - thumbHeight) / maxScroll);
+                var thumb = new Rect { Left = track.Left, Top = thumbTop, Right = track.Right, Bottom = thumbTop + thumbHeight };
+                Fill(hdc, thumb, 0x00C4C42E);
             }
 
             var start = new Rect { Left = rect.Right - 150, Top = rect.Bottom - 58, Right = rect.Right - 28, Bottom = rect.Bottom - 22 };
@@ -357,11 +416,54 @@ internal static class ProgressPanel
             Draw(hdc, "Start", start.Left + 42, start.Top + 8);
             SetTextColor(hdc, 0x00E8E8E8);
             Draw(hdc, "X", rect.Right - 34, 18);
+            if (oldFont != IntPtr.Zero)
+            {
+                SelectObject(hdc, oldFont);
+            }
         }
         finally
         {
             EndPaint(hwnd, ref paint);
         }
+    }
+
+    private static void PaintClub(IntPtr hdc, ClubPlan club, int x, int y, int viewTop, int viewBottom)
+    {
+        if (y + ClubRowHeight(club) < viewTop || y > viewBottom)
+        {
+            return;
+        }
+
+        var total = club.Squads.Count;
+        SetTextColor(hdc, club.Skipped ? 0x00888888 : 0x00E8E8E8);
+        var label = club.Skipped
+            ? club.Name + "    skipped, your club"
+            : club.Name + "    " + club.Done + "/" + total;
+        Draw(hdc, label, x, y);
+        if (club.Squads.Count == 0 && !club.Skipped)
+        {
+            SetTextColor(hdc, 0x00888888);
+            Draw(hdc, "Squads appear when this club is opened", x + 16, y + 18);
+            return;
+        }
+
+        for (var i = 0; i < club.Squads.Count; i++)
+        {
+            SetTextColor(hdc, i < club.Done ? 0x00C4C42E : 0x00C8C8C8);
+            Draw(hdc, club.Squads[i] + "    " + club.Done + "/" + club.Squads.Count, x + 16, y + 20 + i * 20);
+        }
+    }
+
+    private static IntPtr _font;
+
+    private static IntPtr EnsureFont()
+    {
+        if (_font == IntPtr.Zero)
+        {
+            _font = CreateFont(18, 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, "Segoe UI");
+        }
+
+        return _font;
     }
 
     private static void Fill(IntPtr hdc, Rect rect, int color)
@@ -519,6 +621,9 @@ internal static class ProgressPanel
 
     [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
     private static extern bool TextOut(IntPtr hdc, int x, int y, string lpString, int c);
+
+    [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr CreateFont(int height, int width, int escapement, int orientation, int weight, uint italic, uint underline, uint strikeOut, uint charSet, uint outputPrecision, uint clipPrecision, uint quality, uint pitchAndFamily, string face);
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
     private static extern IntPtr GetModuleHandle(string? lpModuleName);

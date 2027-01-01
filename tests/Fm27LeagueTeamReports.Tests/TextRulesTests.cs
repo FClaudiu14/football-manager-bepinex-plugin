@@ -31,7 +31,21 @@ public class TextRulesTests
     {
         Assert.True(TextRules.IsLikelySquadName("Club Atlético Tucumán Reserves", "Club Atlético Tucumán"));
         Assert.True(TextRules.IsLikelySquadName("Club Atlético Tucumán Under 20s", "Club Atlético Tucumán"));
+        Assert.True(TextRules.IsLikelySquadName("First Team", "Club Atlético Tucumán"));
+        Assert.True(TextRules.IsLikelySquadName("Under 21s", "Club Atlético Tucumán"));
         Assert.False(TextRules.IsLikelySquadName("Get Team Report", "Club Atlético Tucumán"));
+        Assert.False(TextRules.IsLikelySquadName("Sunderland Overview", "Sunderland"));
+        Assert.False(TextRules.IsLikelySquadName("Sunderland Squad", "Sunderland"));
+        Assert.False(TextRules.IsLikelySquadName("AFC Telford United Squad", "AFC Telford"));
+    }
+
+    [Fact]
+    public void ScoutName_RejectsNavigationLabels()
+    {
+        Assert.False(TextRules.IsLikelyScoutName("Navigation: Back"));
+        Assert.False(TextRules.IsLikelyScoutName("Jump to Bookmarks"));
+        Assert.False(TextRules.IsLikelyScoutName("Go To: FM Menu"));
+        Assert.True(TextRules.IsLikelyScoutName("Nick Theslof"));
     }
 
     [Fact]

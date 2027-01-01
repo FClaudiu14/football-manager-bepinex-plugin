@@ -71,7 +71,12 @@ internal static class Win32
     {
         screenX = 0;
         screenY = 0;
-        var hwnd = GetForegroundWindow();
+        var hwnd = NativeButton.GameWindow;
+        if (hwnd == IntPtr.Zero)
+        {
+            hwnd = GetForegroundWindow();
+        }
+
         if (hwnd == IntPtr.Zero || !GetClientRect(hwnd, out var rect) || rect.Width <= 0 || rect.Height <= 0)
         {
             return false;
@@ -87,6 +92,12 @@ internal static class Win32
         var scaledY = screenHeight > 0 ? clientY * rect.Height / screenHeight : clientY;
         screenX = origin.X + scaledX;
         screenY = origin.Y + scaledY;
+        if (scaledX < 0 || scaledY < 0 || scaledX > rect.Width || scaledY > rect.Height)
+        {
+            Plugin.Log.LogWarning($"Click point {screenX},{screenY} is outside the Football Manager window.");
+            return false;
+        }
+
         return true;
     }
 

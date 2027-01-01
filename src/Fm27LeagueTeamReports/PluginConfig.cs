@@ -25,7 +25,7 @@ internal sealed class PluginConfig
         StepTimeoutMs = config.Bind("Timing", "StepTimeoutMs", 8000, "How long to wait for a menu or screen before giving up on that step.");
         PreferredScout = config.Bind("Scouts", "PreferredScout", "", "Used only when RotateScouts is false. Leave empty to use whoever is first in the list.");
         RotateScouts = config.Bind("Scouts", "RotateScouts", true, "Spread team reports across the scouts in the list instead of always using the same person.");
-        SkipOwnClub = config.Bind("General", "SkipOwnClub", true, "Skip a club if Get Team Report is not offered.");
+        SkipOwnClub = config.Bind("General", "SkipOwnClub", true, "Skip the club you manage. Other clubs are retried if Get Team Report is late.");
         GetTeamReportLabel = config.Bind("Labels", "GetTeamReport", "Get Team Report", "Menu text used by the game. Change this if you play in another language.");
         MaxClubs = config.Bind("General", "MaxClubs", 64, "Safety cap so a bad club list cannot loop forever. The helper uses the clubs actually shown in the league table.");
     }
