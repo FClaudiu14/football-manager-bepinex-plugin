@@ -121,7 +121,16 @@ internal sealed class ReportRunner
         }
 
         RememberVisibleProgress();
-        _clubs.Clear();
+        if (_clubs.Count == 0)
+        {
+            foreach (var saved in _sessionProgress.Values)
+            {
+                var plan = new ClubPlan(saved.Name);
+                RestoreSessionProgress(plan);
+                _clubs.Add(plan);
+            }
+        }
+
         _clubIndex = 0;
         _squadIndex = 0;
         _menuRetries = 0;
@@ -129,7 +138,18 @@ internal sealed class ReportRunner
         _resumeStartAfterScouts = false;
         _startAfterClubs = false;
         RestoreCachedScouts();
-        BeginClubRead("Opening Stages to read the league table...");
+        _readingScouts = false;
+        _readingClubs = false;
+        _step = Step.Idle;
+        if (_scouts.Count > 0)
+        {
+            _status = "Pick a scout, then press Start.";
+            Plugin.Log.LogInfo("Using the saved scout list. Pick a scout, then press Start.");
+            return;
+        }
+
+        _status = "Press Refresh scouts to read the scout list.";
+        Plugin.Log.LogInfo(_status);
     }
 
     public void RefreshScouts()
@@ -169,20 +189,6 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (_clubs.Count == 0)
-        {
-            _startAfterClubs = true;
-            BeginClubRead("Opening Stages to read the league table...");
-            return;
-        }
-
-        if (!UiScan.StageTableReady())
-        {
-            _startAfterClubs = true;
-            BeginClubRead("Opening Stages to read the league table...");
-            return;
-        }
-
         if (_scouts.Count == 0)
         {
             _status = "Press Refresh scouts, then pick a scout.";
@@ -192,6 +198,13 @@ internal sealed class ReportRunner
         if (string.IsNullOrWhiteSpace(_chosenScout))
         {
             _status = "Pick a scout, then press Start.";
+            return;
+        }
+
+        if (_clubs.Count == 0 || !UiScan.StageTableReady())
+        {
+            _startAfterClubs = true;
+            BeginClubRead("Opening Stages to read the league table...");
             return;
         }
 
@@ -600,9 +613,7 @@ internal sealed class ReportRunner
     {
         if (UiScan.LooksLikeLeagueScreen())
         {
-            _readingScouts = false;
-            RememberScouts();
-            BeginClubRead("Opening Stages to read the league table...");
+            FinishScoutRead(_scouts.Count == 0 ? "No scouts were found." : "Pick a scout, then press Start.");
             return;
         }
 
@@ -1196,6 +1207,7 @@ internal sealed class ReportRunner
         _readingClubs = true;
         _stageScrolls = 0;
         _stageIdleScrolls = 0;
+        _menuRetries = 0;
         _stageClubs.Clear();
         SetStep(Step.OpenStagesTab, status);
     }
@@ -1230,10 +1242,21 @@ internal sealed class ReportRunner
 
     private void WaitForStagesPage()
     {
-        if (UiScan.FindStageMenu() != null || UiScan.CollectLeagueClubs().Count >= 2)
+        if (UiScan.FindStageMenu() != null)
         {
             SetStep(Step.OpenStageMenu, "Checking the stage menu...");
             return;
+        }
+
+        if (_menuRetries < 2 && (Time.unscaledTime - _stepStarted) > 0.6f)
+        {
+            var tab = UiScan.FindCompetitionTab("Stages");
+            if (tab != null && UiClick.LeftClick(tab))
+            {
+                _menuRetries++;
+                PauseClick();
+                return;
+            }
         }
 
         if (TimedOut())
@@ -1245,7 +1268,7 @@ internal sealed class ReportRunner
     private void OpenStageMenu()
     {
         var menu = UiScan.FindStageMenu();
-        if (menu != null && StageChoice.IsWanted(menu.Text) && UiScan.CollectLeagueClubs().Count >= 2)
+        if (menu != null && StageChoice.IsWanted(menu.Text) && !UiScan.StageMenuOpen() && UiScan.CollectLeagueClubs().Count >= 2)
         {
             SetStep(Step.ReadStageClubs, "Reading every team from the Stages table...");
             return;
@@ -1267,7 +1290,7 @@ internal sealed class ReportRunner
             return;
         }
 
-        SetStep(Step.ChooseStageTable, "Choosing League Stage or Overall Table...");
+        SetStep(Step.ChooseStageTable, "Choosing League Table or Overall Table...");
     }
 
     private void ChooseStageTable()
@@ -1283,7 +1306,7 @@ internal sealed class ReportRunner
         {
             if (TimedOut())
             {
-                Fail("League Stage and Overall Table were not in the stage menu.");
+                Fail("League Table and Overall Table were not in the stage menu.");
             }
 
             return;
@@ -1554,13 +1577,13 @@ internal sealed class ReportRunner
         _step = step;
         _status = status;
         _stepStarted = Time.unscaledTime;
-        _nextActionAt = Time.unscaledTime + Math.Max(0.15f, _config.ClickDelayMs.Value / 1000f);
+        _nextActionAt = Time.unscaledTime + Math.Max(0.08f, Math.Min(0.18f, _config.ClickDelayMs.Value / 1000f));
         Plugin.Log.LogInfo(status);
     }
 
     private void PauseClick()
     {
-        _nextActionAt = Time.unscaledTime + 0.4f;
+        _nextActionAt = Time.unscaledTime + 0.12f;
     }
 
     private bool TimedOut()

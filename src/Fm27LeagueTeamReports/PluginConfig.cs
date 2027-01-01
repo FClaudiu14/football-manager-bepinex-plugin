@@ -21,7 +21,7 @@ internal sealed class PluginConfig
         Enabled = config.Bind("General", "Enabled", true, "Turn the league team-report helper on or off.");
         StartHotkey = config.Bind("General", "StartHotkey", KeyCode.F8, "Starts Get Team Reports when the league screen is open. Press again to stop.");
         DumpHotkey = config.Bind("General", "DumpHotkey", KeyCode.F9, "Writes the current screen's UI text to BepInEx/fm27-team-reports-dump.txt.");
-        ClickDelayMs = config.Bind("Timing", "ClickDelayMs", 450, "Pause after each click so the game UI can catch up.");
+        ClickDelayMs = config.Bind("Timing", "ClickDelayMs", 180, "Pause after each click so the game UI can catch up.");
         StepTimeoutMs = config.Bind("Timing", "StepTimeoutMs", 8000, "How long to wait for a menu or screen before giving up on that step.");
         PreferredScout = config.Bind("Scouts", "PreferredScout", "", "Used only when RotateScouts is false. Leave empty to use whoever is first in the list.");
         RotateScouts = config.Bind("Scouts", "RotateScouts", true, "Spread team reports across the scouts in the list instead of always using the same person.");

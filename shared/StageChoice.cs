@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace Fm27LeagueTeamReports;
@@ -7,10 +6,16 @@ internal static class StageChoice
 {
     public static string? Preferred(IEnumerable<string> labels)
     {
+        var hasLeagueTable = false;
         var hasLeagueStage = false;
         var hasOverallTable = false;
         foreach (var label in labels)
         {
+            if (TextRules.SameName(label, "League Table"))
+            {
+                hasLeagueTable = true;
+            }
+
             if (TextRules.SameName(label, "League Stage"))
             {
                 hasLeagueStage = true;
@@ -27,11 +32,23 @@ internal static class StageChoice
             return "League Stage";
         }
 
+        if (hasLeagueTable)
+        {
+            return "League Table";
+        }
+
         return hasOverallTable ? "Overall Table" : null;
     }
 
     public static bool IsWanted(string? text)
     {
-        return TextRules.SameName(text, "League Stage") || TextRules.SameName(text, "Overall Table");
+        return TextRules.SameName(text, "League Table") ||
+               TextRules.SameName(text, "League Stage") ||
+               TextRules.SameName(text, "Overall Table");
+    }
+
+    public static bool IsTableMenu(string? text)
+    {
+        return IsWanted(text) || TextRules.SameName(text, "xG Table");
     }
 }

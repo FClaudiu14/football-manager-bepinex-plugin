@@ -1008,20 +1008,17 @@ internal static class UiScan
         UiNode? best = null;
         foreach (var node in CollectTextNodes())
         {
-            if (!node.OnScreen || node.Bound.y < 88f || node.Bound.y > 190f || node.Bound.x > 820f)
+            if (!node.OnScreen || node.Bound.y < 100f || node.Bound.y > 160f || node.Bound.x > 820f)
             {
                 continue;
             }
 
-            if (TextRules.SameName(node.Text, "Stages") || TextRules.SameName(node.Text, "Overview"))
+            if (TextRules.SameName(node.Text, "Stages") || TextRules.SameName(node.Text, "Overview") || TextRules.SameName(node.Text, "Overall"))
             {
                 continue;
             }
 
-            var folded = TextRules.Fold(node.Text);
-            if (!StageChoice.IsWanted(node.Text) &&
-                folded.IndexOf("stage", StringComparison.Ordinal) < 0 &&
-                !TextRules.SameName(node.Text, "xG Table"))
+            if (!StageChoice.IsTableMenu(node.Text))
             {
                 continue;
             }
@@ -1050,7 +1047,7 @@ internal static class UiScan
                 continue;
             }
 
-            if (StageChoice.IsWanted(node.Text) || TextRules.SameName(node.Text, "xG Table") || TextRules.ContainsName(node.Text, "Stage"))
+            if (StageChoice.IsTableMenu(node.Text))
             {
                 return true;
             }
@@ -1087,7 +1084,7 @@ internal static class UiScan
     public static bool StageTableReady()
     {
         var menu = FindStageMenu();
-        return menu != null && StageChoice.IsWanted(menu.Text) && CollectLeagueClubs().Count >= 2;
+        return menu != null && StageChoice.IsWanted(menu.Text) && !StageMenuOpen() && CollectLeagueClubs().Count >= 2;
     }
 
     public static UiNode? FindStageTableAnchor()

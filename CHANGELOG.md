@@ -2,6 +2,13 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.1
+
+- The report button and F8 only open the panel. They do not click Stages or start the run.
+- After Start, the helper opens Stages, clicks Stages again if needed, then uses the League Table or Overall Table dropdown.
+- The Stages dropdown can say League Table, with League Stage checked. The helper does not look only for Overall Table.
+- Waits between menu clicks are shorter. The helper still waits until each menu is open before the next click.
+
 ## 1.1
 
 - After a league finishes, only the club line shows the squad count. Squad names under it no longer repeat that count.

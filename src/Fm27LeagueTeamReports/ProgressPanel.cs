@@ -450,7 +450,7 @@ internal static class ProgressPanel
             if (clubs.Count == 0)
             {
                 SetTextColor(hdc, 0x00B0B0B0);
-                Draw(hdc, Plugin.Runner.IsReadingClubs ? "Reading the Stages table..." : "Club list is not ready yet.", 28, 150);
+                Draw(hdc, Plugin.Runner.IsReadingClubs ? "Reading the Stages table..." : "Club list is read after Start.", 28, 150);
             }
 
             var maxScroll = Math.Max(0, contentHeight - (viewBottom - viewTop));
