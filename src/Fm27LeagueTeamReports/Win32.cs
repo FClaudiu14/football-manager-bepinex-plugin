@@ -57,7 +57,17 @@ internal static class Win32
 
     public static bool IsGameForeground()
     {
-        var hwnd = GetForegroundWindow();
+        return IsGameVisible();
+    }
+
+    public static bool IsGameVisible()
+    {
+        var hwnd = NativeButton.GameWindow;
+        if (hwnd == IntPtr.Zero)
+        {
+            hwnd = GetForegroundWindow();
+        }
+
         if (hwnd == IntPtr.Zero)
         {
             return false;

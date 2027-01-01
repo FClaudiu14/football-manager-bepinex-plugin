@@ -2,8 +2,17 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.0.11
+
+- The progress panel is closer to the theme screenshot size, with rounded corners, Segoe UI, and Start and Close buttons.
+- Scouts are read from Club, Staff, Recruitment Team, using the Scouting filter. Only Club Job Scout is listed, with JCA and JPA.
+- Opening the panel no longer gets stuck closing a menu that was never open.
+- The panel can be closed while scouts are being read. The helper keeps going if Football Manager is in the background.
+- Your club is skipped only when the name matches a club in the league table.
+
 ## 1.0.10
 
+- The panel is nearly as large as the game window, and it uses Segoe UI.
 - The panel lists every club from the league table, and the list can scroll if the clubs do not all fit.
 - Your own club is read first and skipped at once. A missing Get Team Report no longer skips the next clubs.
 - Clicks go to the Football Manager window. A point outside that window is refused.

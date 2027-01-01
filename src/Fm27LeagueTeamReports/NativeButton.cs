@@ -48,7 +48,7 @@ internal static class NativeButton
             }
 
             var game = FindGameWindow();
-            if (game == IntPtr.Zero || !IsWindowVisible(game) || IsIconic(game) || !Win32.IsGameForeground())
+            if (game == IntPtr.Zero || !IsWindowVisible(game) || IsIconic(game))
             {
                 Hide();
                 LogHidden("Football Manager is not the active window");

@@ -12,21 +12,24 @@ internal static class HumanClub
 
     public static string? Read(IReadOnlyList<string> leagueClubs)
     {
-        if (!string.IsNullOrWhiteSpace(_cached))
+        if (!string.IsNullOrWhiteSpace(_cached) && IsLeagueClub(_cached, leagueClubs))
         {
-            return MatchLeague(_cached, leagueClubs) ?? _cached;
+            return MatchLeague(_cached, leagueClubs);
         }
 
+        _cached = null;
+
         var fromGame = ReadFromGame();
-        if (!string.IsNullOrWhiteSpace(fromGame))
+        var gameClub = MatchLeague(fromGame, leagueClubs);
+        if (!string.IsNullOrWhiteSpace(gameClub) && IsLeagueClub(gameClub, leagueClubs))
         {
-            _cached = MatchLeague(fromGame, leagueClubs) ?? StripSquadSize(fromGame);
+            _cached = gameClub;
             Plugin.Log.LogInfo("Managed club from game data: " + _cached);
             return _cached;
         }
 
         var fromUi = ReadFromUi(leagueClubs);
-        if (!string.IsNullOrWhiteSpace(fromUi))
+        if (!string.IsNullOrWhiteSpace(fromUi) && IsLeagueClub(fromUi, leagueClubs))
         {
             _cached = fromUi;
             Plugin.Log.LogInfo("Managed club from the screen: " + _cached);
@@ -38,7 +41,7 @@ internal static class HumanClub
 
     public static void Remember(string clubName)
     {
-        if (!string.IsNullOrWhiteSpace(clubName))
+        if (!string.IsNullOrWhiteSpace(clubName) && clubName.IndexOf("Module", StringComparison.OrdinalIgnoreCase) < 0)
         {
             _cached = clubName;
         }
@@ -120,6 +123,34 @@ internal static class HumanClub
         catch (Exception ex)
         {
             Plugin.Log.LogWarning("Could not read the managed club from the screen bindings: " + ex.Message);
+        }
+
+        var opponent = ReadNextOpponent();
+        if (!string.IsNullOrWhiteSpace(opponent))
+        {
+            string? other = null;
+            var others = 0;
+            foreach (var node in UiScan.CollectTextNodes())
+            {
+                if (!node.OnScreen || !string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase) || node.Bound.y > 220f)
+                {
+                    continue;
+                }
+
+                var matched = MatchLeague(node.Text, leagueClubs);
+                if (string.IsNullOrWhiteSpace(matched) || !IsLeagueClub(matched, leagueClubs) || TextRules.SameName(matched, opponent) || TextRules.ContainsName(opponent, matched))
+                {
+                    continue;
+                }
+
+                others++;
+                other = matched;
+            }
+
+            if (others == 1)
+            {
+                return other;
+            }
         }
 
         var manager = ReadHumanManagerName();
@@ -326,6 +357,47 @@ internal static class HumanClub
 
         var member = ReadMember(value, names);
         return member as string ?? member?.ToString();
+    }
+
+    private static string? ReadNextOpponent()
+    {
+        foreach (var node in UiScan.CollectTextNodes())
+        {
+            if (!node.OnScreen || node.Bound.y > 50f || node.Bound.x < 1500f)
+            {
+                continue;
+            }
+
+            if (TextRules.ContainsName(node.Text, "In ") || TextRules.SameName(node.Text, "Continue"))
+            {
+                continue;
+            }
+
+            if (TextRules.IsLikelyClubName(node.Text) && node.Bound.y >= 20f)
+            {
+                return node.Text;
+            }
+        }
+
+        return null;
+    }
+
+    private static bool IsLeagueClub(string? name, IReadOnlyList<string> leagueClubs)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return false;
+        }
+
+        foreach (var club in leagueClubs)
+        {
+            if (Matches(club, name))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static string? MatchLeague(string? raw, IReadOnlyList<string> leagueClubs)

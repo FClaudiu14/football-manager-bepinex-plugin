@@ -5,6 +5,20 @@ using UnityEngine.UIElements;
 
 namespace Fm27LeagueTeamReports;
 
+internal sealed class ScoutRow
+{
+    public ScoutRow(string name, string jca, string jpa)
+    {
+        Name = name;
+        Jca = jca;
+        Jpa = jpa;
+    }
+
+    public string Name { get; }
+    public string Jca { get; }
+    public string Jpa { get; }
+}
+
 internal sealed class UiNode
 {
     public VisualElement Element { get; init; } = null!;
@@ -357,7 +371,31 @@ internal static class UiScan
                 continue;
             }
 
+            if (!node.OnScreen)
+            {
+                continue;
+            }
+
             if (best == null || Area(node.Bound) < Area(best.Bound))
+            {
+                best = node;
+            }
+        }
+
+        return best;
+    }
+
+    public static UiNode? FindVisibleText(string text, float maxY = 80f)
+    {
+        UiNode? best = null;
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen || node.Bound.y > maxY || !TextRules.SameName(node.Text, text))
+            {
+                continue;
+            }
+
+            if (best == null || node.Bound.y < best.Bound.y)
             {
                 best = node;
             }
@@ -532,8 +570,125 @@ internal static class UiScan
     {
         return FindByText("Get Team Report") != null ||
                FindByText("Hold Team Meeting") != null ||
-               FindByText("In-Game Editor") != null ||
-               FindByText(clubName + " Overview") != null;
+               (FindByText("In-Game Editor") != null && FindByText("News") != null);
+    }
+
+    public static List<ScoutRow> CollectRecruitmentScouts()
+    {
+        var rows = new List<ScoutRow>();
+        var nodes = CollectTextNodes();
+        float? jcaX = null;
+        float? jpaX = null;
+        foreach (var node in nodes)
+        {
+            if (!node.OnScreen)
+            {
+                continue;
+            }
+
+            if (TextRules.SameName(node.Text, "JCA") || TextRules.SameName(node.Text, "Judging Player Ability"))
+            {
+                jcaX = node.Bound.x;
+            }
+
+            if (TextRules.SameName(node.Text, "JPA") || TextRules.SameName(node.Text, "Judging Player Potential"))
+            {
+                jpaX = node.Bound.x;
+            }
+        }
+
+        foreach (var job in nodes)
+        {
+            if (!job.OnScreen || !TextRules.SameName(job.Text, "Scout"))
+            {
+                continue;
+            }
+
+            UiNode? person = null;
+            foreach (var node in nodes)
+            {
+                if (!node.OnScreen || Math.Abs(node.Bound.y - job.Bound.y) > 10f || node.Bound.x >= job.Bound.x)
+                {
+                    continue;
+                }
+
+                if (!TextRules.IsLikelyScoutName(node.Text) || (!node.Text.Contains(' ') && !node.Text.Contains('\'')))
+                {
+                    continue;
+                }
+
+                if (person == null || node.Bound.x < person.Bound.x)
+                {
+                    person = node;
+                }
+            }
+
+            if (person == null)
+            {
+                continue;
+            }
+
+            var numbers = new List<UiNode>();
+            foreach (var node in nodes)
+            {
+                if (!node.OnScreen || Math.Abs(node.Bound.y - job.Bound.y) > 10f || node.Bound.x <= job.Bound.x)
+                {
+                    continue;
+                }
+
+                if (int.TryParse(node.Text, out var value) && value >= 1 && value <= 20)
+                {
+                    numbers.Add(node);
+                }
+            }
+
+            numbers.Sort((left, right) => left.Bound.x.CompareTo(right.Bound.x));
+            var jca = PickAttribute(numbers, jcaX, 0);
+            var jpa = PickAttribute(numbers, jpaX, 1);
+            if (jca == null || jpa == null)
+            {
+                continue;
+            }
+
+            var exists = false;
+            foreach (var row in rows)
+            {
+                if (TextRules.SameName(row.Name, person.Text))
+                {
+                    exists = true;
+                    break;
+                }
+            }
+
+            if (!exists)
+            {
+                rows.Add(new ScoutRow(person.Text, jca, jpa));
+            }
+        }
+
+        return rows;
+    }
+
+    private static string? PickAttribute(List<UiNode> numbers, float? columnX, int fallbackIndex)
+    {
+        if (columnX != null)
+        {
+            UiNode? best = null;
+            foreach (var node in numbers)
+            {
+                if (best == null || Math.Abs(node.Bound.x - columnX.Value) < Math.Abs(best.Bound.x - columnX.Value))
+                {
+                    best = node;
+                }
+            }
+
+            if (best != null && Math.Abs(best.Bound.x - columnX.Value) < 80f)
+            {
+                return best.Text;
+            }
+        }
+
+        return fallbackIndex < numbers.Count ? numbers[fallbackIndex].Text : null;
     }
 
     public static UiNode? FindSquadMenuItem(string squadName, UiNode? report)

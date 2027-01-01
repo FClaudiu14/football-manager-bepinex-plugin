@@ -71,9 +71,9 @@ internal static class UiClick
             return false;
         }
 
-        if (!Win32.IsGameForeground())
+        if (!Win32.IsGameVisible())
         {
-            Plugin.Log.LogWarning("Football Manager is not the active window, so the click was skipped.");
+            Plugin.Log.LogWarning("The Football Manager window is not available, so the click was skipped.");
             return false;
         }
 

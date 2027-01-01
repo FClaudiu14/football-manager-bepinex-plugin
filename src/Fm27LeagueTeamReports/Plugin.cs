@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "1.0.10";
+    public const string PluginVersion = "1.0.11";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -56,6 +56,15 @@ public sealed class Plugin : BasePlugin
         {
             Log.LogError($"Could not start the UI helper: {ex}");
             return;
+        }
+
+        try
+        {
+            Application.runInBackground = true;
+        }
+        catch (Exception ex)
+        {
+            Log.LogWarning("Could not keep the helper running in the background: " + ex.Message);
         }
 
         _loaded = true;

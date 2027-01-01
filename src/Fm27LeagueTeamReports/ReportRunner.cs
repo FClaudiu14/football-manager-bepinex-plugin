@@ -22,6 +22,16 @@ internal sealed class ReportRunner
     private enum Step
     {
         Idle,
+        OpenClubArea,
+        WaitForClubArea,
+        OpenStaffPage,
+        WaitForStaffPage,
+        OpenRecruitmentTab,
+        WaitForRecruitment,
+        ChooseScoutingFilter,
+        ReadRecruitmentScouts,
+        LeaveStaff,
+        WaitForLeagueAfterStaff,
         OpenClub,
         WaitForClub,
         OpenClubMenu,
@@ -40,13 +50,12 @@ internal sealed class ReportRunner
 
     private readonly PluginConfig _config;
     private readonly List<ClubPlan> _clubs = new();
-    private readonly List<string> _scouts = new();
+    private readonly List<ScoutRow> _scouts = new();
     private readonly HashSet<string> _textsBeforeScoutList = new(StringComparer.OrdinalIgnoreCase);
 
     private Step _step = Step.Idle;
     private float _stepStarted;
     private float _nextActionAt;
-    private float _pausedAt;
     private int _clubIndex;
     private int _squadIndex;
     private int _leagueWaitAttempts;
@@ -67,7 +76,7 @@ internal sealed class ReportRunner
     public bool IsReadingScouts => _readingScouts && IsRunning;
     public string Status => _status;
     public IReadOnlyList<ClubPlan> Clubs => _clubs;
-    public IReadOnlyList<string> Scouts => _scouts;
+    public IReadOnlyList<ScoutRow> Scouts => _scouts;
     public string ChosenScout => _chosenScout;
     public string ManagedClub => _managedClub;
 
@@ -109,7 +118,7 @@ internal sealed class ReportRunner
         }
 
         _readingScouts = true;
-        SetStep(Step.OpenClub, "Reading your scouts from a club report...");
+        SetStep(Step.OpenClubArea, "Opening Club to read the recruitment staff...");
     }
 
     public void Start()
@@ -179,25 +188,6 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (!Win32.IsGameForeground())
-        {
-            if (_pausedAt <= 0f)
-            {
-                _pausedAt = Time.unscaledTime;
-            }
-
-            _status = "Paused: click back into Football Manager.";
-            return;
-        }
-
-        if (_pausedAt > 0f)
-        {
-            var pausedFor = Time.unscaledTime - _pausedAt;
-            _stepStarted += pausedFor;
-            _nextActionAt += pausedFor;
-            _pausedAt = 0f;
-        }
-
         try
         {
             Advance();
@@ -213,6 +203,36 @@ internal sealed class ReportRunner
     {
         switch (_step)
         {
+            case Step.OpenClubArea:
+                OpenClubArea();
+                break;
+            case Step.WaitForClubArea:
+                WaitForClubArea();
+                break;
+            case Step.OpenStaffPage:
+                OpenStaffPage();
+                break;
+            case Step.WaitForStaffPage:
+                WaitForStaffPage();
+                break;
+            case Step.OpenRecruitmentTab:
+                OpenRecruitmentTab();
+                break;
+            case Step.WaitForRecruitment:
+                WaitForRecruitment();
+                break;
+            case Step.ChooseScoutingFilter:
+                ChooseScoutingFilter();
+                break;
+            case Step.ReadRecruitmentScouts:
+                ReadRecruitmentScouts();
+                break;
+            case Step.LeaveStaff:
+                LeaveStaff();
+                break;
+            case Step.WaitForLeagueAfterStaff:
+                WaitForLeagueAfterStaff();
+                break;
             case Step.OpenClub:
                 OpenClub();
                 break;
@@ -252,6 +272,199 @@ internal sealed class ReportRunner
         }
     }
 
+    private void OpenClubArea()
+    {
+        if (UiScan.FindVisibleText("Recruitment Team", 140f) != null || UiScan.CollectRecruitmentScouts().Count > 0)
+        {
+            SetStep(Step.ChooseScoutingFilter, "Reading the recruitment staff...");
+            return;
+        }
+
+        var club = UiScan.FindVisibleText("CLUB", 40f) ?? UiScan.FindByText("CLUB");
+        if (club == null)
+        {
+            if (TimedOut())
+            {
+                FinishScoutRead("Could not open Club to read the scouts.");
+            }
+
+            return;
+        }
+
+        if (!UiClick.LeftClick(club))
+        {
+            PauseClick();
+            return;
+        }
+
+        SetStep(Step.WaitForClubArea, "Opening Club...");
+    }
+
+    private void WaitForClubArea()
+    {
+        if (UiScan.FindByText("Staff") != null || UiScan.FindVisibleText("Recruitment Team", 160f) != null)
+        {
+            SetStep(Step.OpenStaffPage, "Opening Staff...");
+            return;
+        }
+
+        if (TimedOut())
+        {
+            FinishScoutRead("The Club screen did not open.");
+        }
+    }
+
+    private void OpenStaffPage()
+    {
+        if (UiScan.FindVisibleText("Recruitment Team", 160f) != null)
+        {
+            SetStep(Step.ChooseScoutingFilter, "Recruitment Team is open.");
+            return;
+        }
+
+        var staff = UiScan.FindByText("Staff");
+        if (staff == null)
+        {
+            if (TimedOut())
+            {
+                FinishScoutRead("Could not find Staff.");
+            }
+
+            return;
+        }
+
+        if (!UiClick.LeftClick(staff))
+        {
+            PauseClick();
+            return;
+        }
+
+        SetStep(Step.WaitForStaffPage, "Opening Staff...");
+    }
+
+    private void WaitForStaffPage()
+    {
+        if (UiScan.FindByText("Recruitment Team") != null)
+        {
+            SetStep(Step.OpenRecruitmentTab, "Opening Recruitment Team...");
+            return;
+        }
+
+        if (TimedOut())
+        {
+            FinishScoutRead("The Staff screen did not open.");
+        }
+    }
+
+    private void OpenRecruitmentTab()
+    {
+        var tab = UiScan.FindByText("Recruitment Team");
+        if (tab == null)
+        {
+            if (TimedOut())
+            {
+                FinishScoutRead("Could not find Recruitment Team.");
+            }
+
+            return;
+        }
+
+        if (!UiClick.LeftClick(tab))
+        {
+            PauseClick();
+            return;
+        }
+
+        SetStep(Step.WaitForRecruitment, "Opening Recruitment Team...");
+    }
+
+    private void WaitForRecruitment()
+    {
+        if (UiScan.FindByText("Scouting") != null || UiScan.FindByText("Scout") != null || TimedOut())
+        {
+            SetStep(Step.ChooseScoutingFilter, "Selecting the Scouting filter...");
+            return;
+        }
+    }
+
+    private void ChooseScoutingFilter()
+    {
+        if (UiScan.CollectRecruitmentScouts().Count > 0 && UiScan.FindByText("Scouting") != null)
+        {
+            SetStep(Step.ReadRecruitmentScouts, "Reading scouts with JCA and JPA...");
+            return;
+        }
+
+        var scouting = UiScan.FindByText("Scouting");
+        if (scouting != null)
+        {
+            UiClick.LeftClick(scouting);
+            SetStep(Step.ReadRecruitmentScouts, "Reading scouts with JCA and JPA...");
+            return;
+        }
+
+        var filter = UiScan.FindByText("Filter") ?? UiScan.FindByText("Filter", exact: false);
+        if (filter != null)
+        {
+            UiClick.LeftClick(filter);
+        }
+
+        if (TimedOut())
+        {
+            SetStep(Step.ReadRecruitmentScouts, "Reading scouts with JCA and JPA...");
+        }
+    }
+
+    private void ReadRecruitmentScouts()
+    {
+        var found = UiScan.CollectRecruitmentScouts();
+        if (found.Count == 0)
+        {
+            if (TimedOut())
+            {
+                FinishScoutRead("No staff with Club Job Scout were found.");
+            }
+
+            return;
+        }
+
+        _scouts.Clear();
+        _scouts.AddRange(found);
+        foreach (var scout in _scouts)
+        {
+            Plugin.Log.LogInfo($"Scout {scout.Name} JCA {scout.Jca} JPA {scout.Jpa}");
+        }
+
+        SetStep(Step.LeaveStaff, "Scout list read. Returning to the league...");
+    }
+
+    private void LeaveStaff()
+    {
+        ClickBack();
+        _leagueWaitAttempts++;
+        SetStep(Step.WaitForLeagueAfterStaff, "Returning to the league...");
+    }
+
+    private void WaitForLeagueAfterStaff()
+    {
+        if (UiScan.LooksLikeLeagueScreen())
+        {
+            FinishScoutRead(_scouts.Count == 0 ? "No scouts were found." : "Pick a scout, then press Start.");
+            return;
+        }
+
+        if (TimedOut())
+        {
+            if (_leagueWaitAttempts < 6)
+            {
+                SetStep(Step.LeaveStaff, "Trying to get back to the league...");
+                return;
+            }
+
+            FinishScoutRead("Scouts were read, but the league screen did not come back.");
+        }
+    }
+
     private void OpenClub()
     {
         while (_clubIndex < _clubs.Count && ShouldSkip(_clubs[_clubIndex]))
@@ -274,9 +487,17 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (MenuStillOpen() || (!UiScan.LooksLikeLeagueScreen() && !TimedOut()))
+        if (MenuStillOpen())
         {
             CloseOpenMenu();
+            if (!TimedOut())
+            {
+                return;
+            }
+        }
+
+        if (!UiScan.LooksLikeLeagueScreen() && !TimedOut())
+        {
             return;
         }
 
@@ -448,26 +669,6 @@ internal sealed class ReportRunner
     private void WaitForScouts()
     {
         var found = ReadScoutNames();
-        if (_readingScouts)
-        {
-            if (found.Count > 0)
-            {
-                _scouts.Clear();
-                _scouts.AddRange(found);
-                Plugin.Log.LogInfo("Team scouts: " + string.Join(", ", _scouts));
-                CloseOpenMenu();
-                SetStep(Step.ReturnToLeague, "Scout list read. Returning to the league...");
-                return;
-            }
-
-            if (TimedOut())
-            {
-                Fail("The scout list did not appear.");
-            }
-
-            return;
-        }
-
         if (UiScan.FindByText(_chosenScout) != null || found.Count > 0)
         {
             SetStep(Step.ChooseScout, $"Assigning {_chosenScout} to {_currentSquad}...");
