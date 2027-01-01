@@ -2,6 +2,13 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.10
+
+- Menu steps wait less between clicks, and still wait until each menu is open.
+- The league control is the text GTR in the top menu, next to CLUB, in the same font and size as the other top menu items.
+- A league the helper has not seen before still opens Stages and chooses League Stage, League Table, League Overview, or Overall Table, whichever shows every club.
+- If the scout list is late, the helper opens the club menu again instead of stopping at once.
+
 ## 1.1.9
 
 - On Stages, the helper opens the second dropdown and chooses League Stage, League Table, or Overall Table, whichever shows the full club list.

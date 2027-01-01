@@ -914,10 +914,19 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (TimedOut())
+        if (!TimedOut())
         {
-            Fail($"The scout list did not appear for {_currentSquad}.");
+            return;
         }
+
+        if (_menuRetries < 2)
+        {
+            _menuRetries++;
+            SetStep(Step.OpenClubMenu, $"Opening the {_currentClub} menu again for {_currentSquad}...");
+            return;
+        }
+
+        Fail($"The scout list did not appear for {_currentSquad}.");
     }
 
     private void ChooseScout()
@@ -1310,7 +1319,7 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (_menuRetries < 2 && (Time.unscaledTime - _stepStarted) > 0.6f)
+        if (_menuRetries < 2 && (Time.unscaledTime - _stepStarted) > 0.25f)
         {
             var tab = UiScan.FindCompetitionTab("Stages");
             if (tab != null && UiClick.LeftClick(tab))
@@ -1404,7 +1413,7 @@ internal sealed class ReportRunner
 
         if (UiScan.StageMenuOpen())
         {
-            SetStep(Step.ChooseStageTable, "Choosing League Table or Overall Table...");
+            SetStep(Step.ChooseStageTable, "Choosing the full league table...");
             return;
         }
 
@@ -1414,7 +1423,7 @@ internal sealed class ReportRunner
             return;
         }
 
-        SetStep(Step.ChooseStageTable, "Choosing League Table or Overall Table...");
+        SetStep(Step.ChooseStageTable, "Choosing the full league table...");
     }
 
     private void ChooseStageTable()
@@ -1422,7 +1431,7 @@ internal sealed class ReportRunner
         if (!UiScan.StageMenuOpen())
         {
             var menu = UiScan.FindStageMenu();
-            if (menu != null && (Time.unscaledTime - _stepStarted) > 0.6f)
+            if (menu != null && (Time.unscaledTime - _stepStarted) > 0.25f)
             {
                 UiClick.LeftClick(menu);
                 PauseClick();
@@ -1430,7 +1439,7 @@ internal sealed class ReportRunner
 
             if (TimedOut())
             {
-                Fail("League Table and Overall Table were not in the stage menu.");
+                Fail("The full league table option was not in the stage menu.");
             }
 
             return;
@@ -1457,7 +1466,7 @@ internal sealed class ReportRunner
             {
                 choice = "League Stage";
             }
-            else if ((Time.unscaledTime - _stepStarted) < 1.2f)
+            else if ((Time.unscaledTime - _stepStarted) < 0.45f)
             {
                 return;
             }
@@ -1467,7 +1476,7 @@ internal sealed class ReportRunner
         {
             if (TimedOut())
             {
-                Fail("League Table and Overall Table were not in the stage menu.");
+                Fail("The full league table option was not in the stage menu.");
             }
 
             return;
@@ -1501,7 +1510,7 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (UiScan.LooksLikeGroupTables() && (Time.unscaledTime - _stepStarted) > 1.2f)
+        if (UiScan.LooksLikeGroupTables() && (Time.unscaledTime - _stepStarted) > 0.45f)
         {
             SetStep(Step.OpenStageMenu, "Opening the full league table...");
             return;
@@ -1744,13 +1753,13 @@ internal sealed class ReportRunner
         _step = step;
         _status = status;
         _stepStarted = Time.unscaledTime;
-        _nextActionAt = Time.unscaledTime + Math.Max(0.08f, Math.Min(0.18f, _config.ClickDelayMs.Value / 1000f));
+        _nextActionAt = Time.unscaledTime + Math.Max(0.03f, Math.Min(0.08f, _config.ClickDelayMs.Value / 1000f));
         Plugin.Log.LogInfo(status);
     }
 
     private void PauseClick()
     {
-        _nextActionAt = Time.unscaledTime + 0.12f;
+        _nextActionAt = Time.unscaledTime + 0.04f;
     }
 
     private bool TimedOut()

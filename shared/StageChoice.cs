@@ -9,6 +9,7 @@ internal static class StageChoice
     {
         var hasLeagueTable = false;
         var hasLeagueStage = false;
+        var hasLeagueOverview = false;
         var hasOverallTable = false;
         foreach (var label in labels)
         {
@@ -20,6 +21,11 @@ internal static class StageChoice
             if (TextRules.SameName(label, "League Stage"))
             {
                 hasLeagueStage = true;
+            }
+
+            if (TextRules.SameName(label, "League Overview"))
+            {
+                hasLeagueOverview = true;
             }
 
             if (TextRules.SameName(label, "Overall Table"))
@@ -38,6 +44,11 @@ internal static class StageChoice
             return "League Table";
         }
 
+        if (hasLeagueOverview)
+        {
+            return "League Overview";
+        }
+
         return hasOverallTable ? "Overall Table" : null;
     }
 
@@ -45,6 +56,7 @@ internal static class StageChoice
     {
         return TextRules.SameName(text, "League Table") ||
                TextRules.SameName(text, "League Stage") ||
+               TextRules.SameName(text, "League Overview") ||
                TextRules.SameName(text, "Overall Table");
     }
 

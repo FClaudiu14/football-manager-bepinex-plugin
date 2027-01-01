@@ -18,7 +18,8 @@ internal static class NativeButton
     private const uint WsExNoActivate = 0x08000000;
     private const uint WmPaint = 0x000F;
     private const uint WmEraseBkgnd = 0x0014;
-    private const int ButtonSize = 28;
+    private const int ButtonWidth = 36;
+    private const int ButtonHeight = 20;
     private const string ClassName = "Fm27TeamReportsIcon";
 
     private static readonly EnumWindowsProc EnumCallback = OnEnumWindow;
@@ -82,23 +83,21 @@ internal static class NativeButton
             }
 
             var width = client.Right - client.Left;
-            var x = origin.X + Math.Max(18, (int)Math.Round(width * 0.716));
+            var height = client.Bottom - client.Top;
+            var buttonWidth = ButtonWidth;
+            var buttonHeight = ButtonHeight;
+            var x = origin.X + 560;
             var y = origin.Y + 12;
-            var searchLeft = FindSearchLeft(width);
-            if (searchLeft > x - origin.X + ButtonSize)
-            {
-                // The search icon sits just right of the gear. Keep this icon on the gear's right.
-                x = origin.X + Math.Max(18, searchLeft - ButtonSize - 6);
-            }
-            SetWindowPos(_button, new IntPtr(-1), x, y, ButtonSize, ButtonSize, SwpNoActivate | SwpShowWindow);
+            PlaceBesideClub(width, height, ref x, ref y, ref buttonWidth, ref buttonHeight, origin);
+            SetWindowPos(_button, new IntPtr(-1), x, y, buttonWidth, buttonHeight, SwpNoActivate | SwpShowWindow);
             ShowWindow(_button, SwShowNoActivate);
-            HandleClick(x, y, ButtonSize, ButtonSize);
+            HandleClick(x, y, buttonWidth, buttonHeight);
             SyncStatus(game, x, y, status, false);
 
             if (!_logged)
             {
                 _logged = true;
-                Plugin.Log.LogInfo("Get Team Reports icon is in the top bar of the league page.");
+                Plugin.Log.LogInfo("GTR is in the top menu of the league page.");
             }
         }
         catch (Exception ex)
@@ -106,7 +105,7 @@ internal static class NativeButton
             if (!_loggedFailure)
             {
                 _loggedFailure = true;
-                Plugin.Log.LogWarning("Could not show the Get Team Reports icon: " + ex.Message);
+                Plugin.Log.LogWarning("Could not show GTR: " + ex.Message);
             }
         }
     }
@@ -132,7 +131,7 @@ internal static class NativeButton
         }
 
         _lastHidden = reason;
-        Plugin.Log.LogInfo("Get Team Reports icon hidden: " + reason);
+        Plugin.Log.LogInfo("GTR hidden: " + reason);
     }
 
     private static void SyncStatus(IntPtr game, int iconX, int iconY, string status, bool visible)
@@ -204,8 +203,8 @@ internal static class NativeButton
             WsPopup | WsVisible,
             0,
             0,
-            ButtonSize,
-            ButtonSize,
+            ButtonWidth,
+            ButtonHeight,
             game,
             IntPtr.Zero,
             GetModuleHandle(null),
@@ -213,7 +212,7 @@ internal static class NativeButton
 
         if (_button == IntPtr.Zero)
         {
-            Plugin.Log.LogWarning("Windows could not create the Get Team Reports icon.");
+            Plugin.Log.LogWarning("Windows could not create the GTR menu item.");
         }
     }
 
@@ -235,7 +234,7 @@ internal static class NativeButton
 
         if (RegisterClassEx(ref wndClass) == 0 && Marshal.GetLastWin32Error() != 1410)
         {
-            Plugin.Log.LogWarning("Windows could not register the Get Team Reports icon.");
+            Plugin.Log.LogWarning("Windows could not register the GTR menu item.");
             return;
         }
 
@@ -273,33 +272,11 @@ internal static class NativeButton
             FillRect(hdc, ref rect, background);
             DeleteObject(background);
 
-            var frame = CreatePen(0, 1, _running ? 0x0020C8E0 : 0x00D0C8C0);
-            var oldPen = SelectObject(hdc, frame);
-            var oldBrush = SelectObject(hdc, GetStockObject(5));
-            Rectangle(hdc, 1, 1, 27, 27);
-            SelectObject(hdc, oldPen);
-            DeleteObject(frame);
-
-            var ink = CreatePen(0, 2, 0x00F4F0EC);
-            SelectObject(hdc, ink);
-            if (_running)
-            {
-                Rectangle(hdc, 9, 9, 19, 19);
-            }
-            else
-            {
-                Rectangle(hdc, 8, 6, 20, 22);
-                MoveToEx(hdc, 11, 11, IntPtr.Zero);
-                LineTo(hdc, 17, 11);
-                MoveToEx(hdc, 11, 15, IntPtr.Zero);
-                LineTo(hdc, 17, 15);
-                MoveToEx(hdc, 11, 19, IntPtr.Zero);
-                LineTo(hdc, 15, 19);
-            }
-
-            SelectObject(hdc, oldPen);
-            SelectObject(hdc, oldBrush);
-            DeleteObject(ink);
+            SetBkMode(hdc, 1);
+            SetTextColor(hdc, _running ? 0x0020C8E0 : 0x00F4F0EC);
+            var oldFont = SelectObject(hdc, HeffemFonts.TopMenu);
+            DrawText(hdc, "GTR", -1, ref rect, 0x00000001 | 0x00000004 | 0x00000020);
+            SelectObject(hdc, oldFont);
         }
         finally
         {
@@ -307,21 +284,26 @@ internal static class NativeButton
         }
     }
 
-    private static int FindSearchLeft(int clientWidth)
+    private static void PlaceBesideClub(int clientWidth, int clientHeight, ref int x, ref int y, ref int buttonWidth, ref int buttonHeight, Point origin)
     {
         try
         {
-            var search = UiScan.FindTopBarSearch();
-            if (search == null || Screen.width <= 0)
+            var club = UiScan.FindVisibleText("CLUB", 40f);
+            if (club == null || Screen.width <= 0 || Screen.height <= 0)
             {
-                return 0;
+                return;
             }
 
-            return (int)Math.Round(search.Bound.x * clientWidth / (double)Screen.width);
+            var scaleX = clientWidth / (double)Screen.width;
+            var scaleY = clientHeight / (double)Screen.height;
+            buttonWidth = Math.Max(28, (int)Math.Round(Math.Max(club.Bound.width, 27f) * scaleX) + 8);
+            buttonHeight = Math.Max(16, (int)Math.Round(Math.Max(club.Bound.height, 20f) * scaleY));
+            x = origin.X + (int)Math.Round(club.Bound.xMax * scaleX) + 12;
+            y = origin.Y + (int)Math.Round(club.Bound.y * scaleY);
         }
         catch (Exception)
         {
-            return 0;
+            // Keep the fallback place near CLUB.
         }
     }
 
@@ -518,7 +500,13 @@ internal static class NativeButton
     private static extern bool MoveToEx(IntPtr hdc, int x, int y, IntPtr lpPoint);
 
     [DllImport("gdi32.dll")]
-    private static extern bool LineTo(IntPtr hdc, int x, int y);
+    private static extern int SetBkMode(IntPtr hdc, int mode);
+
+    [DllImport("gdi32.dll")]
+    private static extern uint SetTextColor(IntPtr hdc, int color);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int DrawText(IntPtr hdc, string text, int count, ref Rect rect, uint format);
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
     private static extern IntPtr GetModuleHandle(string? lpModuleName);
