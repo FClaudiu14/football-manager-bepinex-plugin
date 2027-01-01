@@ -34,6 +34,8 @@ internal sealed class ReportRunner
         LeaveStaff,
         WaitForLeagueAfterStaff,
         OpenStagesTab,
+        WaitForStagesDropdown,
+        ClickStagesAgain,
         WaitForStagesPage,
         OpenStageMenu,
         ChooseStageTable,
@@ -315,6 +317,12 @@ internal sealed class ReportRunner
                 break;
             case Step.OpenStagesTab:
                 OpenStagesTab();
+                break;
+            case Step.WaitForStagesDropdown:
+                WaitForStagesDropdown();
+                break;
+            case Step.ClickStagesAgain:
+                ClickStagesAgain();
                 break;
             case Step.WaitForStagesPage:
                 WaitForStagesPage();
@@ -1214,9 +1222,15 @@ internal sealed class ReportRunner
 
     private void OpenStagesTab()
     {
-        if (UiScan.StageTableReady())
+        if (UiScan.OnStagesPage())
         {
-            SetStep(Step.ReadStageClubs, "Reading every team from the Stages table...");
+            if (UiScan.StageTableReady())
+            {
+                SetStep(Step.ReadStageClubs, "Reading every team from the Stages table...");
+                return;
+            }
+
+            SetStep(Step.OpenStageMenu, "Checking the stage menu...");
             return;
         }
 
@@ -1237,14 +1251,14 @@ internal sealed class ReportRunner
             return;
         }
 
-        SetStep(Step.WaitForStagesPage, "Opening Stages...");
+        SetStep(Step.WaitForStagesDropdown, "Opening the Stages menu...");
     }
 
-    private void WaitForStagesPage()
+    private void WaitForStagesDropdown()
     {
-        if (UiScan.FindStageMenu() != null)
+        if (UiScan.FindStagesMenuItem() != null)
         {
-            SetStep(Step.OpenStageMenu, "Checking the stage menu...");
+            SetStep(Step.ClickStagesAgain, "Clicking Stages again...");
             return;
         }
 
@@ -1257,6 +1271,54 @@ internal sealed class ReportRunner
                 PauseClick();
                 return;
             }
+        }
+
+        if (_menuRetries >= 2 && UiScan.OnStagesPage())
+        {
+            SetStep(Step.OpenStageMenu, "Checking the stage menu...");
+            return;
+        }
+
+        if (TimedOut())
+        {
+            Fail("The Stages menu did not open.");
+        }
+    }
+
+    private void ClickStagesAgain()
+    {
+        var item = UiScan.FindStagesMenuItem();
+        if (item == null)
+        {
+            if (UiScan.OnStagesPage())
+            {
+                SetStep(Step.OpenStageMenu, "Checking the stage menu...");
+                return;
+            }
+
+            if (TimedOut())
+            {
+                Fail("The second Stages click was not found.");
+            }
+
+            return;
+        }
+
+        if (!UiClick.LeftClick(item))
+        {
+            PauseClick();
+            return;
+        }
+
+        SetStep(Step.WaitForStagesPage, "Opening Stages...");
+    }
+
+    private void WaitForStagesPage()
+    {
+        if (UiScan.OnStagesPage())
+        {
+            SetStep(Step.OpenStageMenu, "Checking the stage menu...");
+            return;
         }
 
         if (TimedOut())
@@ -1312,7 +1374,7 @@ internal sealed class ReportRunner
             return;
         }
 
-        var item = UiScan.FindStageChoice(choice) ?? UiScan.FindByText(choice);
+        var item = UiScan.FindStageChoice(choice);
         if (item == null)
         {
             if (TimedOut())

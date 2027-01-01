@@ -2,6 +2,13 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.2
+
+- After Start, the helper clicks Stages, then clicks Stages again. Only after that does it click the second dropdown below, which is League Table or Overall Table.
+- The helper does not click the first dropdown that Stages opens.
+- If you are already on the Stages page when you press Start, the helper does not click Stages again. It continues from the second dropdown.
+- Refresh scouts, Reset Progress, Close, and Start use regular text, not bold.
+
 ## 1.1.1
 
 - The report button and F8 only open the panel. They do not click Stages or start the run.

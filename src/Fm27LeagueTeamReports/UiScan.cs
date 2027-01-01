@@ -1003,6 +1003,35 @@ internal static class UiScan
         return best;
     }
 
+    public static UiNode? FindStagesMenuItem()
+    {
+        UiNode? best = null;
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen || !TextRules.SameName(node.Text, "Stages"))
+            {
+                continue;
+            }
+
+            if (node.Bound.y < 100f || node.Bound.y > 200f || node.Bound.x > 900f)
+            {
+                continue;
+            }
+
+            if (best == null || node.Bound.y < best.Bound.y)
+            {
+                best = node;
+            }
+        }
+
+        return best;
+    }
+
+    public static bool OnStagesPage()
+    {
+        return FindStageMenu() != null && FindStagesMenuItem() == null;
+    }
+
     public static UiNode? FindStageMenu()
     {
         UiNode? best = null;
@@ -1068,6 +1097,11 @@ internal static class UiScan
             }
 
             if (menu != null && node.Bound.y < menu.Bound.y + 12f)
+            {
+                continue;
+            }
+
+            if (menu != null && (node.Bound.y > menu.Bound.y + 140f || Math.Abs(node.Bound.x - menu.Bound.x) > 220f))
             {
                 continue;
             }
