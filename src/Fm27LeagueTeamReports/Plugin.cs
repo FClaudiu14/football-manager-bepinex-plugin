@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "1.0.7";
+    public const string PluginVersion = "1.0.8";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -59,7 +59,7 @@ public sealed class Plugin : BasePlugin
         }
 
         _loaded = true;
-        Log.LogInfo($"{PluginName} {PluginVersion} loaded. Open a league screen and click Get Team Reports, or press {Settings.StartHotkey.Value}.");
+        Log.LogInfo($"{PluginName} {PluginVersion} loaded. Open a league screen and click the report icon, or press {Settings.StartHotkey.Value}.");
     }
 
     internal static void ToggleRun()

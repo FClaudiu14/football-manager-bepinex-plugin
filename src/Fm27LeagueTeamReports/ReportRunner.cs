@@ -188,7 +188,8 @@ internal sealed class ReportRunner
             return;
         }
 
-        var limit = Math.Min(clubs.Count, Math.Max(1, _config.MaxClubs.Value));
+        var cap = Math.Max(64, _config.MaxClubs.Value);
+        var limit = Math.Min(clubs.Count, cap);
         for (var i = 0; i < limit; i++)
         {
             _clubs.Add(clubs[i]);
@@ -209,7 +210,7 @@ internal sealed class ReportRunner
         _currentClub = _clubs[_clubIndex];
         _squads.Clear();
         _squadIndex = 0;
-        var node = UiScan.FindByText(_currentClub);
+        var node = UiScan.FindLeagueClub(_currentClub);
         if (node == null)
         {
             if (TimedOut())

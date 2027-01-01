@@ -12,12 +12,16 @@ internal static class NativeButton
     private const int VkLButton = 0x01;
     private const uint WsPopup = 0x80000000;
     private const uint WsVisible = 0x10000000;
-    private const uint BsPushButton = 0x00000000;
     private const uint WsExTopmost = 0x00000008;
     private const uint WsExToolwindow = 0x00000080;
     private const uint WsExNoActivate = 0x08000000;
+    private const uint WmPaint = 0x000F;
+    private const uint WmEraseBkgnd = 0x0014;
+    private const int ButtonSize = 28;
+    private const string ClassName = "Fm27TeamReportsIcon";
 
     private static readonly EnumWindowsProc EnumCallback = OnEnumWindow;
+    private static readonly WndProc WindowCallback = OnWindowMessage;
     private static IntPtr _button;
     private static IntPtr _gameWindow;
     private static IntPtr _bestWindow;
@@ -25,9 +29,11 @@ internal static class NativeButton
     private static bool _wasDown;
     private static bool _logged;
     private static bool _loggedFailure;
-    private static string _label = "";
+    private static bool _running;
+    private static bool _classRegistered;
     private static IntPtr _status;
     private static string _statusText = "";
+    private static string _lastHidden = "";
 
     public static void Sync(bool visible, bool running, string status)
     {
@@ -67,27 +73,24 @@ internal static class NativeButton
                 return;
             }
 
-            var label = running ? "Stop Team Reports" : "Get Team Reports";
-            if (_label != label)
+            if (_running != running)
             {
-                SetWindowText(_button, label);
-                _label = label;
+                _running = running;
+                InvalidateRect(_button, IntPtr.Zero, true);
             }
 
             var width = client.Right - client.Left;
-            var buttonWidth = 168;
-            var buttonHeight = 30;
             var x = origin.X + Math.Max(18, width - 960);
             var y = origin.Y + 14;
-            SetWindowPos(_button, new IntPtr(-1), x, y, buttonWidth, buttonHeight, SwpNoActivate | SwpShowWindow);
+            SetWindowPos(_button, new IntPtr(-1), x, y, ButtonSize, ButtonSize, SwpNoActivate | SwpShowWindow);
             ShowWindow(_button, SwShowNoActivate);
-            HandleClick(x, y, buttonWidth, buttonHeight);
-            SyncStatus(game, origin, x, y + buttonHeight + 4, status, running || !string.IsNullOrWhiteSpace(status));
+            HandleClick(x, y, ButtonSize, ButtonSize);
+            SyncStatus(game, x, y, status, running || !string.IsNullOrWhiteSpace(status));
 
             if (!_logged)
             {
                 _logged = true;
-                Plugin.Log.LogInfo("Get Team Reports button is in the top bar of the league page.");
+                Plugin.Log.LogInfo("Get Team Reports icon is in the top bar of the league page.");
             }
         }
         catch (Exception ex)
@@ -95,7 +98,7 @@ internal static class NativeButton
             if (!_loggedFailure)
             {
                 _loggedFailure = true;
-                Plugin.Log.LogWarning("Could not show the Get Team Reports button: " + ex.Message);
+                Plugin.Log.LogWarning("Could not show the Get Team Reports icon: " + ex.Message);
             }
         }
     }
@@ -113,8 +116,6 @@ internal static class NativeButton
         }
     }
 
-    private static string _lastHidden = "";
-
     private static void LogHidden(string reason)
     {
         if (reason == _lastHidden)
@@ -123,10 +124,10 @@ internal static class NativeButton
         }
 
         _lastHidden = reason;
-        Plugin.Log.LogInfo("Get Team Reports button hidden: " + reason);
+        Plugin.Log.LogInfo("Get Team Reports icon hidden: " + reason);
     }
 
-    private static void SyncStatus(IntPtr game, Point origin, int x, int y, string status, bool visible)
+    private static void SyncStatus(IntPtr game, int iconX, int iconY, string status, bool visible)
     {
         if (!visible || string.IsNullOrWhiteSpace(status))
         {
@@ -138,6 +139,9 @@ internal static class NativeButton
             return;
         }
 
+        var statusWidth = 280;
+        var statusX = Math.Max(8, iconX - statusWidth - 8);
+        var statusY = iconY + 3;
         if (_status == IntPtr.Zero || !IsWindow(_status))
         {
             _status = CreateWindowEx(
@@ -145,9 +149,9 @@ internal static class NativeButton
                 "STATIC",
                 status,
                 WsPopup | WsVisible,
-                x,
-                y,
-                280,
+                statusX,
+                statusY,
+                statusWidth,
                 22,
                 game,
                 IntPtr.Zero,
@@ -166,7 +170,7 @@ internal static class NativeButton
             _statusText = status;
         }
 
-        SetWindowPos(_status, new IntPtr(-1), x, y, 280, 22, SwpNoActivate | SwpShowWindow);
+        SetWindowPos(_status, new IntPtr(-1), statusX, statusY, statusWidth, 22, SwpNoActivate | SwpShowWindow);
         ShowWindow(_status, SwShowNoActivate);
     }
 
@@ -183,24 +187,109 @@ internal static class NativeButton
             _button = IntPtr.Zero;
         }
 
+        RegisterIconClass();
         _gameWindow = game;
         _button = CreateWindowEx(
             WsExTopmost | WsExToolwindow | WsExNoActivate,
-            "BUTTON",
+            ClassName,
             "Get Team Reports",
-            WsPopup | WsVisible | BsPushButton,
+            WsPopup | WsVisible,
             0,
             0,
-            190,
-            36,
+            ButtonSize,
+            ButtonSize,
             game,
             IntPtr.Zero,
-            IntPtr.Zero,
+            GetModuleHandle(null),
             IntPtr.Zero);
 
         if (_button == IntPtr.Zero)
         {
-            Plugin.Log.LogWarning("Windows could not create the Get Team Reports button.");
+            Plugin.Log.LogWarning("Windows could not create the Get Team Reports icon.");
+        }
+    }
+
+    private static void RegisterIconClass()
+    {
+        if (_classRegistered)
+        {
+            return;
+        }
+
+        var wndClass = new WndClassEx
+        {
+            cbSize = (uint)Marshal.SizeOf<WndClassEx>(),
+            lpfnWndProc = Marshal.GetFunctionPointerForDelegate(WindowCallback),
+            hInstance = GetModuleHandle(null),
+            hbrBackground = IntPtr.Zero,
+            lpszClassName = ClassName
+        };
+
+        if (RegisterClassEx(ref wndClass) == 0 && Marshal.GetLastWin32Error() != 1410)
+        {
+            Plugin.Log.LogWarning("Windows could not register the Get Team Reports icon.");
+            return;
+        }
+
+        _classRegistered = true;
+    }
+
+    private static IntPtr OnWindowMessage(IntPtr hwnd, uint message, IntPtr wParam, IntPtr lParam)
+    {
+        if (message == WmEraseBkgnd)
+        {
+            return new IntPtr(1);
+        }
+
+        if (message == WmPaint)
+        {
+            PaintIcon(hwnd);
+            return IntPtr.Zero;
+        }
+
+        return DefWindowProc(hwnd, message, wParam, lParam);
+    }
+
+    private static void PaintIcon(IntPtr hwnd)
+    {
+        var hdc = BeginPaint(hwnd, out var paint);
+        if (hdc == IntPtr.Zero)
+        {
+            return;
+        }
+
+        try
+        {
+            GetClientRect(hwnd, out var rect);
+            var background = CreateSolidBrush(_running ? 0x003232C8 : 0x002A241C);
+            FillRect(hdc, ref rect, background);
+            DeleteObject(background);
+
+            var pen = CreatePen(0, 2, 0x00F0F0F0);
+            var oldPen = SelectObject(hdc, pen);
+            var oldBrush = SelectObject(hdc, GetStockObject(5));
+            if (_running)
+            {
+                Rectangle(hdc, 8, 8, 20, 20);
+            }
+            else
+            {
+                Rectangle(hdc, 7, 5, 21, 23);
+                MoveToEx(hdc, 10, 10, IntPtr.Zero);
+                LineTo(hdc, 18, 10);
+                MoveToEx(hdc, 10, 14, IntPtr.Zero);
+                LineTo(hdc, 18, 14);
+                MoveToEx(hdc, 10, 18, IntPtr.Zero);
+                LineTo(hdc, 16, 18);
+            }
+
+            SelectObject(hdc, oldPen);
+            SelectObject(hdc, oldBrush);
+            DeleteObject(pen);
+        }
+        finally
+        {
+            EndPaint(hwnd, ref paint);
         }
     }
 
@@ -250,6 +339,8 @@ internal static class NativeButton
 
     private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
 
+    private delegate IntPtr WndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
     [StructLayout(LayoutKind.Sequential)]
     private struct Rect
     {
@@ -264,6 +355,41 @@ internal static class NativeButton
     {
         public int X;
         public int Y;
+    }
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct WndClassEx
+    {
+        public uint cbSize;
+        public uint style;
+        public IntPtr lpfnWndProc;
+        public int cbClsExtra;
+        public int cbWndExtra;
+        public IntPtr hInstance;
+        public IntPtr hIcon;
+        public IntPtr hCursor;
+        public IntPtr hbrBackground;
+        public string? lpszMenuName;
+        public string lpszClassName;
+        public IntPtr hIconSm;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PaintStruct
+    {
+        public IntPtr hdc;
+        public int fErase;
+        public Rect rcPaint;
+        public int fRestore;
+        public int fIncUpdate;
+        public int reserved1;
+        public int reserved2;
+        public int reserved3;
+        public int reserved4;
+        public int reserved5;
+        public int reserved6;
+        public int reserved7;
+        public int reserved8;
     }
 
     [DllImport("user32.dll")]
@@ -293,7 +419,7 @@ internal static class NativeButton
     [DllImport("user32.dll")]
     private static extern bool GetCursorPos(out Point lpPoint);
 
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern IntPtr CreateWindowEx(
         uint dwExStyle,
         string lpClassName,
@@ -319,4 +445,49 @@ internal static class NativeButton
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern bool SetWindowText(IntPtr hWnd, string lpString);
+
+    [DllImport("user32.dll", EntryPoint = "RegisterClassExW", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern ushort RegisterClassEx(ref WndClassEx lpwcx);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr DefWindowProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr BeginPaint(IntPtr hWnd, out PaintStruct lpPaint);
+
+    [DllImport("user32.dll")]
+    private static extern bool EndPaint(IntPtr hWnd, ref PaintStruct lpPaint);
+
+    [DllImport("user32.dll")]
+    private static extern bool InvalidateRect(IntPtr hWnd, IntPtr lpRect, bool bErase);
+
+    [DllImport("user32.dll")]
+    private static extern int FillRect(IntPtr hDC, ref Rect lprc, IntPtr hbr);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateSolidBrush(int color);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreatePen(int style, int width, int color);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr SelectObject(IntPtr hdc, IntPtr hgdiobj);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool DeleteObject(IntPtr ho);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr GetStockObject(int index);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool Rectangle(IntPtr hdc, int left, int top, int right, int bottom);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool MoveToEx(IntPtr hdc, int x, int y, IntPtr lpPoint);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool LineTo(IntPtr hdc, int x, int y);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr GetModuleHandle(string? lpModuleName);
 }

@@ -425,22 +425,16 @@ internal static class UiScan
             return false;
         }
 
-        var labels = AllTexts();
-        var tabs = CountCompetitionTabs(labels);
-        if (tabs >= 3)
-        {
-            LogDetection(true, "competition tabs " + tabs);
-            return true;
-        }
-
+        var competition = CompetitionName(CollectTextNodes());
+        var tabs = CountCompetitionTabs(OnScreenTextsNearTop());
         var clubs = CollectLeagueClubs();
-        if (TextRules.LooksLikeLeagueTableHeader(labels) && clubs.Count >= 6)
+        if (!string.IsNullOrWhiteSpace(competition) && tabs >= 3 && clubs.Count >= 2)
         {
-            LogDetection(true, "table headers and " + clubs.Count + " clubs");
+            LogDetection(true, competition + ", tabs " + tabs + ", clubs " + clubs.Count);
             return true;
         }
 
-        LogDetection(false, $"tabs={tabs} clubs={clubs.Count} texts={labels.Count}");
+        LogDetection(false, $"competition={competition ?? "none"} tabs={tabs} clubs={clubs.Count}");
         return false;
     }
 
@@ -460,60 +454,87 @@ internal static class UiScan
 
     public static List<string> CollectLeagueClubs()
     {
-        var clubs = new List<(string Name, float Y, float X)>();
-        foreach (var node in CollectTextNodes())
+        var names = new List<string>();
+        foreach (var node in CollectLeagueClubNodes())
         {
-            if (!node.OnScreen || !TextRules.IsLikelyClubName(node.Text))
-            {
-                continue;
-            }
-
-            if (node.Bound.width < 20f || node.Bound.height < 6f || node.Bound.height > 64f)
-            {
-                continue;
-            }
-
-            // League tables sit in the main content area, below the top bars.
-            if (node.Bound.y < 100f)
-            {
-                continue;
-            }
-
-            // The standings table sits on the left of the league page.
-            if (node.Bound.x > 900f)
-            {
-                continue;
-            }
-
-            clubs.Add((TextRules.Normalize(node.Text), node.Bound.y, node.Bound.x));
+            names.Add(node.Text);
         }
 
-        clubs.Sort((a, b) =>
-        {
-            var byY = a.Y.CompareTo(b.Y);
-            return byY != 0 ? byY : a.X.CompareTo(b.X);
-        });
+        return names;
+    }
 
-        var unique = new List<string>();
-        foreach (var club in clubs)
+    public static List<UiNode> CollectLeagueClubNodes()
+    {
+        var nodes = CollectTextNodes();
+        var cells = new List<TableCell>();
+        foreach (var node in nodes)
         {
-            var exists = false;
-            foreach (var seen in unique)
+            if (!node.OnScreen)
             {
-                if (TextRules.SameName(seen, club.Name))
+                continue;
+            }
+
+            cells.Add(new TableCell(node.Text, node.Name, node.Bound.x, node.Bound.y, node.Bound.width, node.Bound.height));
+        }
+
+        var picked = LeagueTable.ClubsForCompetition(cells, CompetitionName(nodes));
+        var result = new List<UiNode>();
+        foreach (var cell in picked)
+        {
+            foreach (var node in nodes)
+            {
+                if (node.OnScreen &&
+                    TextRules.SameName(node.Text, cell.Text) &&
+                    Math.Abs(node.Bound.x - cell.X) < 1f &&
+                    Math.Abs(node.Bound.y - cell.Y) < 1f)
                 {
-                    exists = true;
+                    result.Add(node);
                     break;
                 }
             }
+        }
 
-            if (!exists)
+        return result;
+    }
+
+    public static UiNode? FindLeagueClub(string clubName)
+    {
+        foreach (var node in CollectLeagueClubNodes())
+        {
+            if (TextRules.SameName(node.Text, clubName))
             {
-                unique.Add(club.Name);
+                return node;
             }
         }
 
-        return unique;
+        return null;
+    }
+
+    private static string? CompetitionName(List<UiNode> nodes)
+    {
+        foreach (var node in nodes)
+        {
+            if (node.OnScreen && string.Equals(node.Name, "CompName", StringComparison.OrdinalIgnoreCase) && node.Bound.y < 100f)
+            {
+                return node.Text;
+            }
+        }
+
+        return null;
+    }
+
+    private static List<string> OnScreenTextsNearTop()
+    {
+        var texts = new List<string>();
+        foreach (var node in CollectTextNodes())
+        {
+            if (node.OnScreen && node.Bound.y >= 36f && node.Bound.y <= 100f)
+            {
+                texts.Add(node.Text);
+            }
+        }
+
+        return texts;
     }
 
     public static List<string> VisibleTexts()

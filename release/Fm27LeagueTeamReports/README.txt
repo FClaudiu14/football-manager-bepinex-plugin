@@ -1,6 +1,6 @@
 # FM27 League Team Reports
 
-BepInEx plugin for Football Manager 27 on Windows. It adds a **Get Team Reports** button on the league screen and requests a team report for every squad of every club in that league.
+BepInEx plugin for Football Manager 27 on Windows. It adds a small Get Team Reports icon on the league screen and requests a team report for every squad of every club shown in that league table.
 
 You play as a manager, open a league, and normally have to right-click each club, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
 
@@ -26,12 +26,12 @@ You play as a manager, open a league, and normally have to right-click each club
 ## Use
 
 1. Open the league overview or league table, the screen that lists the clubs.
-2. Click **Get Team Reports** in the top bar, just left of the settings icons. The button appears only while a league page is open.
+2. Click the small report icon in the top bar, just left of the settings icons. The icon appears only while a league page is open.
 3. Leave the game focused and do not click around while it runs.
-4. A status line shows which club and squad it is working on.
-5. Click **Stop Team Reports**, or press `F8` again, to cancel.
+4. A short status line beside the icon shows which club and squad it is working on.
+5. Click the icon again, or press `F8`, to cancel.
 
-If the button does not appear, stay on the league screen and press `F8`.
+If the icon does not appear, stay on the league screen and press `F8`.
 
 By default the plugin rotates through the scouts in the list, so the reports are not all piled onto one person. To always use one scout, edit:
 
@@ -49,15 +49,4 @@ Those two files show what the plugin could see on screen.
 
 The first version follows the same menus you already use. A game patch or a different skin can move those menus, and then the helper may need a small update.
 
-## Build from source
-
-Needs the .NET 8 SDK.
-
-```bash
-dotnet test tests/Fm27LeagueTeamReports.Tests/Fm27LeagueTeamReports.Tests.csproj -c Release
-dotnet build src/Fm27LeagueTeamReports/Fm27LeagueTeamReports.csproj -c Release
-```
-
-The plugin DLL is written to `src/Fm27LeagueTeamReports/bin/Release/Fm27LeagueTeamReports.dll`.
-
-Current release: 1.0.7. This build walks the league screen with the child lookup this FM27 build actually has, so the league page can be recognised and the button can appear.
+Current release: 1.0.8.

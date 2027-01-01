@@ -1,19 +1,31 @@
 # FM27 League Team Reports
 
-BepInEx plugin for Football Manager 27 on Windows. It adds a **Get Team Reports** button on the league screen and requests a team report for every squad of every club in that league.
+BepInEx plugin for Football Manager 27 on Windows. Open a league, click the small report icon, and the plugin requests a team report for every squad of every club shown in that league table.
 
-You play as a manager, open a league, and normally have to right-click each club, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
+Normally you right-click each club, pick **Get Team Report**, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
+
+**Current release: 1.0.8**
+
+## Download
+
+1. Open the [1.0.8 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.8).
+2. Download **Fm27LeagueTeamReports-1.0.8.zip**.
+3. Unzip it. You should see a folder named `Fm27LeagueTeamReports`.
+
+You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.8.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.8.zip).
+
+The latest download is always on the [Releases](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases) page.
 
 ## What you need
 
-- Football Manager 27 on Windows, Steam
-- BepInEx 6, Unity IL2CPP, Windows 64-bit, already installed in the FM27 folder
+- Football Manager 27 on Windows, from Steam
+- BepInEx 6 for Unity IL2CPP, Windows 64-bit, already installed in the FM27 folder
 
 ## Install
 
 1. Close Football Manager 27.
 2. If an older copy is already installed, delete `BepInEx\plugins\Fm27LeagueTeamReports` first.
-3. Copy the `Fm27LeagueTeamReports` folder into:
+3. Copy the unzipped `Fm27LeagueTeamReports` folder into:
 
    `Football Manager 27\BepInEx\plugins\`
 
@@ -23,15 +35,15 @@ You play as a manager, open a league, and normally have to right-click each club
 
 4. Start the game and load your save.
 
-## Use
+## How to use
 
 1. Open the league overview or league table, the screen that lists the clubs.
-2. Click **Get Team Reports** in the top bar, just left of the settings icons. The button appears only while a league page is open.
+2. Click the small report icon in the top bar, just left of the settings icons. The icon appears only while a league page is open.
 3. Leave the game focused and do not click around while it runs.
-4. A status line shows which club and squad it is working on.
-5. Click **Stop Team Reports**, or press `F8` again, to cancel.
+4. A short status line beside the icon shows which club and squad it is working on.
+5. Click the icon again, or press `F8`, to cancel.
 
-If the button does not appear, stay on the league screen and press `F8`.
+If the icon does not appear, stay on the league screen and press `F8`.
 
 By default the plugin rotates through the scouts in the list, so the reports are not all piled onto one person. To always use one scout, edit:
 
@@ -47,7 +59,21 @@ Set `RotateScouts` to `false` and set `PreferredScout` to that scout's name.
 
 Those two files show what the plugin could see on screen.
 
-The first version follows the same menus you already use. A game patch or a different skin can move those menus, and then the helper may need a small update.
+The plugin follows the same menus you already use. A game patch or a different skin can move those menus, and then the helper may need a small update.
+
+## Changelog
+
+Short notes for each version. Full notes are in [CHANGELOG.md](CHANGELOG.md).
+
+- **1.0.8** — Small top-bar icon, shown only on a league page. Reads the clubs actually shown in that league table.
+- **1.0.7** — Walks the league screen in a way this FM27 build supports, so the league page can be recognised and the button can appear.
+- **1.0.6** — Shows the button on league overview pages, not only the table.
+- **1.0.5** — Shows the button only on league pages, and keeps a click from stopping immediately.
+- **1.0.4** — Adds a visible **Get Team Reports** button on the Football Manager window.
+- **1.0.3** — Finds game screens with the search methods this FM27 build actually has.
+- **1.0.2** — Finds game screens without a Unity search call this game does not have.
+- **1.0.1** — Stops a keyboard crash that kept the league button from appearing.
+- **1.0.0** — First version. Requests a team report for every squad of every club on a league screen.
 
 ## Build from source
 
@@ -59,5 +85,3 @@ dotnet build src/Fm27LeagueTeamReports/Fm27LeagueTeamReports.csproj -c Release
 ```
 
 The plugin DLL is written to `src/Fm27LeagueTeamReports/bin/Release/Fm27LeagueTeamReports.dll`.
-
-Current release: 1.0.7. This build walks the league screen with the child lookup this FM27 build actually has, so the league page can be recognised and the button can appear.
