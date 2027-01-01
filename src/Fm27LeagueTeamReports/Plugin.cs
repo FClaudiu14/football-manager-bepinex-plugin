@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "1.0.4";
+    public const string PluginVersion = "1.0.5";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -95,8 +95,6 @@ public sealed class Plugin : BasePlugin
 
         try
         {
-            NativeButton.Sync(Runner.IsRunning);
-
             if (Hotkeys.Pressed(Settings.DumpHotkey.Value))
             {
                 var path = UiDump.Write();
@@ -135,14 +133,11 @@ public sealed class Plugin : BasePlugin
             }
 
             var status = Runner.Status;
-            if (Runner.IsRunning || _onLeague || !string.IsNullOrWhiteSpace(status))
+            NativeButton.Sync(_onLeague || Runner.IsRunning, Runner.IsRunning, status);
+            if (_onLeague && !_loggedReady)
             {
-                Overlay.Sync(_onLeague || Runner.IsRunning, status, Runner.IsRunning);
-                if (_onLeague && !_loggedReady)
-                {
-                    _loggedReady = true;
-                    Log.LogInfo("League screen detected. Get Team Reports button should be visible.");
-                }
+                _loggedReady = true;
+                Log.LogInfo("League screen detected. Get Team Reports button should be visible.");
             }
         }
         catch (Exception ex)

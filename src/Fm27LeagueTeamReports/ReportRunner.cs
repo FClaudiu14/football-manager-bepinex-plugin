@@ -114,6 +114,7 @@ internal sealed class ReportRunner
         catch (Exception ex)
         {
             Fail("The helper hit an error: " + ex.Message);
+            Plugin.Log.LogError(ex.ToString());
         }
     }
 

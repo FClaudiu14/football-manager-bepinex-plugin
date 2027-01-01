@@ -24,12 +24,21 @@ internal static class NativeButton
     private static int _bestArea;
     private static bool _wasDown;
     private static bool _logged;
+    private static bool _loggedFailure;
     private static string _label = "";
+    private static IntPtr _status;
+    private static string _statusText = "";
 
-    public static void Sync(bool running)
+    public static void Sync(bool visible, bool running, string status)
     {
         try
         {
+            if (!visible && !running)
+            {
+                Hide();
+                return;
+            }
+
             var game = FindGameWindow();
             if (game == IntPtr.Zero || !IsWindowVisible(game) || IsIconic(game) || !Win32.IsGameForeground())
             {
@@ -63,21 +72,29 @@ internal static class NativeButton
                 _label = label;
             }
 
-            var x = origin.X + 18;
-            var y = origin.Y + 78;
-            SetWindowPos(_button, new IntPtr(-1), x, y, 190, 36, SwpNoActivate | SwpShowWindow);
+            var width = client.Right - client.Left;
+            var buttonWidth = 168;
+            var buttonHeight = 30;
+            var x = origin.X + Math.Max(18, width - 960);
+            var y = origin.Y + 14;
+            SetWindowPos(_button, new IntPtr(-1), x, y, buttonWidth, buttonHeight, SwpNoActivate | SwpShowWindow);
             ShowWindow(_button, SwShowNoActivate);
-            HandleClick(x, y, 190, 36);
+            HandleClick(x, y, buttonWidth, buttonHeight);
+            SyncStatus(game, origin, x, y + buttonHeight + 4, status, running || !string.IsNullOrWhiteSpace(status));
 
             if (!_logged)
             {
                 _logged = true;
-                Plugin.Log.LogInfo("Get Team Reports button is on the Football Manager window.");
+                Plugin.Log.LogInfo("Get Team Reports button is in the top bar of the league page.");
             }
         }
         catch (Exception ex)
         {
-            Plugin.Log.LogWarning("Could not show the Get Team Reports button: " + ex.Message);
+            if (!_loggedFailure)
+            {
+                _loggedFailure = true;
+                Plugin.Log.LogWarning("Could not show the Get Team Reports button: " + ex.Message);
+            }
         }
     }
 
@@ -87,6 +104,55 @@ internal static class NativeButton
         {
             ShowWindow(_button, SwHide);
         }
+
+        if (_status != IntPtr.Zero)
+        {
+            ShowWindow(_status, SwHide);
+        }
+    }
+
+    private static void SyncStatus(IntPtr game, Point origin, int x, int y, string status, bool visible)
+    {
+        if (!visible || string.IsNullOrWhiteSpace(status))
+        {
+            if (_status != IntPtr.Zero)
+            {
+                ShowWindow(_status, SwHide);
+            }
+
+            return;
+        }
+
+        if (_status == IntPtr.Zero || !IsWindow(_status))
+        {
+            _status = CreateWindowEx(
+                WsExTopmost | WsExToolwindow | WsExNoActivate,
+                "STATIC",
+                status,
+                WsPopup | WsVisible,
+                x,
+                y,
+                280,
+                22,
+                game,
+                IntPtr.Zero,
+                IntPtr.Zero,
+                IntPtr.Zero);
+        }
+
+        if (_status == IntPtr.Zero)
+        {
+            return;
+        }
+
+        if (_statusText != status)
+        {
+            SetWindowText(_status, status);
+            _statusText = status;
+        }
+
+        SetWindowPos(_status, new IntPtr(-1), x, y, 280, 22, SwpNoActivate | SwpShowWindow);
+        ShowWindow(_status, SwShowNoActivate);
     }
 
     private static void EnsureButton(IntPtr game)

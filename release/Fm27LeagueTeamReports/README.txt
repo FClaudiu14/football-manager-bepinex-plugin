@@ -26,7 +26,7 @@ You play as a manager, open a league, and normally have to right-click each club
 ## Use
 
 1. Open the league overview or league table, the screen that lists the clubs.
-2. Click **Get Team Reports** at the top-left of the Football Manager window.
+2. Click **Get Team Reports** in the top bar, just left of the settings icons. The button appears only while a league page is open.
 3. Leave the game focused and do not click around while it runs.
 4. A status line shows which club and squad it is working on.
 5. Click **Stop Team Reports**, or press `F8` again, to cancel.
@@ -60,4 +60,4 @@ dotnet build src/Fm27LeagueTeamReports/Fm27LeagueTeamReports.csproj -c Release
 
 The plugin DLL is written to `src/Fm27LeagueTeamReports/bin/Release/Fm27LeagueTeamReports.dll`.
 
-Current release: 1.0.4. This build puts a Windows button on the Football Manager window and reads the full league screen, because the previous scan only saw the match banner and the in-game button never appeared.
+Current release: 1.0.5. The button now appears only on a league page, in the top bar, and the club scan no longer stops as soon as it starts.

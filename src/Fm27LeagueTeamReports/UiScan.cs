@@ -192,7 +192,12 @@ internal static class UiScan
         }
         catch (Exception ex)
         {
-            Plugin.Log.LogWarning($"UI search {method.Name} failed: {ex.InnerException?.Message ?? ex.Message}");
+            var message = ex.InnerException?.Message ?? ex.Message;
+            if (message.IndexOf("Ambiguous", StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                Plugin.Log.LogWarning($"UI search {method.Name} failed: {message}");
+            }
+
             return null;
         }
     }
@@ -420,28 +425,28 @@ internal static class UiScan
 
         var labels = VisibleTexts();
         var clubs = CollectLeagueClubs();
-        if (TextRules.LooksLikeLeagueTableHeader(labels) && clubs.Count >= 8)
+        if (clubs.Count < 6)
+        {
+            return false;
+        }
+
+        if (TextRules.LooksLikeLeagueTableHeader(labels))
         {
             return true;
         }
 
+        var hasTableWord = false;
         foreach (var label in labels)
         {
-            if (TextRules.ContainsName(label, "Premier League") || TextRules.ContainsName(label, "League Table"))
+            var folded = TextRules.Fold(label);
+            if (folded is "pos" or "pld" or "pts" or "played" or "points")
             {
-                return true;
+                hasTableWord = true;
+                break;
             }
         }
 
-        foreach (var root in FindRoots())
-        {
-            if (NameLooksLikeLeague(root) && clubs.Count >= 8)
-            {
-                return true;
-            }
-        }
-
-        return clubs.Count >= 12;
+        return hasTableWord && clubs.Count >= 8;
     }
 
     public static List<string> CollectLeagueClubs()
@@ -459,14 +464,14 @@ internal static class UiScan
                 continue;
             }
 
-            // League tables sit in the main content area, below the top bar.
-            if (node.Bound.y < 48f)
+            // League tables sit in the main content area, below the top bars.
+            if (node.Bound.y < 120f)
             {
                 continue;
             }
 
-            // On the Heffem league overview the table sits on the left.
-            if (node.Bound.x > 520f)
+            // The standings table sits on the left of the league page.
+            if (node.Bound.x > 640f)
             {
                 continue;
             }
@@ -573,7 +578,17 @@ internal static class UiScan
             });
         }
 
-        foreach (var child in ChildrenOf(element))
+        List<VisualElement> children;
+        try
+        {
+            children = ChildrenOf(element);
+        }
+        catch (Exception)
+        {
+            return;
+        }
+
+        foreach (var child in children)
         {
             Walk(child, nodes, depth + 1);
         }
@@ -614,14 +629,7 @@ internal static class UiScan
 
         if (count <= 0)
         {
-            try
-            {
-                count = element.hierarchy.childCount;
-            }
-            catch (Exception)
-            {
-                return children;
-            }
+            return children;
         }
 
         for (var i = 0; i < count; i++)
@@ -632,14 +640,7 @@ internal static class UiScan
             }
             catch (Exception)
             {
-                try
-                {
-                    children.Add(element.hierarchy.ElementAt(i));
-                }
-                catch (Exception)
-                {
-                    // Skip a child the skin replaced mid-walk.
-                }
+                // Skip a child the skin replaced mid-walk.
             }
         }
 
