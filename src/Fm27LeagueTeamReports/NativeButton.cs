@@ -16,6 +16,9 @@ internal static class NativeButton
     private const uint WsExTopmost = 0x00000008;
     private const uint WsExToolwindow = 0x00000080;
     private const uint WsExNoActivate = 0x08000000;
+    private const uint WsExLayered = 0x00080000;
+    private const uint LwaColorKey = 0x00000001;
+    private const int ColorKey = 0x00FF00FF;
     private const uint WmPaint = 0x000F;
     private const uint WmEraseBkgnd = 0x0014;
     private const int ButtonWidth = 36;
@@ -82,13 +85,16 @@ internal static class NativeButton
                 InvalidateRect(_button, IntPtr.Zero, true);
             }
 
-            var width = client.Right - client.Left;
-            var height = client.Bottom - client.Top;
             var buttonWidth = ButtonWidth;
             var buttonHeight = ButtonHeight;
             var x = origin.X + 560;
             var y = origin.Y + 12;
-            PlaceBesideClub(width, height, ref x, ref y, ref buttonWidth, ref buttonHeight, origin);
+            if (!PlaceBesideClub(ref x, ref y, ref buttonWidth, ref buttonHeight))
+            {
+                Hide();
+                return;
+            }
+
             SetWindowPos(_button, new IntPtr(-1), x, y, buttonWidth, buttonHeight, SwpNoActivate | SwpShowWindow);
             ShowWindow(_button, SwShowNoActivate);
             HandleClick(x, y, buttonWidth, buttonHeight);
@@ -197,7 +203,7 @@ internal static class NativeButton
         RegisterIconClass();
         _gameWindow = game;
         _button = CreateWindowEx(
-            WsExTopmost | WsExToolwindow | WsExNoActivate,
+            WsExTopmost | WsExToolwindow | WsExNoActivate | WsExLayered,
             ClassName,
             "Get Team Reports",
             WsPopup | WsVisible,
@@ -213,7 +219,10 @@ internal static class NativeButton
         if (_button == IntPtr.Zero)
         {
             Plugin.Log.LogWarning("Windows could not create the GTR menu item.");
+            return;
         }
+
+        SetLayeredWindowAttributes(_button, ColorKey, 0, LwaColorKey);
     }
 
     private static void RegisterIconClass()
@@ -268,15 +277,27 @@ internal static class NativeButton
         try
         {
             GetClientRect(hwnd, out var rect);
-            var background = CreateSolidBrush(0x00181412);
+            var background = CreateSolidBrush(ColorKey);
             FillRect(hdc, ref rect, background);
             DeleteObject(background);
 
             SetBkMode(hdc, 1);
-            SetTextColor(hdc, _running ? 0x0020C8E0 : 0x00F4F0EC);
+            SetTextColor(hdc, _running ? 0x00F4F0EC : 0x00D8D4D0);
             var oldFont = SelectObject(hdc, HeffemFonts.TopMenu);
-            DrawText(hdc, "GTR", -1, ref rect, 0x00000001 | 0x00000004 | 0x00000020);
+            var textRect = rect;
+            textRect.Right -= 12;
+            DrawText(hdc, "GTR", -1, ref textRect, 0x00000000 | 0x00000004 | 0x00000020);
             SelectObject(hdc, oldFont);
+
+            var ink = CreatePen(0, 1, 0x00D8D4D0);
+            var oldPen = SelectObject(hdc, ink);
+            var midY = (rect.Top + rect.Bottom) / 2;
+            var chevronX = rect.Right - 9;
+            MoveToEx(hdc, chevronX - 3, midY - 2, IntPtr.Zero);
+            LineTo(hdc, chevronX, midY + 2);
+            LineTo(hdc, chevronX + 3, midY - 2);
+            SelectObject(hdc, oldPen);
+            DeleteObject(ink);
         }
         finally
         {
@@ -284,26 +305,31 @@ internal static class NativeButton
         }
     }
 
-    private static void PlaceBesideClub(int clientWidth, int clientHeight, ref int x, ref int y, ref int buttonWidth, ref int buttonHeight, Point origin)
+    private static bool PlaceBesideClub(ref int x, ref int y, ref int buttonWidth, ref int buttonHeight)
     {
         try
         {
             var club = UiScan.FindVisibleText("CLUB", 40f);
-            if (club == null || Screen.width <= 0 || Screen.height <= 0)
+            if (club?.Panel == null)
             {
-                return;
+                return false;
             }
 
-            var scaleX = clientWidth / (double)Screen.width;
-            var scaleY = clientHeight / (double)Screen.height;
-            buttonWidth = Math.Max(28, (int)Math.Round(Math.Max(club.Bound.width, 27f) * scaleX) + 8);
-            buttonHeight = Math.Max(16, (int)Math.Round(Math.Max(club.Bound.height, 20f) * scaleY));
-            x = origin.X + (int)Math.Round(club.Bound.xMax * scaleX) + 12;
-            y = origin.Y + (int)Math.Round(club.Bound.y * scaleY);
+            if (!UiClick.TryMapPanelRect(club.Panel, club.Bound, out var clubX, out var clubY, out var clubWidth, out var clubHeight))
+            {
+                return false;
+            }
+
+            var gap = Math.Max(28, clubWidth + 6);
+            buttonHeight = Math.Max(16, clubHeight);
+            buttonWidth = Math.Max(42, clubWidth + 16);
+            x = clubX + clubWidth + gap;
+            y = clubY;
+            return true;
         }
         catch (Exception)
         {
-            // Keep the fallback place near CLUB.
+            return false;
         }
     }
 
@@ -457,6 +483,9 @@ internal static class NativeButton
     [DllImport("user32.dll")]
     private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
 
+    [DllImport("user32.dll")]
+    private static extern bool SetLayeredWindowAttributes(IntPtr hwnd, int colorKey, byte alpha, uint flags);
+
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern bool SetWindowText(IntPtr hWnd, string lpString);
 
@@ -498,6 +527,9 @@ internal static class NativeButton
 
     [DllImport("gdi32.dll")]
     private static extern bool MoveToEx(IntPtr hdc, int x, int y, IntPtr lpPoint);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool LineTo(IntPtr hdc, int x, int y);
 
     [DllImport("gdi32.dll")]
     private static extern int SetBkMode(IntPtr hdc, int mode);

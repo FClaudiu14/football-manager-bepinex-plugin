@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "1.1.10";
+    public const string PluginVersion = "1.1.11";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;

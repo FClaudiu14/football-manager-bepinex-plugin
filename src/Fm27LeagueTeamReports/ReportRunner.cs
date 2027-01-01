@@ -1319,7 +1319,7 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (_menuRetries < 2 && (Time.unscaledTime - _stepStarted) > 0.25f)
+        if (_menuRetries < 2 && (Time.unscaledTime - _stepStarted) > 0.6f)
         {
             var tab = UiScan.FindCompetitionTab("Stages");
             if (tab != null && UiClick.LeftClick(tab))
@@ -1431,7 +1431,7 @@ internal sealed class ReportRunner
         if (!UiScan.StageMenuOpen())
         {
             var menu = UiScan.FindStageMenu();
-            if (menu != null && (Time.unscaledTime - _stepStarted) > 0.25f)
+            if (menu != null && (Time.unscaledTime - _stepStarted) > 0.6f)
             {
                 UiClick.LeftClick(menu);
                 PauseClick();
@@ -1466,7 +1466,7 @@ internal sealed class ReportRunner
             {
                 choice = "League Stage";
             }
-            else if ((Time.unscaledTime - _stepStarted) < 0.45f)
+            else if ((Time.unscaledTime - _stepStarted) < 1.2f)
             {
                 return;
             }
@@ -1510,7 +1510,7 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (UiScan.LooksLikeGroupTables() && (Time.unscaledTime - _stepStarted) > 0.45f)
+        if (UiScan.LooksLikeGroupTables() && (Time.unscaledTime - _stepStarted) > 1.2f)
         {
             SetStep(Step.OpenStageMenu, "Opening the full league table...");
             return;
@@ -1753,13 +1753,31 @@ internal sealed class ReportRunner
         _step = step;
         _status = status;
         _stepStarted = Time.unscaledTime;
-        _nextActionAt = Time.unscaledTime + Math.Max(0.03f, Math.Min(0.08f, _config.ClickDelayMs.Value / 1000f));
+        _nextActionAt = Time.unscaledTime + StepDelay();
         Plugin.Log.LogInfo(status);
     }
 
     private void PauseClick()
     {
-        _nextActionAt = Time.unscaledTime + 0.04f;
+        _nextActionAt = Time.unscaledTime + (FastClubPace() ? 0.04f : 0.12f);
+    }
+
+    private bool FastClubPace()
+    {
+        return _step is Step.OpenClub or Step.WaitForClub or Step.OpenClubMenu
+            or Step.WaitForTeamReportItem or Step.OpenSquadMenu or Step.CollectSquads
+            or Step.RequestSquad or Step.WaitForScouts or Step.ChooseScout
+            or Step.ConfirmReport or Step.NextSquad;
+    }
+
+    private float StepDelay()
+    {
+        if (FastClubPace())
+        {
+            return Math.Max(0.03f, Math.Min(0.08f, _config.ClickDelayMs.Value / 1000f));
+        }
+
+        return Math.Max(0.08f, Math.Min(0.18f, _config.ClickDelayMs.Value / 1000f));
     }
 
     private bool TimedOut()

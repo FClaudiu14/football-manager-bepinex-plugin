@@ -77,6 +77,41 @@ internal static class UiClick
         return true;
     }
 
+    public static bool TryMapPanelRect(IPanel? panel, Rect bound, out int screenX, out int screenY, out int screenWidth, out int screenHeight)
+    {
+        screenX = 0;
+        screenY = 0;
+        screenWidth = 0;
+        screenHeight = 0;
+        if (panel == null)
+        {
+            return false;
+        }
+
+        try
+        {
+            if (!TryClientPoint(panel, new Vector2(bound.x, bound.y), out var left, out var top) ||
+                !TryClientPoint(panel, new Vector2(bound.xMax, bound.yMax), out var right, out var bottom))
+            {
+                return false;
+            }
+
+            if (!Win32.TryClientToScreen(left, top, Screen.width, Screen.height, out screenX, out screenY) ||
+                !Win32.TryClientToScreen(right, bottom, Screen.width, Screen.height, out var screenRight, out var screenBottom))
+            {
+                return false;
+            }
+
+            screenWidth = Math.Max(1, screenRight - screenX);
+            screenHeight = Math.Max(1, screenBottom - screenY);
+            return true;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
     public static bool TryPoint(UiNode node, out int screenX, out int screenY)
     {
         screenX = 0;

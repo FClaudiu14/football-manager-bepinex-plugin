@@ -2,6 +2,11 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.11
+
+- GTR sits on the same top row as PORTAL, SQUAD, TACTICS, RECRUITMENT, TRAINING, and CLUB, with the same font, size, and color.
+- The helper stays slower while opening the league Stages page, then uses the faster speed after it starts opening clubs for team reports.
+
 ## 1.1.10
 
 - Menu steps wait less between clicks, and still wait until each menu is open.
