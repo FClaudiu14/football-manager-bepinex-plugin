@@ -2,6 +2,12 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.8
+
+- The helper remembers each finished squad, not only finished clubs.
+- If you stop and press Start again, squads that already got a report are skipped, and the helper continues from the next unfinished squad.
+- That squad memory stays until Football Manager is fully closed, and Reset Progress clears it.
+
 ## 1.1.7
 
 - The helper checks for the confirmation popup only on the first team report after the game is launched.

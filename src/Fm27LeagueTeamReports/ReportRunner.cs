@@ -183,7 +183,7 @@ internal sealed class ReportRunner
         _clubIndex = 0;
         _squadIndex = 0;
         _status = _scouts.Count > 0 ? "Progress cleared. Pick a scout, then press Start." : "Progress cleared. Press Refresh scouts to read the scout list.";
-        Plugin.Log.LogInfo("Finished-club progress was cleared. The saved scout list was kept.");
+        Plugin.Log.LogInfo("Finished club and squad progress was cleared. The saved scout list was kept.");
     }
 
     public void Start()
@@ -219,18 +219,11 @@ internal sealed class ReportRunner
         _readingScouts = false;
         foreach (var club in _clubs)
         {
+            RestoreSessionProgress(club);
             if (_config.SkipOwnClub.Value && HumanClub.Matches(club.Name, _managedClub))
             {
                 club.Skipped = true;
             }
-
-            if (IsFinished(club))
-            {
-                continue;
-            }
-
-            club.Done = 0;
-            club.Squads.Clear();
         }
 
         SetStep(Step.OpenClub, "Starting the team reports.");
@@ -691,7 +684,7 @@ internal sealed class ReportRunner
         }
 
         _currentClub = _clubs[_clubIndex].Name;
-        _squadIndex = 0;
+        _squadIndex = SquadProgress.NextUnfinished(_clubs[_clubIndex].Done, _clubs[_clubIndex].Squads.Count);
         _menuRetries = 0;
         _reportClicks = 0;
         var node = UiScan.FindLeagueClub(_currentClub);
@@ -853,14 +846,28 @@ internal sealed class ReportRunner
         var club = _clubs[_clubIndex];
         club.Squads.Clear();
         club.Squads.AddRange(found);
+        club.Done = SquadProgress.NextUnfinished(club.Done, club.Squads.Count);
+        _squadIndex = club.Done;
         RememberClub(club);
         Plugin.Log.LogInfo($"{_currentClub} squads: {string.Join(", ", club.Squads)}");
+        if (club.Done > 0 && club.Done < club.Squads.Count)
+        {
+            Plugin.Log.LogInfo("Skipping " + club.Done + " finished squad report(s) for " + _currentClub + ".");
+        }
+
+        if (IsFinished(club))
+        {
+            SetStep(Step.ReturnToLeague, $"Finished {_currentClub}.");
+            return;
+        }
+
         SetStep(Step.RequestSquad, $"{_currentClub}: {club.Squads.Count} squads.");
     }
 
     private void RequestSquad()
     {
         var club = _clubs[_clubIndex];
+        _squadIndex = SquadProgress.NextUnfinished(Math.Max(_squadIndex, club.Done), club.Squads.Count);
         if (_squadIndex >= club.Squads.Count)
         {
             SetStep(Step.ReturnToLeague, $"Finished {_currentClub}.");
@@ -1140,7 +1147,7 @@ internal sealed class ReportRunner
 
     private static bool IsFinished(ClubPlan club)
     {
-        return club.Squads.Count > 0 && club.Done >= club.Squads.Count;
+        return SquadProgress.ClubFinished(club.Done, club.Squads.Count);
     }
 
     private void RememberClub(ClubPlan club)
