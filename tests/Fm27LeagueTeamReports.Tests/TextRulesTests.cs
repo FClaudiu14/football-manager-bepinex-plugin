@@ -52,6 +52,8 @@ public class TextRulesTests
         Assert.False(TextRules.IsLikelyScoutName("Jump to Bookmarks"));
         Assert.False(TextRules.IsLikelyScoutName("Go To: FM Menu"));
         Assert.True(TextRules.IsLikelyScoutName("Nick Theslof"));
+        Assert.False(TextRules.IsLikelyScoutName("Youth Recruitment"));
+        Assert.False(TextRules.IsLikelyScoutName("Average Age"));
     }
 
     [Fact]

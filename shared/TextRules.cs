@@ -166,8 +166,16 @@ internal static class TextRules
             return false;
         }
 
+        var folded = Fold(value);
+        if (folded is "average age" or "youth recruitment" or "senior squad" or "scouting" or "recruitment team" or "club job")
+        {
+            return false;
+        }
+
         // Scout rows are person names. A single token is allowed, but menu verbs are not.
-        if (value.Contains("report", StringComparison.OrdinalIgnoreCase) ||
+        if (folded.Contains("report", StringComparison.Ordinal) ||
+            folded.Contains("recruitment", StringComparison.Ordinal) ||
+            folded.Contains("average age", StringComparison.Ordinal) ||
             value.Contains("job", StringComparison.OrdinalIgnoreCase) ||
             value.Contains(':') ||
             value.StartsWith("Navigation", StringComparison.OrdinalIgnoreCase) ||

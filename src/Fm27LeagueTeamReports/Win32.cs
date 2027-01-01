@@ -135,9 +135,68 @@ internal static class Win32
         mouse_event(up, 0, 0, 0, UIntPtr.Zero);
     }
 
+    public static bool TryWindowCenter(out int screenX, out int screenY)
+    {
+        screenX = 0;
+        screenY = 0;
+        var hwnd = NativeButton.GameWindow;
+        if (hwnd == IntPtr.Zero)
+        {
+            hwnd = GetForegroundWindow();
+        }
+
+        if (hwnd == IntPtr.Zero || !GetClientRect(hwnd, out var rect) || rect.Width <= 0 || rect.Height <= 0)
+        {
+            return false;
+        }
+
+        var center = new Point { X = rect.Width / 2, Y = rect.Height / 2 };
+        if (!ClientToScreen(hwnd, ref center))
+        {
+            return false;
+        }
+
+        screenX = center.X;
+        screenY = center.Y;
+        return true;
+    }
+
     public static void Scroll(int screenX, int screenY, int wheelDelta)
     {
         SetCursorPos(screenX, screenY);
+        System.Threading.Thread.Sleep(80);
+        SendWheel(wheelDelta);
+    }
+
+    public static bool ScrollWindowCenter(int notches)
+    {
+        if (!TryWindowCenter(out var x, out var y) || !IsGameForeground())
+        {
+            return false;
+        }
+
+        if (notches == 0)
+        {
+            notches = -4;
+        }
+
+        var direction = notches < 0 ? -1 : 1;
+        var count = Math.Abs(notches);
+        Plugin.Log.LogInfo($"Moving the cursor to the screen center {x},{y} and scrolling {count} wheel notch(es).");
+        SetCursorPos(x, y);
+        System.Threading.Thread.Sleep(120);
+        for (var i = 0; i < count; i++)
+        {
+            SendWheel(direction * 120);
+            System.Threading.Thread.Sleep(40);
+        }
+
+        return true;
+    }
+
+    private static void SendWheel(int wheelDelta)
+    {
+        // The same mouse path already used for clicks on this game.
         mouse_event(MouseeventfWheel, 0, 0, unchecked((uint)wheelDelta), UIntPtr.Zero);
     }
 

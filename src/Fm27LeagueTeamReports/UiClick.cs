@@ -16,6 +16,28 @@ internal static class UiClick
         return Click(node, rightButton: false);
     }
 
+    public static bool LeftClickArrow(UiNode node)
+    {
+        if (node?.Panel == null || !TryClientPoint(node.Panel, new Vector2(node.Bound.xMax - 8f, node.Bound.center.y), out var clientX, out var clientY))
+        {
+            return node != null && LeftClick(node);
+        }
+
+        if (!Win32.TryClientToScreen(clientX, clientY, Screen.width, Screen.height, out var x, out var y))
+        {
+            return LeftClick(node);
+        }
+
+        Plugin.Log.LogInfo($"Left click '{node.Text}' arrow at {x},{y}.");
+        Win32.LeftClick(x, y);
+        return true;
+    }
+
+    public static bool ScrollWindowCenter(int notches)
+    {
+        return Win32.ScrollWindowCenter(notches);
+    }
+
     public static bool RightClick(UiNode node)
     {
         return Click(node, rightButton: true);

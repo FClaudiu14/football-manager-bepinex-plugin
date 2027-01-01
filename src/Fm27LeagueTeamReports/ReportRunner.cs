@@ -63,6 +63,7 @@ internal sealed class ReportRunner
     private int _menuRetries;
     private int _scoutScrolls;
     private int _scoutIdleScrolls;
+    private int _reportClicks;
     private bool _readingScouts;
     private string _status = "";
     private string _currentClub = "";
@@ -500,11 +501,9 @@ internal sealed class ReportRunner
 
     private void ScrollRecruitment()
     {
-        var anchor = UiScan.FindRecruitmentTableAnchor();
-        if (anchor != null)
+        if (!UiClick.ScrollWindowCenter(-5))
         {
-            UiClick.Hover(anchor);
-            UiClick.Scroll(anchor, -360);
+            Plugin.Log.LogWarning("The recruitment list could not be scrolled from the screen center.");
         }
 
         _scoutScrolls++;
@@ -598,6 +597,7 @@ internal sealed class ReportRunner
         _currentClub = _clubs[_clubIndex].Name;
         _squadIndex = 0;
         _menuRetries = 0;
+        _reportClicks = 0;
         var node = UiScan.FindLeagueClub(_currentClub);
         if (node == null)
         {
@@ -700,7 +700,20 @@ internal sealed class ReportRunner
             return;
         }
 
-        UiClick.Hover(item);
+        if (ReadSquadNames().Count > 0)
+        {
+            SetStep(Step.CollectSquads, "Reading the squads for this club...");
+            return;
+        }
+
+        if (_reportClicks == 0)
+        {
+            UiClick.LeftClick(item);
+            _reportClicks = 1;
+            SetStep(Step.CollectSquads, "Clicking Get Team Report...");
+            return;
+        }
+
         SetStep(Step.CollectSquads, "Opening the squad list beside Get Team Report...");
     }
 
@@ -710,9 +723,18 @@ internal sealed class ReportRunner
         if (found.Count == 0)
         {
             var report = UiScan.FindByText(_config.GetTeamReportLabel.Value);
-            if (report != null)
+            if (report != null && _reportClicks < 3)
             {
-                UiClick.Hover(report);
+                if (_reportClicks == 1)
+                {
+                    UiClick.LeftClickArrow(report);
+                }
+                else
+                {
+                    UiClick.LeftClick(report);
+                }
+
+                _reportClicks++;
             }
 
             if (TimedOut())

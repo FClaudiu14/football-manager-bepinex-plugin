@@ -709,7 +709,7 @@ internal static class UiScan
                     continue;
                 }
 
-                if (person == null || node.Bound.x < person.Bound.x)
+                if (person == null || node.Bound.x > person.Bound.x)
                 {
                     person = node;
                 }

@@ -2,6 +2,12 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.0.15
+
+- Recruitment Team is scrolled from the center of the screen with real mouse-wheel notches until no new scouts appear.
+- Get Team Report is clicked, not only hovered, so the squad submenu can open. The helper then picks each squad and the chosen scout.
+- Facility labels such as Youth Recruitment and Average Age are not treated as scout names.
+
 ## 1.0.14
 
 - After the club-name right-click, only the Get Team Report submenu counts as a squad list. Club-page labels such as Premier League are ignored.
