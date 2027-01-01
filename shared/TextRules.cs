@@ -1,0 +1,189 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+
+namespace Fm27LeagueTeamReports;
+
+internal static class TextRules
+{
+    private static readonly HashSet<string> IgnoredLabels = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "overview", "table", "fixtures", "results", "news", "transfers", "history",
+        "statistics", "stats", "team report", "get team report", "apply for job",
+        "declare interest in job", "in-game editor", "continue", "search", "messages",
+        "portal", "squad", "tactics", "recruitment", "training", "club", "competitions",
+        "pos", "p", "w", "d", "l", "pts", "gd", "gf", "ga", "form", "club", "team",
+        "played", "points", "home", "away", "first team", "reserves", "under 20s",
+        "under 18s", "under 21s", "main stadium", "used capacity", "surface",
+        "stadium condition", "pitch dimensions", "year built", "season ticket holders",
+        "average season ticket price", "average ticket price", "key people", "veterans",
+        "league history", "nickname", "region", "nation", "division", "professional status",
+        "year founded", "reputation", "chairman", "head coach", "captain", "get team reports",
+        "stop", "dump ui"
+    };
+
+    public static string Normalize(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return string.Empty;
+        }
+
+        var trimmed = text.Trim();
+        var builder = new StringBuilder(trimmed.Length);
+        var pendingSpace = false;
+        foreach (var ch in trimmed)
+        {
+            if (char.IsWhiteSpace(ch))
+            {
+                pendingSpace = builder.Length > 0;
+                continue;
+            }
+
+            if (pendingSpace)
+            {
+                builder.Append(' ');
+                pendingSpace = false;
+            }
+
+            builder.Append(ch);
+        }
+
+        return builder.ToString();
+    }
+
+    public static string Fold(string? text)
+    {
+        var normalized = Normalize(text).ToLowerInvariant();
+        var formD = normalized.Normalize(NormalizationForm.FormD);
+        var builder = new StringBuilder(formD.Length);
+        foreach (var ch in formD)
+        {
+            if (CharUnicodeInfo.GetUnicodeCategory(ch) != UnicodeCategory.NonSpacingMark)
+            {
+                builder.Append(ch);
+            }
+        }
+
+        return builder.ToString().Normalize(NormalizationForm.FormC);
+    }
+
+    public static bool SameName(string? left, string? right)
+    {
+        var a = Fold(left);
+        var b = Fold(right);
+        return a.Length > 0 && a == b;
+    }
+
+    public static bool ContainsName(string? haystack, string? needle)
+    {
+        var a = Fold(haystack);
+        var b = Fold(needle);
+        return b.Length > 0 && a.Contains(b, StringComparison.Ordinal);
+    }
+
+    public static bool IsIgnoredLabel(string? text)
+    {
+        return IgnoredLabels.Contains(Normalize(text));
+    }
+
+    public static bool IsLikelyClubName(string? text)
+    {
+        var value = Normalize(text);
+        if (value.Length < 3 || value.Length > 48)
+        {
+            return false;
+        }
+
+        if (IsIgnoredLabel(value) || IsMostlyNumeric(value) || LooksLikeDate(value))
+        {
+            return false;
+        }
+
+        if (value.Any(char.IsDigit) && value.Count(char.IsLetter) < 3)
+        {
+            return false;
+        }
+
+        return value.Any(char.IsLetter);
+    }
+
+    public static bool IsLikelyScoutName(string? text)
+    {
+        var value = Normalize(text);
+        if (value.Length < 3 || value.Length > 60)
+        {
+            return false;
+        }
+
+        if (IsIgnoredLabel(value) || IsMostlyNumeric(value))
+        {
+            return false;
+        }
+
+        var letters = value.Count(char.IsLetter);
+        if (letters < 3)
+        {
+            return false;
+        }
+
+        // Scout rows are person names. A single token is allowed, but menu verbs are not.
+        if (value.Contains("report", StringComparison.OrdinalIgnoreCase) ||
+            value.Contains("job", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public static bool IsLikelySquadName(string? text, string? clubName)
+    {
+        var value = Normalize(text);
+        if (!IsLikelyClubName(value) && !ContainsName(value, clubName))
+        {
+            return false;
+        }
+
+        if (IsIgnoredLabel(value))
+        {
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(clubName))
+        {
+            return true;
+        }
+
+        return ContainsName(value, clubName) || Fold(clubName).Contains(Fold(value), StringComparison.Ordinal);
+    }
+
+    public static bool LooksLikeLeagueTableHeader(IEnumerable<string> labels)
+    {
+        var folded = labels.Select(Fold).Where(x => x.Length > 0).ToHashSet(StringComparer.Ordinal);
+        var hits = 0;
+        foreach (var marker in new[] { "pos", "pts", "pld", "played", "gd", "club", "team" })
+        {
+            if (folded.Contains(marker))
+            {
+                hits++;
+            }
+        }
+
+        return hits >= 2 || folded.Contains("league table");
+    }
+
+    private static bool IsMostlyNumeric(string value)
+    {
+        var digits = value.Count(char.IsDigit);
+        var letters = value.Count(char.IsLetter);
+        return digits > 0 && letters == 0;
+    }
+
+    private static bool LooksLikeDate(string value)
+    {
+        return value.Count(ch => ch == '/' || ch == '-' || ch == '.') >= 2 && value.Any(char.IsDigit);
+    }
+}

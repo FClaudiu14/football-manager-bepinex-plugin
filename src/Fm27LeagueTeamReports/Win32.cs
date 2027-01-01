@@ -1,0 +1,120 @@
+using System;
+using System.Runtime.InteropServices;
+
+namespace Fm27LeagueTeamReports;
+
+internal static class Win32
+{
+    private const uint MouseeventfLeftdown = 0x0002;
+    private const uint MouseeventfLeftup = 0x0004;
+    private const uint MouseeventfRightdown = 0x0008;
+    private const uint MouseeventfRightup = 0x0010;
+    private const uint MouseeventfWheel = 0x0800;
+    private const uint KeyeventfKeyup = 0x0002;
+    private const byte VkEscape = 0x1B;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Rect
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+        public int Width => Right - Left;
+        public int Height => Bottom - Top;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Point
+    {
+        public int X;
+        public int Y;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    private static extern bool GetClientRect(IntPtr hWnd, out Rect lpRect);
+
+    [DllImport("user32.dll")]
+    private static extern bool ClientToScreen(IntPtr hWnd, ref Point lpPoint);
+
+    [DllImport("user32.dll")]
+    private static extern bool SetCursorPos(int x, int y);
+
+    [DllImport("user32.dll")]
+    private static extern void mouse_event(uint dwFlags, uint dx, uint dy, uint dwData, UIntPtr dwExtraInfo);
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+
+    [DllImport("user32.dll")]
+    private static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
+
+    public static bool IsGameForeground()
+    {
+        var hwnd = GetForegroundWindow();
+        if (hwnd == IntPtr.Zero)
+        {
+            return false;
+        }
+
+        GetWindowThreadProcessId(hwnd, out var pid);
+        return pid == (uint)Environment.ProcessId;
+    }
+
+    public static bool TryClientToScreen(int clientX, int clientY, int screenWidth, int screenHeight, out int screenX, out int screenY)
+    {
+        screenX = 0;
+        screenY = 0;
+        var hwnd = GetForegroundWindow();
+        if (hwnd == IntPtr.Zero || !GetClientRect(hwnd, out var rect) || rect.Width <= 0 || rect.Height <= 0)
+        {
+            return false;
+        }
+
+        var origin = new Point();
+        if (!ClientToScreen(hwnd, ref origin))
+        {
+            return false;
+        }
+
+        var scaledX = screenWidth > 0 ? clientX * rect.Width / screenWidth : clientX;
+        var scaledY = screenHeight > 0 ? clientY * rect.Height / screenHeight : clientY;
+        screenX = origin.X + scaledX;
+        screenY = origin.Y + scaledY;
+        return true;
+    }
+
+    public static void MoveTo(int screenX, int screenY)
+    {
+        SetCursorPos(screenX, screenY);
+    }
+
+    public static void LeftClick(int screenX, int screenY)
+    {
+        SetCursorPos(screenX, screenY);
+        mouse_event(MouseeventfLeftdown, 0, 0, 0, UIntPtr.Zero);
+        mouse_event(MouseeventfLeftup, 0, 0, 0, UIntPtr.Zero);
+    }
+
+    public static void RightClick(int screenX, int screenY)
+    {
+        SetCursorPos(screenX, screenY);
+        mouse_event(MouseeventfRightdown, 0, 0, 0, UIntPtr.Zero);
+        mouse_event(MouseeventfRightup, 0, 0, 0, UIntPtr.Zero);
+    }
+
+    public static void Scroll(int screenX, int screenY, int wheelDelta)
+    {
+        SetCursorPos(screenX, screenY);
+        mouse_event(MouseeventfWheel, 0, 0, unchecked((uint)wheelDelta), UIntPtr.Zero);
+    }
+
+    public static void PressEscape()
+    {
+        keybd_event(VkEscape, 0, 0, UIntPtr.Zero);
+        keybd_event(VkEscape, 0, KeyeventfKeyup, UIntPtr.Zero);
+    }
+}

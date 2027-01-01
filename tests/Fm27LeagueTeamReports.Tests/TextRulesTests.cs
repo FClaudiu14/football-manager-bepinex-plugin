@@ -1,0 +1,36 @@
+using Fm27LeagueTeamReports;
+using Xunit;
+
+namespace Fm27LeagueTeamReports.Tests;
+
+public class TextRulesTests
+{
+    [Fact]
+    public void SameName_IgnoresAccentsAndSpacing()
+    {
+        Assert.True(TextRules.SameName("Club Atlético Tucumán", "  club atletico   tucuman "));
+    }
+
+    [Fact]
+    public void ClubName_RejectsTableHeadersAndNumbers()
+    {
+        Assert.False(TextRules.IsLikelyClubName("Pts"));
+        Assert.False(TextRules.IsLikelyClubName("12"));
+        Assert.True(TextRules.IsLikelyClubName("Club Atlético Tucumán"));
+    }
+
+    [Fact]
+    public void SquadName_AcceptsReserveAndYouthSides()
+    {
+        Assert.True(TextRules.IsLikelySquadName("Club Atlético Tucumán Reserves", "Club Atlético Tucumán"));
+        Assert.True(TextRules.IsLikelySquadName("Club Atlético Tucumán Under 20s", "Club Atlético Tucumán"));
+        Assert.False(TextRules.IsLikelySquadName("Get Team Report", "Club Atlético Tucumán"));
+    }
+
+    [Fact]
+    public void LeagueHeader_NeedsTableWords()
+    {
+        Assert.True(TextRules.LooksLikeLeagueTableHeader(new[] { "Pos", "Club", "Pts" }));
+        Assert.False(TextRules.LooksLikeLeagueTableHeader(new[] { "Overview", "Transfers" }));
+    }
+}
