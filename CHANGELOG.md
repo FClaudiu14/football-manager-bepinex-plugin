@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to FM27 League Team Reports.
+
+## 1.0.7
+
+- Walks the league screen with the child lookup this FM27 build actually has.
+- The league page can be recognised, so **Get Team Reports** can appear.
+
+## 1.0.6
+
+- Recognises league pages from their tabs, not only from a standings club list.
+- The button can show on the league overview as well as the league table.
+
+## 1.0.5
+
+- Shows **Get Team Reports** only while a league page is open.
+- Puts the button in the top bar.
+- Fixes a click that stopped immediately because reading the screen crashed.
+
+## 1.0.4
+
+- Adds a visible Windows **Get Team Reports** button on the Football Manager window.
+- Scans more of the game screen so the league page can be found.
+
+## 1.0.3
+
+- Uses the Unity search methods this FM27 build actually has, so the plugin can find the game screens.
+
+## 1.0.2
+
+- Finds game screens without `Resources.FindObjectsOfTypeAll`, which this game build does not have.
+
+## 1.0.1
+
+- Stops a crash from `UnityEngine.Input.GetKeyDown`, which this game build does not support.
+- Hotkeys now use Windows key state.
+
+## 1.0.0
+
+- First version.
+- Adds **Get Team Reports** for a league screen.
+- Requests a team report for every squad of every club in that league.
