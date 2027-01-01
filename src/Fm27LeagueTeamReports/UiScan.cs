@@ -634,6 +634,11 @@ internal static class UiScan
 
     public static bool MenuLooksLikeOwnClub(string clubName)
     {
+        if (FindByText("Get Team Report") != null)
+        {
+            return false;
+        }
+
         foreach (var node in CollectTextNodes())
         {
             if (!node.OnScreen)
@@ -648,10 +653,7 @@ internal static class UiScan
 
             if (TextRules.SameName(node.Text, clubName + " Overview") || TextRules.SameName(node.Text, clubName + " Squad"))
             {
-                if (FindByText("Get Team Report") == null)
-                {
-                    return true;
-                }
+                return true;
             }
         }
 
@@ -660,9 +662,17 @@ internal static class UiScan
 
     public static bool ClubMenuOpen(string clubName)
     {
-        return FindByText("Get Team Report") != null ||
-               FindByText("Hold Team Meeting") != null ||
-               (FindByText("In-Game Editor") != null && FindByText("News") != null);
+        if (FindByText("Get Team Report") != null || FindByText("Hold Team Meeting") != null)
+        {
+            return true;
+        }
+
+        var editor = FindByText("In-Game Editor");
+        var news = FindByText("News");
+        return editor != null &&
+               news != null &&
+               editor.Bound.y > 100f &&
+               Math.Abs(editor.Bound.y - news.Bound.y) < 80f;
     }
 
     public static List<ScoutRow> CollectRecruitmentScouts()

@@ -2,6 +2,13 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.5
+
+- The helper skips only your own club. In this save that club is AFC Telford.
+- A club such as Bournemouth is no longer marked as your club just because its page or menu looked similar.
+- If Get Team Report is on the menu, the helper continues the report instead of skipping the club.
+- If a menu stays open, the helper still tries to go back to the league.
+
 ## 1.1.4
 
 - After reading the Stages table, the helper clicks the club name in that main league table.

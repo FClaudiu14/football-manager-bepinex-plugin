@@ -752,7 +752,15 @@ internal sealed class ReportRunner
 
     private void WaitForTeamReportItem()
     {
-        if (UiScan.MenuLooksLikeOwnClub(_currentClub))
+        if (UiScan.FindByText(_config.GetTeamReportLabel.Value) != null)
+        {
+            SetStep(Step.OpenSquadMenu, "Choosing a squad...");
+            return;
+        }
+
+        if (_config.SkipOwnClub.Value &&
+            HumanClub.Matches(_currentClub, _managedClub) &&
+            UiScan.MenuLooksLikeOwnClub(_currentClub))
         {
             MarkSkipped(_currentClub);
             CloseOpenMenu();
@@ -763,12 +771,6 @@ internal sealed class ReportRunner
         if (UiScan.ConfirmPopupOpen())
         {
             SetStep(Step.ConfirmReport, "Confirming the team report...");
-            return;
-        }
-
-        if (UiScan.FindByText(_config.GetTeamReportLabel.Value) != null)
-        {
-            SetStep(Step.OpenSquadMenu, "Choosing a squad...");
             return;
         }
 
@@ -1020,6 +1022,10 @@ internal sealed class ReportRunner
         if (MenuStillOpen())
         {
             CloseOpenMenu();
+            if (TimedOut())
+            {
+                ClickBack(true);
+            }
         }
 
         if (TimedOut())
@@ -1075,12 +1081,15 @@ internal sealed class ReportRunner
         Win32.PressEscape();
     }
 
-    private void ClickBack()
+    private void ClickBack(bool evenIfMenuOpen = false)
     {
         if (MenuStillOpen())
         {
             CloseOpenMenu();
-            return;
+            if (!evenIfMenuOpen)
+            {
+                return;
+            }
         }
 
         var back = FindBackControl();
@@ -1146,8 +1155,18 @@ internal sealed class ReportRunner
 
     private void MarkSkipped(string clubName)
     {
-        _managedClub = clubName;
-        HumanClub.Remember(clubName);
+        if (!string.IsNullOrWhiteSpace(_managedClub) && !HumanClub.Matches(clubName, _managedClub))
+        {
+            Plugin.Log.LogInfo("Not marking " + clubName + " as your club. Your club is " + _managedClub + ".");
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_managedClub))
+        {
+            _managedClub = clubName;
+            HumanClub.Remember(clubName);
+        }
+
         foreach (var club in _clubs)
         {
             if (HumanClub.Matches(club.Name, clubName))
