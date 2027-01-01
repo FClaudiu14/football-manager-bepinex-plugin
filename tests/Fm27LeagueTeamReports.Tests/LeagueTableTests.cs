@@ -35,4 +35,37 @@ public class LeagueTableTests
 
         Assert.Equal(new[] { "Notts Co", "Blackpool" }, clubs.ConvertAll(club => club.Text));
     }
+
+    [Fact]
+    public void ClubsForCompetition_ReadsTheVisibleStagesTable()
+    {
+        var cells = new List<TableCell>
+        {
+            new("Premier League", "CompName", 44, 60, 71, 16),
+            new("League Table", "label", 237, 122, 69, 16),
+            new("League Table", "text", 547, 254, 194, 16),
+            new("League Table", "primary-text", 1116, 443, 72, 20),
+            new("Pos", "text", 40, 163, 51, 15),
+            new("Team", "text", 140, 163, 1241, 15),
+            new("Pld", "text", 1390, 163, 14, 15),
+            new("Pts", "text", 1614, 163, 14, 15),
+            new("1", "Position", 36, 184, 29, 24),
+            new("Spurs", "primary-text", 156, 187, 30, 16),
+            new("2", "Position", 36, 207, 29, 24),
+            new("Sunderland", "primary-text", 156, 211, 60, 16),
+            new("3", "Position", 36, 231, 29, 24),
+            new("AFC Telford", "primary-text", 156, 235, 70, 16),
+            new("20", "Position", 36, 639, 29, 24),
+            new("Ipswich", "primary-text", 156, 643, 42, 16),
+            new("Pos", "text", 1128, 516, 51, 15),
+            new("Team", "text", 1183, 516, 266, 15),
+            new("Pld", "text", 1460, 518, 14, 15),
+            new("1", "Position", 1124, 534, 28, 20),
+            new("Spurs", "primary-text", 1199, 536, 30, 16)
+        };
+
+        var clubs = LeagueTable.ClubsForCompetition(cells, "Premier League");
+
+        Assert.Equal(new[] { "Spurs", "Sunderland", "AFC Telford", "Ipswich" }, clubs.ConvertAll(club => club.Text));
+    }
 }

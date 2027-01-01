@@ -2,6 +2,12 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.3
+
+- If the Stages league table is already on screen, the helper accepts it and reads every club name.
+- Other League Table labels on the same page no longer make the helper think the table is missing.
+- Refresh scouts, Reset Progress, Close, and Start are bold again. The button text is a bit smaller than 1.1.2.
+
 ## 1.1.2
 
 - After Start, the helper clicks Stages, then clicks Stages again. Only after that does it click the second dropdown below, which is League Table or Overall Table.

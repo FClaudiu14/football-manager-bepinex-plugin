@@ -1071,7 +1071,12 @@ internal static class UiScan
 
         foreach (var node in CollectTextNodes())
         {
-            if (!node.OnScreen || node.Bound.y < menu.Bound.y + 16f)
+            if (!node.OnScreen || node.Bound.y < menu.Bound.y + 16f || node.Bound.y > menu.Bound.y + 140f)
+            {
+                continue;
+            }
+
+            if (Math.Abs(node.Bound.x - menu.Bound.x) > 220f)
             {
                 continue;
             }
@@ -1117,8 +1122,13 @@ internal static class UiScan
 
     public static bool StageTableReady()
     {
+        if (CollectLeagueClubs().Count < 2)
+        {
+            return false;
+        }
+
         var menu = FindStageMenu();
-        return menu != null && StageChoice.IsWanted(menu.Text) && !StageMenuOpen() && CollectLeagueClubs().Count >= 2;
+        return menu != null && StageChoice.IsWanted(menu.Text);
     }
 
     public static UiNode? FindStageTableAnchor()

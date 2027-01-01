@@ -1330,7 +1330,7 @@ internal sealed class ReportRunner
     private void OpenStageMenu()
     {
         var menu = UiScan.FindStageMenu();
-        if (menu != null && StageChoice.IsWanted(menu.Text) && !UiScan.StageMenuOpen() && UiScan.CollectLeagueClubs().Count >= 2)
+        if (UiScan.StageTableReady())
         {
             SetStep(Step.ReadStageClubs, "Reading every team from the Stages table...");
             return;
