@@ -134,6 +134,32 @@ internal static class TextRules
         return a.Contains(b, StringComparison.Ordinal) || b.Contains(a, StringComparison.Ordinal);
     }
 
+    public static bool IsUsableManagedClubName(string? text)
+    {
+        var value = Normalize(text);
+        if (!IsLikelyClubName(value) || value.Length < 5)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public static string? PreferManagedClubName(string? bannerClub, string? otherClub)
+    {
+        if (IsUsableManagedClubName(bannerClub))
+        {
+            return Normalize(bannerClub);
+        }
+
+        if (IsUsableManagedClubName(otherClub))
+        {
+            return Normalize(otherClub);
+        }
+
+        return null;
+    }
+
     public static bool IsIgnoredLabel(string? text)
     {
         return IgnoredLabels.Contains(Normalize(text));

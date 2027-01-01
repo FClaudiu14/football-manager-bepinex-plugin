@@ -2,6 +2,11 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.16
+
+- On Premier League, the helper reads AFC Telford from the match banner and skips only that club.
+- A short club code is not saved as your club. Brazil and Colombia no longer reuse FOR.
+
 ## 1.1.15
 
 - After Refresh scouts, the helper clicks CLUB, then the league name under the club name, to return to the league.

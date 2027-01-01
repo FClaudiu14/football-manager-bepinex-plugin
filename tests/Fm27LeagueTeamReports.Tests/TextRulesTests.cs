@@ -31,6 +31,17 @@ public class TextRulesTests
     }
 
     [Fact]
+    public void PreferManagedClubName_KeepsTheBannerClub()
+    {
+        Assert.Equal("AFC Telford", TextRules.PreferManagedClubName("AFC Telford", "FOR"));
+        Assert.Equal("AFC Telford", TextRules.PreferManagedClubName("AFC Telford", "Fortaleza F.C."));
+        Assert.Null(TextRules.PreferManagedClubName("FOR", "TEL"));
+        Assert.False(TextRules.IsUsableManagedClubName("FOR"));
+        Assert.True(TextRules.IsUsableManagedClubName("AFC Telford"));
+        Assert.False(TextRules.ClubNamesMatch("AFC Telford", "Fortaleza F.C."));
+    }
+
+    [Fact]
     public void ClubName_RejectsTableHeadersAndNumbers()
     {
         Assert.False(TextRules.IsLikelyClubName("Pts"));
