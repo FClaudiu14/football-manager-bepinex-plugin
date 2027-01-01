@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "1.0.11";
+    public const string PluginVersion = "1.0.12";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -32,6 +32,7 @@ public sealed class Plugin : BasePlugin
         Log = base.Log;
         Settings = PluginConfig.Bind(Config);
         Runner = new ReportRunner(Settings);
+        HeffemFonts.Load();
 
         if (!Settings.Enabled.Value)
         {

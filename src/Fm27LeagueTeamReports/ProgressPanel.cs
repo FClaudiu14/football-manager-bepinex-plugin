@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -104,7 +105,7 @@ internal static class ProgressPanel
         ShowWindow(_panel, SwShowNoActivate);
 
         var key = BuildPaintKey();
-        if (key != _paintKey)
+        if (key != _paintKey || Plugin.Runner.IsRunning || Plugin.Runner.IsReadingScouts)
         {
             _paintKey = key;
             InvalidateRect(_panel, IntPtr.Zero, true);
@@ -221,13 +222,13 @@ internal static class ProgressPanel
             return;
         }
 
-        var scoutLeft = width - 360;
-        if (localX < scoutLeft || localY < 128)
+        var scoutLeft = width - 400;
+        if (localX < scoutLeft || localY < 146)
         {
             return;
         }
 
-        var index = (localY - 128) / 28;
+        var index = (localY - 146) / 28;
         if (index >= 0 && index < Plugin.Runner.Scouts.Count)
         {
             Plugin.Runner.ChooseScout(Plugin.Runner.Scouts[index].Name);
@@ -339,10 +340,10 @@ internal static class ProgressPanel
     {
         if (club.Skipped || club.Squads.Count == 0)
         {
-            return 36;
+            return 24;
         }
 
-        return 28 + club.Squads.Count * 20;
+        return 22 + club.Squads.Count * 18;
     }
 
     private static void Paint(IntPtr hwnd)
@@ -356,55 +357,37 @@ internal static class ProgressPanel
         try
         {
             GetClientRect(hwnd, out var rect);
-            Fill(hdc, rect, 0x00140F0C);
-            Frame(hdc, rect, 0x00C4C42E);
+            Fill(hdc, rect, 0x00181514);
+            Frame(hdc, rect, 0x002F2B2A);
 
-            var font = EnsureFont();
-            var titleFont = EnsureTitleFont();
+            var font = HeffemFonts.Text;
+            var titleFont = HeffemFonts.Title;
+            var numberFont = HeffemFonts.Numbers;
             var oldFont = font != IntPtr.Zero ? SelectObject(hdc, titleFont != IntPtr.Zero ? titleFont : font) : IntPtr.Zero;
             SetBkMode(hdc, 1);
-            SetTextColor(hdc, 0x00C4C42E);
-            Draw(hdc, "TEAM REPORTS", 28, 18);
+            SetTextColor(hdc, 0x00D8C71B);
+            Draw(hdc, "TEAM REPORTS", 28, 16);
+            if (HeffemFonts.Heading != IntPtr.Zero)
+            {
+                SelectObject(hdc, HeffemFonts.Heading);
+            }
+
+            SetTextColor(hdc, 0x00F4F4F4);
+            Draw(hdc, "Pick a scout, then press Start", 28, 38);
             if (font != IntPtr.Zero)
             {
                 SelectObject(hdc, font);
             }
 
-            SetTextColor(hdc, 0x00E8E8E8);
-            Draw(hdc, "Pick a scout, then press Start. Progress updates as each squad is requested.", 28, 52);
+            SetTextColor(hdc, 0x00C8C8C8);
+            Draw(hdc, "The helper clicks the game screens, so the page changes stay visible.", 28, 68);
             SetTextColor(hdc, 0x00B0B0B0);
-            Draw(hdc, Plugin.Runner.Status, 28, 76);
+            Draw(hdc, Plugin.Runner.Status, 28, 90);
 
-            var scoutLeft = rect.Right - 360;
-            SetTextColor(hdc, 0x00C4C42E);
-            Draw(hdc, "SCOUT", scoutLeft, 104);
-            Draw(hdc, "JCA", scoutLeft + 210, 104);
-            Draw(hdc, "JPA", scoutLeft + 270, 104);
-            var scoutY = 132;
-            if (Plugin.Runner.Scouts.Count == 0)
-            {
-                SetTextColor(hdc, 0x00B0B0B0);
-                Draw(hdc, Plugin.Runner.IsReadingScouts ? "Reading scouts..." : "No scouts found", scoutLeft, scoutY);
-            }
-            else
-            {
-                foreach (var scout in Plugin.Runner.Scouts)
-                {
-                    var selected = TextRules.SameName(scout.Name, Plugin.Runner.ChosenScout);
-                    var row = new Rect { Left = scoutLeft - 8, Top = scoutY - 4, Right = rect.Right - 24, Bottom = scoutY + 22 };
-                    Fill(hdc, row, selected ? 0x00C4C42E : 0x00241C18);
-                    SetTextColor(hdc, selected ? 0x00140F0C : 0x00E8E8E8);
-                    Draw(hdc, scout.Name, scoutLeft, scoutY);
-                    Draw(hdc, scout.Jca, scoutLeft + 210, scoutY);
-                    Draw(hdc, scout.Jpa, scoutLeft + 270, scoutY);
-                    scoutY += 28;
-                }
-            }
-
-            SetTextColor(hdc, 0x00C4C42E);
-            Draw(hdc, "CLUBS", 28, 104);
+            var clubs = CopyClubs();
+            var scouts = CopyScouts();
+            var scoutLeft = rect.Right - 400;
             var columnWidth = Math.Max(240, (scoutLeft - 56) / 2);
-            var clubs = Plugin.Runner.Clubs;
             var rows = (clubs.Count + 1) / 2;
             var contentHeight = 0;
             for (var row = 0; row < rows; row++)
@@ -414,7 +397,15 @@ internal static class ProgressPanel
                 contentHeight += Math.Max(left, right);
             }
 
-            var viewTop = 132;
+            SetTextColor(hdc, 0x00D8C71B);
+            Draw(hdc, "CLUBS", 28, 118);
+            if (clubs.Count == 0)
+            {
+                SetTextColor(hdc, 0x00B0B0B0);
+                Draw(hdc, "Club list is not ready yet.", 28, 146);
+            }
+
+            var viewTop = 146;
             var viewBottom = rect.Bottom - 78;
             var maxScroll = Math.Max(0, contentHeight - (viewBottom - viewTop));
             if (_scroll > maxScroll)
@@ -444,10 +435,55 @@ internal static class ProgressPanel
                 var thumbHeight = Math.Max(28, (viewBottom - viewTop) * (viewBottom - viewTop) / Math.Max(1, contentHeight));
                 var thumbTop = viewTop + (maxScroll == 0 ? 0 : _scroll * (viewBottom - viewTop - thumbHeight) / maxScroll);
                 var thumb = new Rect { Left = track.Left, Top = thumbTop, Right = track.Right, Bottom = thumbTop + thumbHeight };
-                Fill(hdc, thumb, 0x00C4C42E);
+                Fill(hdc, thumb, 0x00D8C71B);
             }
 
-            var canStart = !Plugin.Runner.IsRunning && Plugin.Runner.Scouts.Count > 0 && !string.IsNullOrWhiteSpace(Plugin.Runner.ChosenScout);
+            if (font != IntPtr.Zero)
+            {
+                SelectObject(hdc, font);
+            }
+
+            SetTextColor(hdc, 0x00D8C71B);
+            Draw(hdc, "SCOUT", scoutLeft, 118);
+            Draw(hdc, "JCA", scoutLeft + 250, 118);
+            Draw(hdc, "JPA", scoutLeft + 310, 118);
+            var scoutY = 146;
+            if (scouts.Count == 0)
+            {
+                SetTextColor(hdc, 0x00B0B0B0);
+                Draw(hdc, Plugin.Runner.IsReadingScouts ? "Reading scouts..." : "No scouts found", scoutLeft, scoutY);
+            }
+            else
+            {
+                foreach (var scout in scouts)
+                {
+                    if (scoutY > viewBottom)
+                    {
+                        break;
+                    }
+
+                    var selected = TextRules.SameName(scout.Name, Plugin.Runner.ChosenScout);
+                    var row = new Rect { Left = scoutLeft - 8, Top = scoutY - 4, Right = rect.Right - 24, Bottom = scoutY + 22 };
+                    Fill(hdc, row, selected ? 0x00D8C71B : 0x00292524);
+                    SetTextColor(hdc, selected ? 0x00140F0C : 0x00E8E8E8);
+                    Draw(hdc, ShortScoutName(scout.Name), scoutLeft, scoutY);
+                    if (numberFont != IntPtr.Zero)
+                    {
+                        SelectObject(hdc, numberFont);
+                    }
+
+                    Draw(hdc, scout.Jca, scoutLeft + 250, scoutY);
+                    Draw(hdc, scout.Jpa, scoutLeft + 310, scoutY);
+                    if (font != IntPtr.Zero)
+                    {
+                        SelectObject(hdc, font);
+                    }
+
+                    scoutY += 28;
+                }
+            }
+
+            var canStart = !Plugin.Runner.IsRunning && scouts.Count > 0 && !string.IsNullOrWhiteSpace(Plugin.Runner.ChosenScout);
             DrawButton(hdc, rect.Right - 150, rect.Bottom - 58, rect.Right - 28, rect.Bottom - 22, "Start", canStart);
             DrawButton(hdc, rect.Right - 250, rect.Bottom - 58, rect.Right - 160, rect.Bottom - 22, "Close", true);
             DrawButton(hdc, rect.Right - 46, 12, rect.Right - 14, 44, "X", true);
@@ -475,47 +511,42 @@ internal static class ProgressPanel
             ? club.Name + "    skipped, your club"
             : club.Name + "    " + club.Done + "/" + total;
         Draw(hdc, label, x, y);
-        if (club.Squads.Count == 0 && !club.Skipped)
+        if (club.Squads.Count == 0)
         {
-            SetTextColor(hdc, 0x00888888);
-            Draw(hdc, "Squads appear when this club is opened", x + 16, y + 18);
             return;
         }
 
         for (var i = 0; i < club.Squads.Count; i++)
         {
-            SetTextColor(hdc, i < club.Done ? 0x00C4C42E : 0x00C8C8C8);
-            Draw(hdc, club.Squads[i] + "    " + club.Done + "/" + club.Squads.Count, x + 16, y + 20 + i * 20);
+            SetTextColor(hdc, i < club.Done ? 0x00D8C71B : 0x00C8C8C8);
+            Draw(hdc, club.Squads[i] + "    " + club.Done + "/" + club.Squads.Count, x + 16, y + 18 + i * 18);
         }
     }
 
-    private static IntPtr _font;
-    private static IntPtr _titleFont;
-
-    private static IntPtr EnsureFont()
+    private static List<ClubPlan> CopyClubs()
     {
-        if (_font == IntPtr.Zero)
-        {
-            _font = CreateFont(17, 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, "Segoe UI");
-        }
-
-        return _font;
+        return new List<ClubPlan>(Plugin.Runner.Clubs);
     }
 
-    private static IntPtr EnsureTitleFont()
+    private static List<ScoutRow> CopyScouts()
     {
-        if (_titleFont == IntPtr.Zero)
+        return new List<ScoutRow>(Plugin.Runner.Scouts);
+    }
+
+    private static string ShortScoutName(string name)
+    {
+        if (string.IsNullOrEmpty(name) || name.Length <= 24)
         {
-            _titleFont = CreateFont(22, 0, 0, 0, 600, 0, 0, 0, 1, 0, 0, 5, 0, "Segoe UI");
+            return name;
         }
 
-        return _titleFont;
+        return name.Substring(0, 23) + "…";
     }
 
     private static void DrawButton(IntPtr hdc, int left, int top, int right, int bottom, string text, bool enabled)
     {
         var rect = new Rect { Left = left, Top = top, Right = right, Bottom = bottom };
-        Fill(hdc, rect, enabled ? 0x00C4C42E : 0x00332A24);
+        Fill(hdc, rect, enabled ? 0x00D8C71B : 0x00292524);
         SetTextColor(hdc, enabled ? 0x00140F0C : 0x00888888);
         Draw(hdc, text, left + 18, top + 8);
     }

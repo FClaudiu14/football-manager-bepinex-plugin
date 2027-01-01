@@ -30,6 +30,7 @@ internal sealed class ReportRunner
         WaitForRecruitment,
         ChooseScoutingFilter,
         ReadRecruitmentScouts,
+        ScrollRecruitment,
         LeaveStaff,
         WaitForLeagueAfterStaff,
         OpenClub,
@@ -60,6 +61,7 @@ internal sealed class ReportRunner
     private int _squadIndex;
     private int _leagueWaitAttempts;
     private int _menuRetries;
+    private int _scoutScrolls;
     private bool _readingScouts;
     private string _status = "";
     private string _currentClub = "";
@@ -98,6 +100,8 @@ internal sealed class ReportRunner
         _clubIndex = 0;
         _squadIndex = 0;
         _menuRetries = 0;
+        _scoutScrolls = 0;
+        _scouts.Clear();
         _managedClub = UiScan.FindManagedClub() ?? "";
         var clubs = UiScan.CollectLeagueClubs();
         foreach (var club in clubs)
@@ -226,6 +230,9 @@ internal sealed class ReportRunner
                 break;
             case Step.ReadRecruitmentScouts:
                 ReadRecruitmentScouts();
+                break;
+            case Step.ScrollRecruitment:
+                ScrollRecruitment();
                 break;
             case Step.LeaveStaff:
                 LeaveStaff();
@@ -418,7 +425,7 @@ internal sealed class ReportRunner
     private void ReadRecruitmentScouts()
     {
         var found = UiScan.CollectRecruitmentScouts();
-        if (found.Count == 0)
+        if (found.Count == 0 && _scouts.Count == 0)
         {
             if (TimedOut())
             {
@@ -428,14 +435,63 @@ internal sealed class ReportRunner
             return;
         }
 
-        _scouts.Clear();
-        _scouts.AddRange(found);
+        var before = _scouts.Count;
+        MergeScouts(found);
+        if (_scouts.Count > before && _scoutScrolls < 20)
+        {
+            SetStep(Step.ScrollRecruitment, "Scrolling the recruitment list for more scouts...");
+            return;
+        }
+
+        if (_scouts.Count == 0)
+        {
+            if (TimedOut())
+            {
+                FinishScoutRead("No staff with Club Job Scout were found.");
+            }
+
+            return;
+        }
+
         foreach (var scout in _scouts)
         {
             Plugin.Log.LogInfo($"Scout {scout.Name} JCA {scout.Jca} JPA {scout.Jpa}");
         }
 
         SetStep(Step.LeaveStaff, "Scout list read. Returning to the league...");
+    }
+
+    private void ScrollRecruitment()
+    {
+        var anchor = UiScan.FindRecruitmentTableAnchor();
+        if (anchor != null)
+        {
+            UiClick.Scroll(anchor, -240);
+        }
+
+        _scoutScrolls++;
+        SetStep(Step.ReadRecruitmentScouts, "Reading more scouts...");
+    }
+
+    private void MergeScouts(List<ScoutRow> found)
+    {
+        foreach (var scout in found)
+        {
+            var exists = false;
+            foreach (var seen in _scouts)
+            {
+                if (TextRules.SameName(seen.Name, scout.Name))
+                {
+                    exists = true;
+                    break;
+                }
+            }
+
+            if (!exists)
+            {
+                _scouts.Add(scout);
+            }
+        }
     }
 
     private void LeaveStaff()
@@ -541,7 +597,7 @@ internal sealed class ReportRunner
 
     private void OpenClubMenu()
     {
-        var title = UiScan.FindClubTitle(_currentClub) ?? UiScan.FindClubTitle();
+        var title = UiScan.FindClubTitle(_currentClub);
         if (title == null)
         {
             if (TimedOut())

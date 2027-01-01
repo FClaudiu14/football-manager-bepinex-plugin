@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
+using UnityEngine;
 
 namespace Fm27LeagueTeamReports;
 
@@ -81,8 +82,14 @@ internal static class NativeButton
             }
 
             var width = client.Right - client.Left;
-            var x = origin.X + Math.Max(18, width - 960);
-            var y = origin.Y + 14;
+            var x = origin.X + Math.Max(18, (int)Math.Round(width * 0.716));
+            var y = origin.Y + 12;
+            var searchLeft = FindSearchLeft(width);
+            if (searchLeft > x - origin.X + ButtonSize)
+            {
+                // The search icon sits just right of the gear. Keep this icon on the gear's right.
+                x = origin.X + Math.Max(18, searchLeft - ButtonSize - 6);
+            }
             SetWindowPos(_button, new IntPtr(-1), x, y, ButtonSize, ButtonSize, SwpNoActivate | SwpShowWindow);
             ShowWindow(_button, SwShowNoActivate);
             HandleClick(x, y, ButtonSize, ButtonSize);
@@ -262,35 +269,59 @@ internal static class NativeButton
         try
         {
             GetClientRect(hwnd, out var rect);
-            var background = CreateSolidBrush(_running ? 0x003232C8 : 0x002A241C);
+            var background = CreateSolidBrush(0x00181412);
             FillRect(hdc, ref rect, background);
             DeleteObject(background);
 
-            var pen = CreatePen(0, 2, 0x00F0F0F0);
-            var oldPen = SelectObject(hdc, pen);
+            var frame = CreatePen(0, 1, _running ? 0x0020C8E0 : 0x00D0C8C0);
+            var oldPen = SelectObject(hdc, frame);
             var oldBrush = SelectObject(hdc, GetStockObject(5));
+            Rectangle(hdc, 1, 1, 27, 27);
+            SelectObject(hdc, oldPen);
+            DeleteObject(frame);
+
+            var ink = CreatePen(0, 2, 0x00F4F0EC);
+            SelectObject(hdc, ink);
             if (_running)
             {
-                Rectangle(hdc, 8, 8, 20, 20);
+                Rectangle(hdc, 9, 9, 19, 19);
             }
             else
             {
-                Rectangle(hdc, 7, 5, 21, 23);
-                MoveToEx(hdc, 10, 10, IntPtr.Zero);
-                LineTo(hdc, 18, 10);
-                MoveToEx(hdc, 10, 14, IntPtr.Zero);
-                LineTo(hdc, 18, 14);
-                MoveToEx(hdc, 10, 18, IntPtr.Zero);
-                LineTo(hdc, 16, 18);
+                Rectangle(hdc, 8, 6, 20, 22);
+                MoveToEx(hdc, 11, 11, IntPtr.Zero);
+                LineTo(hdc, 17, 11);
+                MoveToEx(hdc, 11, 15, IntPtr.Zero);
+                LineTo(hdc, 17, 15);
+                MoveToEx(hdc, 11, 19, IntPtr.Zero);
+                LineTo(hdc, 15, 19);
             }
 
             SelectObject(hdc, oldPen);
             SelectObject(hdc, oldBrush);
-            DeleteObject(pen);
+            DeleteObject(ink);
         }
         finally
         {
             EndPaint(hwnd, ref paint);
+        }
+    }
+
+    private static int FindSearchLeft(int clientWidth)
+    {
+        try
+        {
+            var search = UiScan.FindTopBarSearch();
+            if (search == null || Screen.width <= 0)
+            {
+                return 0;
+            }
+
+            return (int)Math.Round(search.Bound.x * clientWidth / (double)Screen.width);
+        }
+        catch (Exception)
+        {
+            return 0;
         }
     }
 

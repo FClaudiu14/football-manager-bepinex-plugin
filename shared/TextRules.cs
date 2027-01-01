@@ -138,6 +138,12 @@ internal static class TextRules
             return false;
         }
 
+        if (value.IndexOf("seater", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            value.IndexOf("all-seater", StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            return false;
+        }
+
         return value.Any(char.IsLetter);
     }
 

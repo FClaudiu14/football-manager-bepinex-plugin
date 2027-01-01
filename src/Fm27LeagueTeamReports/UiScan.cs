@@ -409,23 +409,95 @@ internal static class UiScan
         UiNode? best = null;
         foreach (var node in CollectTextNodes())
         {
-            if (!TextRules.IsLikelyClubName(node.Text))
+            if (!node.OnScreen || !TextRules.IsLikelyClubName(node.Text) || LooksLikeSquadLabel(node.Text))
             {
                 continue;
             }
 
-            if (expectedClub != null && !TextRules.SameName(node.Text, expectedClub) && !TextRules.ContainsName(node.Text, expectedClub) && !TextRules.ContainsName(expectedClub, node.Text))
+            // The club name sits beside the logo, above the squad tabs.
+            if (node.Bound.y < 70f || node.Bound.y > 190f || node.Bound.x > 560f || node.Bound.height < 18f)
             {
                 continue;
             }
 
-            // Club titles sit in the upper-left of the club page.
-            if (node.Bound.y > 180f || node.Bound.x > 520f)
+            if (best == null || node.Bound.height > best.Bound.height + 1f || (Math.Abs(node.Bound.height - best.Bound.height) < 2f && node.Bound.y < best.Bound.y))
+            {
+                best = node;
+            }
+        }
+
+        if (best != null)
+        {
+            return best;
+        }
+
+        if (expectedClub == null)
+        {
+            return null;
+        }
+
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen || LooksLikeSquadLabel(node.Text))
             {
                 continue;
             }
 
-            if (best == null || node.Bound.y < best.Bound.y || (Math.Abs(node.Bound.y - best.Bound.y) < 4f && node.Bound.height > best.Bound.height))
+            if (!TextRules.SameName(node.Text, expectedClub) && !TextRules.ContainsName(node.Text, expectedClub))
+            {
+                continue;
+            }
+
+            if (node.Bound.y > 190f || node.Bound.x > 560f)
+            {
+                continue;
+            }
+
+            if (best == null || node.Bound.height > best.Bound.height)
+            {
+                best = node;
+            }
+        }
+
+        return best;
+    }
+
+    private static bool LooksLikeSquadLabel(string text)
+    {
+        var folded = TextRules.Fold(text);
+        return folded.Contains("u21") || folded.Contains("u18") || folded.Contains("u23") ||
+               folded.Contains("under ") || folded.Contains("reserve") || folded.EndsWith(" squad", StringComparison.Ordinal);
+    }
+
+    public static UiNode? FindRecruitmentTableAnchor()
+    {
+        foreach (var node in CollectTextNodes())
+        {
+            if (node.OnScreen && TextRules.SameName(node.Text, "Scout"))
+            {
+                return node;
+            }
+        }
+
+        return FindByText("Recruitment Team");
+    }
+
+    public static UiNode? FindTopBarSearch()
+    {
+        UiNode? best = null;
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen || node.Bound.y > 42f || node.Bound.x < 900f)
+            {
+                continue;
+            }
+
+            if (!TextRules.SameName(node.Text, "Search") && !TextRules.SameName(node.Name, "Search"))
+            {
+                continue;
+            }
+
+            if (best == null || node.Bound.x > best.Bound.x)
             {
                 best = node;
             }

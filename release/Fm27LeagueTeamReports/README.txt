@@ -21,13 +21,15 @@ You play as a manager, open a league, and normally have to right-click each club
 
    `Football Manager 27\BepInEx\plugins\Fm27LeagueTeamReports\Fm27LeagueTeamReports.dll`
 
+   Keep heffem-text.ttf, heffem-title.ttf, and heffem-num.ttf in that same folder.
+
 4. Start the game and load your save.
 
 ## Use
 
 1. Open the league overview or league table, the screen that lists the clubs.
-2. Click the small report icon in the top bar, just left of the settings icons. The icon appears only while a league page is open.
-3. A panel lists every club in that league. Your own club is marked skipped. The helper opens Club, Staff, Recruitment Team, and lists staff whose Club Job is Scout, with JCA and JPA.
+2. Click the small report icon in the top bar, just right of the gear. The icon appears only while a league page is open.
+3. A panel lists every club in that league. Your own club is marked skipped. The helper opens Club, Staff, Recruitment Team, scrolls that list, and lists every staff member whose Club Job is Scout, with JCA and JPA.
 4. Pick one scout, then press Start.
 5. The panel shows progress such as 0/3, 1/3, 2/3, 3/3. Scroll the club list if a long league does not all fit. Close stays available while the helper is working.
 6. Click Close, the icon again, or press F8, to cancel.
@@ -35,6 +37,8 @@ You play as a manager, open a league, and normally have to right-click each club
 If the icon does not appear, stay on the league screen and press `F8`.
 
 The scout you pick in the panel is used for every report in that run.
+
+The helper still clicks the Football Manager screens. The panel stays visible, and the page changes still show. It can keep going if the game is in the background, but this is not a hidden run.
 
 ## If something goes wrong
 
@@ -46,4 +50,4 @@ Those two files show what the plugin could see on screen.
 
 The first version follows the same menus you already use. A game patch or a different skin can move those menus, and then the helper may need a small update.
 
-Current release: 1.0.11.
+Current release: 1.0.12.

@@ -2,6 +2,15 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.0.12
+
+- The Recruitment Team list is scrolled until every Club Job Scout is read, with JCA and JPA.
+- The club list stays on the panel while a club is opening. Stadium capacity text is not treated as a club.
+- After a club opens, the helper right-clicks the club name beside the logo, then Get Team Report, each squad, and the scout chosen in the panel.
+- The top-bar icon is clearer and sits just right of the gear.
+- The panel uses the Heffem fonts. Long scout names are shortened so JCA and JPA stay visible.
+- The helper still clicks the game screens. The panel stays visible, and the page changes still show.
+
 ## 1.0.11
 
 - The progress panel is closer to the theme screenshot size, with rounded corners, Segoe UI, and Start and Close buttons.
