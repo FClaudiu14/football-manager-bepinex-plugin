@@ -17,7 +17,20 @@ internal sealed class UiNode
 internal static class UiScan
 {
     private static readonly List<UIDocument> KnownDocuments = new();
-    private static bool _loggedScan;
+    private static int _lastLoggedCount = -1;
+
+    private static bool _loggedMissingInstance;
+
+    public static void NoteMissingInstance()
+    {
+        if (_loggedMissingInstance)
+        {
+            return;
+        }
+
+        _loggedMissingInstance = true;
+        Plugin.Log.LogWarning("UIDocument update ran without an instance.");
+    }
 
     public static void Remember(UIDocument? document)
     {
@@ -61,38 +74,50 @@ internal static class UiScan
             }
         }
 
-        if (!_loggedScan)
+        if (_lastLoggedCount != result.Count)
         {
-            _loggedScan = true;
+            _lastLoggedCount = result.Count;
             Plugin.Log.LogInfo($"UI scan found {result.Count} documents.");
         }
 
         return result;
     }
 
+    private static bool _loggedSearchMethods;
+
     private static List<UIDocument> FindDocumentsByReflection()
     {
         var result = new List<UIDocument>();
         try
         {
-            var method = FindStaticMethod(typeof(Resources), "FindObjectsOfTypeAll")
-                ?? FindStaticMethod(typeof(UnityEngine.Object), "FindObjectsOfTypeAll")
-                ?? FindStaticMethod(typeof(UnityEngine.Object), "FindObjectsOfType");
-            if (method == null)
+            LogSearchMethodsOnce();
+            foreach (var type in new[] { typeof(Resources), typeof(UnityEngine.Object) })
             {
-                Plugin.Log.LogWarning("No UI document search method was found.");
-                return result;
-            }
-
-            var raw = method.Invoke(null, new object[] { typeof(UIDocument) });
-            foreach (var item in Enumerate(raw))
-            {
-                var document = AsDocument(item as UnityEngine.Object);
-                if (document != null)
+                foreach (var method in SafeMethods(type))
                 {
-                    result.Add(document);
+                    if (method.Name is not ("FindObjectsOfTypeAll" or "FindObjectsOfType" or "FindObjectsByType"))
+                    {
+                        continue;
+                    }
+
+                    var raw = InvokeSearch(method);
+                    foreach (var item in Enumerate(raw))
+                    {
+                        var document = AsDocument(item as UnityEngine.Object);
+                        if (document != null && !result.Contains(document))
+                        {
+                            result.Add(document);
+                        }
+                    }
+
+                    if (result.Count > 0)
+                    {
+                        return result;
+                    }
                 }
             }
+
+            Plugin.Log.LogWarning("No UI document search method returned any documents.");
         }
         catch (Exception ex)
         {
@@ -102,23 +127,97 @@ internal static class UiScan
         return result;
     }
 
-    private static System.Reflection.MethodInfo? FindStaticMethod(Type type, string name)
+    private static object? InvokeSearch(System.Reflection.MethodInfo method)
     {
-        foreach (var method in type.GetMethods())
+        try
         {
-            if (method.Name != name || !method.IsStatic)
+            if (method.IsGenericMethodDefinition)
             {
-                continue;
+                var parameters = method.GetParameters();
+                if (parameters.Length != 0)
+                {
+                    return null;
+                }
+
+                return method.MakeGenericMethod(typeof(UIDocument)).Invoke(null, null);
             }
 
-            var parameters = method.GetParameters();
-            if (parameters.Length == 1 && parameters[0].ParameterType == typeof(Type))
+            var args = method.GetParameters();
+            if (args.Length == 0 || !args[0].ParameterType.Name.Contains("Type"))
             {
-                return method;
+                return null;
             }
+
+            object typeArg = typeof(UIDocument);
+            if (args[0].ParameterType != typeof(Type))
+            {
+                var of = typeof(Il2CppInterop.Runtime.Il2CppType).GetMethod("Of");
+                if (of == null)
+                {
+                    return null;
+                }
+
+                typeArg = of.MakeGenericMethod(typeof(UIDocument)).Invoke(null, null)!;
+            }
+
+            var callArgs = new object?[args.Length];
+            callArgs[0] = typeArg;
+            for (var i = 1; i < args.Length; i++)
+            {
+                if (args[i].HasDefaultValue)
+                {
+                    callArgs[i] = args[i].DefaultValue;
+                }
+                else if (args[i].ParameterType == typeof(bool))
+                {
+                    callArgs[i] = true;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+
+            return method.Invoke(null, callArgs);
+        }
+        catch (Exception ex)
+        {
+            Plugin.Log.LogWarning($"UI search {method.Name} failed: {ex.InnerException?.Message ?? ex.Message}");
+            return null;
+        }
+    }
+
+    private static System.Reflection.MethodInfo[] SafeMethods(Type type)
+    {
+        try
+        {
+            return type.GetMethods();
+        }
+        catch (Exception ex)
+        {
+            Plugin.Log.LogWarning($"Could not list methods on {type.Name}: {ex.Message}");
+            return Array.Empty<System.Reflection.MethodInfo>();
+        }
+    }
+
+    private static void LogSearchMethodsOnce()
+    {
+        if (_loggedSearchMethods)
+        {
+            return;
         }
 
-        return null;
+        _loggedSearchMethods = true;
+        foreach (var type in new[] { typeof(Resources), typeof(UnityEngine.Object) })
+        {
+            foreach (var method in SafeMethods(type))
+            {
+                if (method.Name.Contains("FindObjects"))
+                {
+                    Plugin.Log.LogInfo("Search method: " + type.Name + "." + method);
+                }
+            }
+        }
     }
 
     private static List<object> Enumerate(object? raw)
@@ -284,7 +383,7 @@ internal static class UiScan
         {
             if (TextRules.ContainsName(label, "Premier League") || TextRules.ContainsName(label, "League Table"))
             {
-                return clubs.Count >= 8;
+                return true;
             }
         }
 

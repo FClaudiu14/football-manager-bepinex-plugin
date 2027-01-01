@@ -26,6 +26,12 @@ internal static class DocumentCachePatch
 {
     private static void Postfix(UIDocument __instance)
     {
+        if (__instance == null)
+        {
+            UiScan.NoteMissingInstance();
+            return;
+        }
+
         UiScan.Remember(__instance);
     }
 }
