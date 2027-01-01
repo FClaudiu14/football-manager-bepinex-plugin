@@ -54,4 +54,15 @@ internal static class StageMenu
 
         return item.X >= menu.X - 24f && item.X <= menu.X + 260f;
     }
+
+    public static bool IsSubmenuItem(TableCell parent, TableCell item)
+    {
+        if (item.Y < parent.Y - 8f || item.Y > parent.Y + 180f)
+        {
+            return false;
+        }
+
+        return item.X >= parent.X + Math.Max(40f, parent.Width) - 12f &&
+               item.X <= parent.X + Math.Max(40f, parent.Width) + 200f;
+    }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Fm27LeagueTeamReports;
@@ -50,5 +51,13 @@ internal static class StageChoice
     public static bool IsTableMenu(string? text)
     {
         return IsWanted(text) || TextRules.SameName(text, "xG Table");
+    }
+
+    public static bool IsGroupTable(string? text)
+    {
+        var folded = TextRules.Fold(text);
+        return folded.Contains("group a", StringComparison.Ordinal) ||
+               folded.Contains("group b", StringComparison.Ordinal) ||
+               folded.Contains("semi final group", StringComparison.Ordinal);
     }
 }

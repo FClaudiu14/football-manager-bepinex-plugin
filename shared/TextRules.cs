@@ -125,7 +125,7 @@ internal static class TextRules
     public static bool IsLikelyClubName(string? text)
     {
         var value = Normalize(text);
-        if (value.Length < 3 || value.Length > 48)
+        if (value.Length < 3 || value.Length > 72)
         {
             return false;
         }

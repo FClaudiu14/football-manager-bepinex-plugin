@@ -54,7 +54,7 @@ internal static class SquadMenu
             return false;
         }
 
-        if (itemY < reportY - 24f || itemY > reportY + 160f)
+        if (itemY < reportY - 24f || itemY > reportY + 280f)
         {
             return false;
         }

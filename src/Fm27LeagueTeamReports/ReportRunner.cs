@@ -79,6 +79,7 @@ internal sealed class ReportRunner
     private bool _hidPopupAgain;
     private bool _popupConfirmedThisSession;
     private bool _sawPopupThisReport;
+    private bool _hoveredLeagueTable;
     private bool _readingScouts;
     private string _status = "";
     private string _currentClub = "";
@@ -804,15 +805,9 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (_reportClicks == 0)
-        {
-            UiClick.LeftClick(item);
-            _reportClicks = 1;
-            SetStep(Step.CollectSquads, "Clicking Get Team Report...");
-            return;
-        }
-
-        SetStep(Step.CollectSquads, "Opening the squad list beside Get Team Report...");
+        UiClick.LeftClick(item);
+        _reportClicks = 1;
+        SetStep(Step.CollectSquads, "Clicking Get Team Report...");
     }
 
     private void CollectSquads()
@@ -1026,6 +1021,8 @@ internal sealed class ReportRunner
             return;
         }
 
+        _reportClicks = 0;
+        _menuRetries = 0;
         SetStep(Step.OpenClubMenu, $"Next squad for {_currentClub}...");
     }
 
@@ -1393,6 +1390,8 @@ internal sealed class ReportRunner
             return;
         }
 
+        _hoveredLeagueTable = false;
+
         if (menu == null)
         {
             if (TimedOut())
@@ -1437,7 +1436,33 @@ internal sealed class ReportRunner
             return;
         }
 
-        var choice = StageChoice.Preferred(UiScan.StageMenuChoiceLabels());
+        var labels = UiScan.StageMenuChoiceLabels();
+        var choice = StageChoice.Preferred(labels);
+        if (choice == "League Table" && !_hoveredLeagueTable)
+        {
+            var leagueTable = UiScan.FindLeagueTableMenuItem();
+            if (leagueTable != null)
+            {
+                UiClick.Hover(leagueTable);
+                _hoveredLeagueTable = true;
+                PauseClick();
+                return;
+            }
+        }
+
+        if (_hoveredLeagueTable)
+        {
+            var leagueStage = UiScan.FindStageChoice("League Stage");
+            if (leagueStage != null)
+            {
+                choice = "League Stage";
+            }
+            else if ((Time.unscaledTime - _stepStarted) < 1.2f)
+            {
+                return;
+            }
+        }
+
         if (choice == null)
         {
             if (TimedOut())
@@ -1473,6 +1498,12 @@ internal sealed class ReportRunner
         if (UiScan.StageTableReady())
         {
             SetStep(Step.ReadStageClubs, "Reading every team from the Stages table...");
+            return;
+        }
+
+        if (UiScan.LooksLikeGroupTables() && (Time.unscaledTime - _stepStarted) > 1.2f)
+        {
+            SetStep(Step.OpenStageMenu, "Opening the full league table...");
             return;
         }
 

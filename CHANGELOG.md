@@ -2,6 +2,12 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.9
+
+- On Stages, the helper opens the second dropdown and chooses League Stage, League Table, or Overall Table, whichever shows the full club list.
+- Group tables with only some of the clubs are not used to start the reports.
+- The helper reads every squad shown in the Get Team Report menu, including clubs with 4 or more squads.
+
 ## 1.1.8
 
 - The helper remembers each finished squad, not only finished clubs.

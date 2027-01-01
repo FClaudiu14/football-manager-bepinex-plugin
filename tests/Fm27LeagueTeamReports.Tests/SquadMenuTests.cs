@@ -30,5 +30,15 @@ public class SquadMenuTests
         Assert.True(SquadMenu.IsSubmenuSquad("Under 21s", 430, 174, 90, 280, 150, 120, "Sunderland"));
         Assert.False(SquadMenu.IsSubmenuSquad("Sunderland", 1199, 556, 60, 345, 250, 136, "Sunderland"));
         Assert.True(SquadMenu.IsSubmenuSquad("Sunderland", 542, 250, 90, 345, 250, 136, "Sunderland"));
+        Assert.True(SquadMenu.IsSubmenuSquad(
+            "Club Profesional Deportivo Cali S.A. Under 18s",
+            753,
+            340,
+            280,
+            471,
+            250,
+            148,
+            "Deportivo Cali",
+            "Club Profesional Deportivo Cali S.A."));
     }
 }

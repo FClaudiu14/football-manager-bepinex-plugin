@@ -54,4 +54,15 @@ public class StageMenuTests
         Assert.False(StageMenu.IsOpenMenuItem(menu, leftover));
         Assert.True(StageMenu.IsOpenMenuItem(menu, overall));
     }
+
+    [Fact]
+    public void IsSubmenuItem_KeepsLeagueStageBesideLeagueTable()
+    {
+        var leagueTable = new TableCell("League Table", "text", 249, 154, 90, 16);
+        var leagueStage = new TableCell("League Stage", "text", 430, 250, 90, 16);
+        var leftover = new TableCell("League Table", "text", 547, 254, 194, 16);
+
+        Assert.True(StageMenu.IsSubmenuItem(leagueTable, leagueStage));
+        Assert.False(StageMenu.IsSubmenuItem(leagueTable, leftover));
+    }
 }

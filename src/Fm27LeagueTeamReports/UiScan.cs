@@ -1091,7 +1091,7 @@ internal static class UiScan
                 continue;
             }
 
-            if (StageChoice.IsTableMenu(node.Text))
+            if (StageChoice.IsTableMenu(node.Text) || IsStageSubmenuItem(node))
             {
                 return true;
             }
@@ -1111,7 +1111,7 @@ internal static class UiScan
                 continue;
             }
 
-            if (menu != null && !IsOpenStageMenuItem(menu, node))
+            if (menu != null && !IsOpenStageMenuItem(menu, node) && !IsStageSubmenuItem(node))
             {
                 continue;
             }
@@ -1136,13 +1136,43 @@ internal static class UiScan
 
         foreach (var node in CollectTextNodes())
         {
-            if (node.OnScreen && IsOpenStageMenuItem(menu, node))
+            if (node.OnScreen && (IsOpenStageMenuItem(menu, node) || IsStageSubmenuItem(node)))
             {
                 labels.Add(node.Text);
             }
         }
 
         return labels;
+    }
+
+    private static bool IsStageSubmenuItem(UiNode node)
+    {
+        UiNode? leagueTable = null;
+        var menu = FindStageMenu();
+        foreach (var candidate in CollectTextNodes())
+        {
+            if (!candidate.OnScreen || !TextRules.SameName(candidate.Text, "League Table"))
+            {
+                continue;
+            }
+
+            if (menu != null && !IsOpenStageMenuItem(menu, candidate))
+            {
+                continue;
+            }
+
+            leagueTable = candidate;
+            break;
+        }
+
+        if (leagueTable == null)
+        {
+            return false;
+        }
+
+        return StageMenu.IsSubmenuItem(
+            new TableCell(leagueTable.Text, leagueTable.Name, leagueTable.Bound.x, leagueTable.Bound.y, leagueTable.Bound.width, leagueTable.Bound.height),
+            new TableCell(node.Text, node.Name, node.Bound.x, node.Bound.y, node.Bound.width, node.Bound.height));
     }
 
     private static bool IsOpenStageMenuItem(UiNode menu, UiNode node)
@@ -1154,12 +1184,30 @@ internal static class UiScan
 
     public static bool StageTableReady()
     {
-        if (FindStageMenu() == null)
+        if (FindStageMenu() == null || LooksLikeGroupTables())
         {
             return false;
         }
 
         return CollectMainLeagueClubs().Count >= 2;
+    }
+
+    public static bool LooksLikeGroupTables()
+    {
+        foreach (var node in CollectTextNodes())
+        {
+            if (node.OnScreen && StageChoice.IsGroupTable(node.Text))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static UiNode? FindLeagueTableMenuItem()
+    {
+        return FindStageChoice("League Table");
     }
 
     public static List<string> CollectMainLeagueClubs()

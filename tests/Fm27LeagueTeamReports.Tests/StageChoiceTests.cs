@@ -18,5 +18,8 @@ public class StageChoiceTests
         Assert.True(StageChoice.IsWanted("Overall Table"));
         Assert.False(StageChoice.IsWanted("xG Table"));
         Assert.False(StageChoice.IsWanted("Overall"));
+        Assert.True(StageChoice.IsGroupTable("Colombian First Division Second Phase Semi Final Group A"));
+        Assert.False(StageChoice.IsGroupTable("League Stage"));
+        Assert.False(StageChoice.IsGroupTable("Colombian First Division Second Phase Semi Final"));
     }
 }
