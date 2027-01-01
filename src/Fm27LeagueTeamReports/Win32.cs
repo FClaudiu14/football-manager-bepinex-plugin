@@ -52,6 +52,9 @@ internal static class Win32
     [DllImport("user32.dll")]
     private static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
 
+    [DllImport("user32.dll")]
+    private static extern short GetAsyncKeyState(int vKey);
+
     public static bool IsGameForeground()
     {
         var hwnd = GetForegroundWindow();
@@ -116,5 +119,10 @@ internal static class Win32
     {
         keybd_event(VkEscape, 0, 0, UIntPtr.Zero);
         keybd_event(VkEscape, 0, KeyeventfKeyup, UIntPtr.Zero);
+    }
+
+    public static bool IsKeyDown(int virtualKey)
+    {
+        return (GetAsyncKeyState(virtualKey) & 0x8000) != 0;
     }
 }

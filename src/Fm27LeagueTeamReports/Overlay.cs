@@ -41,8 +41,9 @@ internal static class Overlay
                 text = "Get Team Reports"
             };
             button.style.position = Position.Absolute;
-            button.style.top = 58;
-            button.style.right = 16;
+            button.style.top = 54;
+            button.style.left = 250;
+            button.pickingMode = PickingMode.Position;
             button.style.height = 28;
             button.style.paddingLeft = 12;
             button.style.paddingRight = 12;
@@ -71,8 +72,8 @@ internal static class Overlay
                 name = StatusName
             };
             label.style.position = Position.Absolute;
-            label.style.top = 92;
-            label.style.right = 16;
+            label.style.top = 86;
+            label.style.left = 250;
             label.style.maxWidth = 360;
             label.style.paddingLeft = 10;
             label.style.paddingRight = 10;

@@ -164,7 +164,7 @@ internal static class TextRules
     {
         var folded = labels.Select(Fold).Where(x => x.Length > 0).ToHashSet(StringComparer.Ordinal);
         var hits = 0;
-        foreach (var marker in new[] { "pos", "pts", "pld", "played", "gd", "club", "team" })
+        foreach (var marker in new[] { "pos", "pts", "pld", "played", "gd", "club", "team", "w", "d", "l" })
         {
             if (folded.Contains(marker))
             {

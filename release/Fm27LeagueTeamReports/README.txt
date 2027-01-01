@@ -12,7 +12,8 @@ You play as a manager, open a league, and normally have to right-click each club
 ## Install
 
 1. Close Football Manager 27.
-2. Copy the `Fm27LeagueTeamReports` folder into:
+2. If an older copy is already installed, delete `BepInEx\plugins\Fm27LeagueTeamReports` first.
+3. Copy the `Fm27LeagueTeamReports` folder into:
 
    `Football Manager 27\BepInEx\plugins\`
 
@@ -20,12 +21,12 @@ You play as a manager, open a league, and normally have to right-click each club
 
    `Football Manager 27\BepInEx\plugins\Fm27LeagueTeamReports\Fm27LeagueTeamReports.dll`
 
-3. Start the game and load your save.
+4. Start the game and load your save.
 
 ## Use
 
 1. Open the league overview or league table, the screen that lists the clubs.
-2. Click **Get Team Reports** in the top-right corner.
+2. Click **Get Team Reports** near the league name, under the top bar.
 3. Leave the game focused and do not click around while it runs.
 4. A status line shows which club and squad it is working on.
 5. Click **Stop Team Reports**, or press `F8` again, to cancel.
@@ -58,3 +59,5 @@ dotnet build src/Fm27LeagueTeamReports/Fm27LeagueTeamReports.csproj -c Release
 ```
 
 The plugin DLL is written to `src/Fm27LeagueTeamReports/bin/Release/Fm27LeagueTeamReports.dll`.
+
+Current release: 1.0.1. This build no longer uses Unity's keyboard check, which crashed on FM27 and stopped the league button from appearing.

@@ -37,7 +37,8 @@ internal static class UiScan
 
         for (var i = 0; i < found.Length; i++)
         {
-            if (found[i] is UIDocument document && document != null)
+            var document = AsDocument(found[i]);
+            if (document != null)
             {
                 result.Add(document);
             }
@@ -158,20 +159,29 @@ internal static class UiScan
         }
 
         var labels = VisibleTexts();
-        if (TextRules.LooksLikeLeagueTableHeader(labels))
+        var clubs = CollectLeagueClubs();
+        if (TextRules.LooksLikeLeagueTableHeader(labels) && clubs.Count >= 8)
         {
-            return CollectLeagueClubs().Count >= 8;
+            return true;
+        }
+
+        foreach (var label in labels)
+        {
+            if (TextRules.ContainsName(label, "Premier League") || TextRules.ContainsName(label, "League Table"))
+            {
+                return clubs.Count >= 8;
+            }
         }
 
         foreach (var root in FindRoots())
         {
-            if (NameLooksLikeLeague(root))
+            if (NameLooksLikeLeague(root) && clubs.Count >= 8)
             {
-                return CollectLeagueClubs().Count >= 8;
+                return true;
             }
         }
 
-        return CollectLeagueClubs().Count >= 12;
+        return clubs.Count >= 12;
     }
 
     public static List<string> CollectLeagueClubs()
@@ -184,13 +194,19 @@ internal static class UiScan
                 continue;
             }
 
-            if (node.Bound.width < 40f || node.Bound.height < 8f || node.Bound.height > 48f)
+            if (node.Bound.width < 28f || node.Bound.height < 6f || node.Bound.height > 56f)
             {
                 continue;
             }
 
             // League tables sit in the main content area, below the top bar.
-            if (node.Bound.y < 70f)
+            if (node.Bound.y < 48f)
+            {
+                continue;
+            }
+
+            // On the Heffem league overview the table sits on the left.
+            if (node.Bound.x > 520f)
             {
                 continue;
             }
@@ -333,14 +349,19 @@ internal static class UiScan
     {
         try
         {
-            if (element is TextElement textElement && !string.IsNullOrWhiteSpace(textElement.text))
+            var textProperty = element.GetType().GetProperty("text");
+            if (textProperty != null)
             {
-                return textElement.text;
+                var value = textProperty.GetValue(element) as string;
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    return value;
+                }
             }
         }
         catch (Exception)
         {
-            // Fall through to the name/tooltip.
+            // Fall through to the tooltip.
         }
 
         try
@@ -414,4 +435,38 @@ internal static class UiScan
     }
 
     private static float Area(Rect rect) => Math.Max(1f, rect.width) * Math.Max(1f, rect.height);
+
+    private static UIDocument? AsDocument(UnityEngine.Object? value)
+    {
+        if (value == null)
+        {
+            return null;
+        }
+
+        try
+        {
+            if (value is UIDocument document)
+            {
+                return document;
+            }
+        }
+        catch (Exception)
+        {
+            // IL2CPP objects sometimes reject the managed cast.
+        }
+
+        try
+        {
+            if (value.GetType().Name == "UIDocument")
+            {
+                return (UIDocument)value;
+            }
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+
+        return null;
+    }
 }
