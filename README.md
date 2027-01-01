@@ -60,4 +60,4 @@ dotnet build src/Fm27LeagueTeamReports/Fm27LeagueTeamReports.csproj -c Release
 
 The plugin DLL is written to `src/Fm27LeagueTeamReports/bin/Release/Fm27LeagueTeamReports.dll`.
 
-Current release: 1.0.1. This build no longer uses Unity's keyboard check, which crashed on FM27 and stopped the league button from appearing.
+Current release: 1.0.2. This build finds the game screens without a Unity search call that FM27 does not provide, which stopped the league button from appearing.

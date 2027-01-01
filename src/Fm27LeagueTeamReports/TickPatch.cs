@@ -20,3 +20,12 @@ internal static class TickPatchFallback
         Plugin.Tick();
     }
 }
+
+[HarmonyPatch(typeof(UIDocument), "LateUpdate")]
+internal static class DocumentCachePatch
+{
+    private static void Postfix(UIDocument __instance)
+    {
+        UiScan.Remember(__instance);
+    }
+}

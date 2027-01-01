@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "1.0.1";
+    public const string PluginVersion = "1.0.2";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -43,6 +43,14 @@ public sealed class Plugin : BasePlugin
         {
             Harmony.CreateAndPatchAll(typeof(TickPatch), PluginGuid);
             Harmony.CreateAndPatchAll(typeof(TickPatchFallback), PluginGuid);
+            try
+            {
+                Harmony.CreateAndPatchAll(typeof(DocumentCachePatch), PluginGuid);
+            }
+            catch (Exception ex)
+            {
+                Log.LogWarning("Could not watch UI documents directly: " + ex.Message);
+            }
         }
         catch (Exception ex)
         {

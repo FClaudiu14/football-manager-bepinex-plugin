@@ -16,35 +16,150 @@ internal sealed class UiNode
 
 internal static class UiScan
 {
-    public static List<UIDocument> FindDocuments()
+    private static readonly List<UIDocument> KnownDocuments = new();
+    private static bool _loggedScan;
+
+    public static void Remember(UIDocument? document)
     {
-        var result = new List<UIDocument>();
-        UnityEngine.Object[] found;
-        try
+        if (document == null)
         {
-            found = Resources.FindObjectsOfTypeAll(typeof(UIDocument));
-        }
-        catch (Exception ex)
-        {
-            Plugin.Log.LogWarning($"Could not scan UI documents: {ex.Message}");
-            return result;
+            return;
         }
 
-        if (found == null)
+        for (var i = 0; i < KnownDocuments.Count; i++)
         {
-            return result;
-        }
-
-        for (var i = 0; i < found.Length; i++)
-        {
-            var document = AsDocument(found[i]);
-            if (document != null)
+            if (ReferenceEquals(KnownDocuments[i], document))
             {
-                result.Add(document);
+                return;
             }
         }
 
+        KnownDocuments.Add(document);
+    }
+
+    public static List<UIDocument> FindDocuments()
+    {
+        var result = new List<UIDocument>();
+        for (var i = KnownDocuments.Count - 1; i >= 0; i--)
+        {
+            var known = KnownDocuments[i];
+            if (known == null)
+            {
+                KnownDocuments.RemoveAt(i);
+                continue;
+            }
+
+            result.Add(known);
+        }
+
+        if (result.Count == 0)
+        {
+            foreach (var found in FindDocumentsByReflection())
+            {
+                Remember(found);
+                result.Add(found);
+            }
+        }
+
+        if (!_loggedScan)
+        {
+            _loggedScan = true;
+            Plugin.Log.LogInfo($"UI scan found {result.Count} documents.");
+        }
+
         return result;
+    }
+
+    private static List<UIDocument> FindDocumentsByReflection()
+    {
+        var result = new List<UIDocument>();
+        try
+        {
+            var method = FindStaticMethod(typeof(Resources), "FindObjectsOfTypeAll")
+                ?? FindStaticMethod(typeof(UnityEngine.Object), "FindObjectsOfTypeAll")
+                ?? FindStaticMethod(typeof(UnityEngine.Object), "FindObjectsOfType");
+            if (method == null)
+            {
+                Plugin.Log.LogWarning("No UI document search method was found.");
+                return result;
+            }
+
+            var raw = method.Invoke(null, new object[] { typeof(UIDocument) });
+            foreach (var item in Enumerate(raw))
+            {
+                var document = AsDocument(item as UnityEngine.Object);
+                if (document != null)
+                {
+                    result.Add(document);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Plugin.Log.LogWarning("UI document search failed: " + ex.Message);
+        }
+
+        return result;
+    }
+
+    private static System.Reflection.MethodInfo? FindStaticMethod(Type type, string name)
+    {
+        foreach (var method in type.GetMethods())
+        {
+            if (method.Name != name || !method.IsStatic)
+            {
+                continue;
+            }
+
+            var parameters = method.GetParameters();
+            if (parameters.Length == 1 && parameters[0].ParameterType == typeof(Type))
+            {
+                return method;
+            }
+        }
+
+        return null;
+    }
+
+    private static List<object> Enumerate(object? raw)
+    {
+        var items = new List<object>();
+        if (raw == null)
+        {
+            return items;
+        }
+
+        if (raw is System.Collections.IEnumerable enumerable)
+        {
+            foreach (var item in enumerable)
+            {
+                if (item != null)
+                {
+                    items.Add(item);
+                }
+            }
+
+            return items;
+        }
+
+        var lengthProperty = raw.GetType().GetProperty("Length") ?? raw.GetType().GetProperty("Count");
+        var indexer = raw.GetType().GetProperty("Item");
+        if (lengthProperty == null || indexer == null)
+        {
+            return items;
+        }
+
+        var length = Convert.ToInt32(lengthProperty.GetValue(raw));
+        for (var i = 0; i < length; i++)
+        {
+            var item = indexer.GetValue(raw, new object[] { i });
+            if (item != null)
+            {
+                items.Add(item);
+            }
+        }
+
+        return items;
     }
 
     public static List<VisualElement> FindRoots()
