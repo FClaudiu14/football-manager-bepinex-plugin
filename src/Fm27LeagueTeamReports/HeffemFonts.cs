@@ -35,7 +35,7 @@ internal static class HeffemFonts
         }
 
         _topMenuHeight = size;
-        _topMenu = CreateFont(-size, 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, Face("Heffem Title"));
+        _topMenu = CreateFont(-size, 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 3, 0, Face("Heffem Title"));
         return _topMenu;
     }
 

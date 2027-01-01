@@ -2,6 +2,12 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.13
+
+- After Start, the helper clicks Stages, then clicks Stages again in the dropdown that opened. Only then it clicks the League Table dropdown once and chooses League Table, League Stage, Overall Table, or League Overview.
+- After that choice, it starts reading clubs. It does not click the same dropdown again.
+- GTR is a little smaller, the same gray as TRAINING and CLUB, and has no down arrow.
+
 ## 1.1.12
 
 - Restores the Stages path that opened the full club table in 1.1.9 and 1.1.10. After Start, the helper opens Stages, chooses the option that shows every club, then continues.

@@ -283,23 +283,12 @@ internal static class NativeButton
             DeleteObject(background);
 
             SetBkMode(hdc, 1);
-            const int menuInk = 0x00F3F1F0;
+            const int menuInk = 0x00CCC8C6;
             SetTextColor(hdc, menuInk);
             var oldFont = SelectObject(hdc, HeffemFonts.TopMenuFor(_menuFontHeight));
             var textRect = rect;
-            textRect.Right -= 12;
             DrawText(hdc, "GTR", -1, ref textRect, 0x00000000 | 0x00000004 | 0x00000020);
             SelectObject(hdc, oldFont);
-
-            var ink = CreatePen(0, 1, menuInk);
-            var oldPen = SelectObject(hdc, ink);
-            var midY = (rect.Top + rect.Bottom) / 2;
-            var chevronX = rect.Right - 9;
-            MoveToEx(hdc, chevronX - 3, midY - 2, IntPtr.Zero);
-            LineTo(hdc, chevronX, midY + 2);
-            LineTo(hdc, chevronX + 3, midY - 2);
-            SelectObject(hdc, oldPen);
-            DeleteObject(ink);
         }
         finally
         {
@@ -324,8 +313,8 @@ internal static class NativeButton
 
             var gap = Math.Max(28, clubWidth + 6);
             buttonHeight = Math.Max(16, clubHeight);
-            buttonWidth = Math.Max(42, clubWidth + 16);
-            _menuFontHeight = buttonHeight;
+            buttonWidth = Math.Max(36, clubWidth + 8);
+            _menuFontHeight = Math.Max(14, clubHeight - 5);
             x = clubX + clubWidth + gap;
             y = clubY;
             return true;
@@ -514,9 +503,6 @@ internal static class NativeButton
     private static extern IntPtr CreateSolidBrush(int color);
 
     [DllImport("gdi32.dll")]
-    private static extern IntPtr CreatePen(int style, int width, int color);
-
-    [DllImport("gdi32.dll")]
     private static extern IntPtr SelectObject(IntPtr hdc, IntPtr hgdiobj);
 
     [DllImport("gdi32.dll")]
@@ -524,15 +510,6 @@ internal static class NativeButton
 
     [DllImport("gdi32.dll")]
     private static extern IntPtr GetStockObject(int index);
-
-    [DllImport("gdi32.dll")]
-    private static extern bool Rectangle(IntPtr hdc, int left, int top, int right, int bottom);
-
-    [DllImport("gdi32.dll")]
-    private static extern bool MoveToEx(IntPtr hdc, int x, int y, IntPtr lpPoint);
-
-    [DllImport("gdi32.dll")]
-    private static extern bool LineTo(IntPtr hdc, int x, int y);
 
     [DllImport("gdi32.dll")]
     private static extern int SetBkMode(IntPtr hdc, int mode);

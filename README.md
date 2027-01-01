@@ -4,15 +4,15 @@ BepInEx plugin for Football Manager 27 on Windows. Open a league, click GTR, pic
 
 Normally you right-click each club, pick **Get Team Report**, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
 
-**Current release: 1.1.12**
+**Current release: 1.1.13**
 
 ## Download
 
-1. Open the [1.1.12 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.1.12).
-2. Download **Fm27LeagueTeamReports-1.1.12.zip**.
+1. Open the [1.1.13 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.1.13).
+2. Download **Fm27LeagueTeamReports-1.1.13.zip**.
 3. Unzip it. You should see a folder named `Fm27LeagueTeamReports`.
 
-You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.1.12.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.1.12.zip).
+You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.1.13.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.1.13.zip).
 
 The latest download is always on the [Releases](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases) page.
 
@@ -69,6 +69,7 @@ The plugin follows the same menus you already use. A game patch or a different s
 
 Short notes for each version. Full notes are in [CHANGELOG.md](CHANGELOG.md).
 
+- **1.1.13** — Clicks Stages, then Stages again, then the League Table dropdown once, and matches GTR to TRAINING and CLUB.
 - **1.1.12** — Restores the Stages path that opens the full club table, and matches GTR to the other top menu items.
 - **1.1.11** — Puts GTR on the top menu row, and keeps Stages navigation slower than the club reports.
 - **1.1.10** — Faster menu steps, GTR next to CLUB, and Stages choices that work on leagues not tested before.
