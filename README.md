@@ -1,18 +1,18 @@
 # FM27 League Team Reports
 
-BepInEx plugin for Football Manager 27 on Windows. Open a league, click the small report icon, and the plugin requests a team report for every squad of every club shown in that league table.
+BepInEx plugin for Football Manager 27 on Windows. Open a league, click the small report icon, pick a scout, and the plugin requests a team report for every squad of every club shown in that league table.
 
 Normally you right-click each club, pick **Get Team Report**, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
 
-**Current release: 1.0.8**
+**Current release: 1.0.9**
 
 ## Download
 
-1. Open the [1.0.8 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.8).
-2. Download **Fm27LeagueTeamReports-1.0.8.zip**.
+1. Open the [1.0.9 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.9).
+2. Download **Fm27LeagueTeamReports-1.0.9.zip**.
 3. Unzip it. You should see a folder named `Fm27LeagueTeamReports`.
 
-You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.8.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.8.zip).
+You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.9.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.9.zip).
 
 The latest download is always on the [Releases](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases) page.
 
@@ -39,17 +39,13 @@ The latest download is always on the [Releases](https://github.com/FClaudiu14/fo
 
 1. Open the league overview or league table, the screen that lists the clubs.
 2. Click the small report icon in the top bar, just left of the settings icons. The icon appears only while a league page is open.
-3. Leave the game focused and do not click around while it runs.
-4. A short status line beside the icon shows which club and squad it is working on.
+3. A large panel lists the clubs and their squads. Pick one scout, then press **Start**.
+4. Leave the game focused and do not click around while it runs. The panel shows progress such as 0/3, 1/3, 2/3, 3/3.
 5. Click the icon again, or press `F8`, to cancel.
 
 If the icon does not appear, stay on the league screen and press `F8`.
 
-By default the plugin rotates through the scouts in the list, so the reports are not all piled onto one person. To always use one scout, edit:
-
-`Football Manager 27\BepInEx\config\fm27.league.teamreports.cfg`
-
-Set `RotateScouts` to `false` and set `PreferredScout` to that scout's name.
+The scout you pick in the panel is used for every report in that run.
 
 ## If something goes wrong
 
@@ -65,6 +61,7 @@ The plugin follows the same menus you already use. A game patch or a different s
 
 Short notes for each version. Full notes are in [CHANGELOG.md](CHANGELOG.md).
 
+- **1.0.9** — Fixes club clicks that landed too low, and adds the report panel with scout choice and live progress.
 - **1.0.8** — Small top-bar icon, shown only on a league page. Reads the clubs actually shown in that league table.
 - **1.0.7** — Walks the league screen in a way this FM27 build supports, so the league page can be recognised and the button can appear.
 - **1.0.6** — Shows the button on league overview pages, not only the table.

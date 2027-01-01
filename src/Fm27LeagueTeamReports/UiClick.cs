@@ -13,36 +13,12 @@ internal static class UiClick
 
     public static bool LeftClick(UiNode node)
     {
-        if (!TryPoint(node, out var x, out var y))
-        {
-            return false;
-        }
-
-        if (!Win32.IsGameForeground())
-        {
-            Plugin.Log.LogWarning("Football Manager is not the active window, so the click was skipped.");
-            return false;
-        }
-
-        Win32.LeftClick(x, y);
-        return true;
+        return Click(node, rightButton: false);
     }
 
     public static bool RightClick(UiNode node)
     {
-        if (!TryPoint(node, out var x, out var y))
-        {
-            return false;
-        }
-
-        if (!Win32.IsGameForeground())
-        {
-            Plugin.Log.LogWarning("Football Manager is not the active window, so the click was skipped.");
-            return false;
-        }
-
-        Win32.RightClick(x, y);
-        return true;
+        return Click(node, rightButton: true);
     }
 
     public static bool Scroll(UiNode node, int wheelDelta)
@@ -68,16 +44,50 @@ internal static class UiClick
         try
         {
             var center = node.Bound.center;
-            var screen = PanelToUnityScreen(node.Panel, center);
-            var clientX = Mathf.RoundToInt(screen.x);
-            var clientY = Mathf.RoundToInt(Screen.height - screen.y);
-            return Win32.TryClientToScreen(clientX, clientY, Screen.width, Screen.height, out screenX, out screenY);
+            if (!TryClientPoint(node.Panel, center, out var clientX, out var clientY))
+            {
+                return false;
+            }
+
+            var mapped = Win32.TryClientToScreen(clientX, clientY, Screen.width, Screen.height, out screenX, out screenY);
+            if (mapped)
+            {
+                Plugin.Log.LogInfo($"Mapped '{node.Text}' panel {center.x:0},{center.y:0} to client {clientX},{clientY}, screen {screenX},{screenY}. Screen {Screen.width}x{Screen.height}.");
+            }
+
+            return mapped;
         }
         catch (Exception ex)
         {
             Plugin.Log.LogWarning($"Could not map '{node.Text}' to a screen point: {ex.Message}");
             return false;
         }
+    }
+
+    private static bool Click(UiNode node, bool rightButton)
+    {
+        if (!TryPoint(node, out var x, out var y))
+        {
+            return false;
+        }
+
+        if (!Win32.IsGameForeground())
+        {
+            Plugin.Log.LogWarning("Football Manager is not the active window, so the click was skipped.");
+            return false;
+        }
+
+        Plugin.Log.LogInfo((rightButton ? "Right" : "Left") + $" click '{node.Text}' at {x},{y}.");
+        if (rightButton)
+        {
+            Win32.RightClick(x, y);
+        }
+        else
+        {
+            Win32.LeftClick(x, y);
+        }
+
+        return true;
     }
 
     private static bool Move(int x, int y)
@@ -91,19 +101,27 @@ internal static class UiClick
         return true;
     }
 
-    private static Vector2 PanelToUnityScreen(IPanel panel, Vector2 panelPoint)
+    private static bool TryClientPoint(IPanel panel, Vector2 panelPoint, out int clientX, out int clientY)
     {
-        var bottomLeft = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(0f, 0f));
-        var topRight = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(Screen.width, Screen.height));
-        var width = topRight.x - bottomLeft.x;
-        var height = topRight.y - bottomLeft.y;
+        clientX = 0;
+        clientY = 0;
+
+        // Unity 6000 ScreenToPanel expects top-left screen pixels. (0,0) is the top-left of the game view.
+        var panelTopLeft = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(0f, 0f));
+        var panelBottomRight = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(Screen.width, Screen.height));
+        var width = panelBottomRight.x - panelTopLeft.x;
+        var height = panelBottomRight.y - panelTopLeft.y;
         if (Math.Abs(width) < 0.01f || Math.Abs(height) < 0.01f)
         {
-            return new Vector2(panelPoint.x, Screen.height - panelPoint.y);
+            clientX = Mathf.RoundToInt(panelPoint.x);
+            clientY = Mathf.RoundToInt(panelPoint.y);
+            return true;
         }
 
-        var tx = (panelPoint.x - bottomLeft.x) / width;
-        var ty = (panelPoint.y - bottomLeft.y) / height;
-        return new Vector2(tx * Screen.width, ty * Screen.height);
+        var tx = (panelPoint.x - panelTopLeft.x) / width;
+        var ty = (panelPoint.y - panelTopLeft.y) / height;
+        clientX = Mathf.RoundToInt(tx * Screen.width);
+        clientY = Mathf.RoundToInt(ty * Screen.height);
+        return true;
     }
 }

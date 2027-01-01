@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "1.0.8";
+    public const string PluginVersion = "1.0.9";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -62,20 +62,52 @@ public sealed class Plugin : BasePlugin
         Log.LogInfo($"{PluginName} {PluginVersion} loaded. Open a league screen and click the report icon, or press {Settings.StartHotkey.Value}.");
     }
 
-    internal static void ToggleRun()
+    internal static void TogglePanel()
     {
         if (!_loaded)
         {
             return;
         }
 
+        if (ProgressPanel.IsOpen)
+        {
+            ClosePanel();
+            return;
+        }
+
+        if (!_onLeague)
+        {
+            Log.LogInfo("Open a league page before using Team Reports.");
+            return;
+        }
+
+        ProgressPanel.Show();
+        Runner.Prepare();
+    }
+
+    internal static void ClosePanel()
+    {
         if (Runner.IsRunning)
         {
             Runner.Stop("Stopped.");
+        }
+
+        ProgressPanel.Hide();
+    }
+
+    internal static void StartFromPanel()
+    {
+        if (!_loaded || Runner.IsRunning || Runner.IsDiscovering)
+        {
             return;
         }
 
         Runner.Start();
+    }
+
+    internal static void ToggleRun()
+    {
+        TogglePanel();
     }
 
     internal static void Tick()
@@ -139,7 +171,8 @@ public sealed class Plugin : BasePlugin
             }
 
             var status = Runner.Status;
-            NativeButton.Sync(_onLeague || Runner.IsRunning, Runner.IsRunning, status);
+            NativeButton.Sync(_onLeague || Runner.IsRunning || ProgressPanel.IsOpen, Runner.IsRunning, status);
+            ProgressPanel.Sync(_onLeague || ProgressPanel.IsOpen);
             if (_onLeague && !_loggedReady)
             {
                 _loggedReady = true;

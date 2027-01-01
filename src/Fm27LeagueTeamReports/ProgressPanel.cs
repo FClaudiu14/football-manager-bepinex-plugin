@@ -1,0 +1,525 @@
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Fm27LeagueTeamReports;
+
+internal static class ProgressPanel
+{
+    private const int SwHide = 0;
+    private const int SwShowNoActivate = 4;
+    private const uint SwpNoActivate = 0x0010;
+    private const uint SwpShowWindow = 0x0040;
+    private const int VkLButton = 0x01;
+    private const uint WsPopup = 0x80000000;
+    private const uint WsVisible = 0x10000000;
+    private const uint WsExTopmost = 0x00000008;
+    private const uint WsExToolwindow = 0x00000080;
+    private const uint WsExNoActivate = 0x08000000;
+    private const uint WsExTransparent = 0x00000020;
+    private const uint WmPaint = 0x000F;
+    private const uint WmEraseBkgnd = 0x0014;
+    private const int GwlExStyle = -20;
+    private const string ClassName = "Fm27TeamReportsPanel";
+
+    private static readonly WndProc WindowCallback = OnWindowMessage;
+    private static IntPtr _panel;
+    private static IntPtr _gameWindow;
+    private static bool _classRegistered;
+    private static bool _wasDown;
+    private static bool _visible;
+    private static bool _clickThrough;
+    private static int _scroll;
+    private static string _paintKey = "";
+    private static Rect _panelRect;
+
+    public static bool IsOpen => _visible;
+
+    public static void Show()
+    {
+        _visible = true;
+        _scroll = 0;
+    }
+
+    public static void Hide()
+    {
+        _visible = false;
+        if (_panel != IntPtr.Zero)
+        {
+            ShowWindow(_panel, SwHide);
+        }
+    }
+
+    public static void Sync(bool gameVisible)
+    {
+        if (!_visible || !gameVisible)
+        {
+            if (_panel != IntPtr.Zero)
+            {
+                ShowWindow(_panel, SwHide);
+            }
+
+            return;
+        }
+
+        var game = FindGameWindow();
+        if (game == IntPtr.Zero || !GetClientRect(game, out var client))
+        {
+            return;
+        }
+
+        var origin = new Point();
+        if (!ClientToScreen(game, ref origin))
+        {
+            return;
+        }
+
+        EnsurePanel(game);
+        if (_panel == IntPtr.Zero)
+        {
+            return;
+        }
+
+        var width = Math.Min(1180, Math.Max(860, client.Right - client.Left - 160));
+        var height = Math.Min(760, Math.Max(560, client.Bottom - client.Top - 140));
+        var x = origin.X + Math.Max(20, ((client.Right - client.Left) - width) / 2);
+        var y = origin.Y + Math.Max(40, ((client.Bottom - client.Top) - height) / 2);
+        _panelRect = new Rect { Left = x, Top = y, Right = x + width, Bottom = y + height };
+
+        var discovering = Plugin.Runner.IsDiscovering;
+        SetClickThrough(discovering || Plugin.Runner.IsRunning);
+        SetWindowPos(_panel, new IntPtr(-1), x, y, width, height, SwpNoActivate | SwpShowWindow);
+        ShowWindow(_panel, SwShowNoActivate);
+
+        var key = BuildPaintKey();
+        if (key != _paintKey)
+        {
+            _paintKey = key;
+            InvalidateRect(_panel, IntPtr.Zero, true);
+        }
+
+        if (!_clickThrough)
+        {
+            HandleClick();
+        }
+        else
+        {
+            _wasDown = Win32.IsKeyDown(VkLButton);
+        }
+    }
+
+    private static void SetClickThrough(bool clickThrough)
+    {
+        if (_panel == IntPtr.Zero || _clickThrough == clickThrough)
+        {
+            return;
+        }
+
+        var style = GetWindowLong(_panel, GwlExStyle);
+        if (clickThrough)
+        {
+            style |= unchecked((int)WsExTransparent);
+        }
+        else
+        {
+            style &= ~unchecked((int)WsExTransparent);
+        }
+
+        SetWindowLong(_panel, GwlExStyle, style);
+        _clickThrough = clickThrough;
+    }
+
+    private static string BuildPaintKey()
+    {
+        var builder = new StringBuilder();
+        builder.Append(Plugin.Runner.Status).Append('|').Append(Plugin.Runner.ChosenScout).Append('|').Append(_scroll);
+        foreach (var scout in Plugin.Runner.Scouts)
+        {
+            builder.Append(scout).Append(',');
+        }
+
+        foreach (var club in Plugin.Runner.Clubs)
+        {
+            builder.Append(club.Name).Append(':').Append(club.Done).Append('/').Append(club.Squads.Count).Append(';');
+        }
+
+        return builder.ToString();
+    }
+
+    private static void HandleClick()
+    {
+        var down = Win32.IsKeyDown(VkLButton);
+        if (down && !_wasDown && GetCursorPos(out var cursor) &&
+            cursor.X >= _panelRect.Left && cursor.X <= _panelRect.Right &&
+            cursor.Y >= _panelRect.Top && cursor.Y <= _panelRect.Bottom)
+        {
+            var localX = cursor.X - _panelRect.Left;
+            var localY = cursor.Y - _panelRect.Top;
+            var width = _panelRect.Right - _panelRect.Left;
+            var height = _panelRect.Bottom - _panelRect.Top;
+
+            if (localX >= width - 42 && localX <= width - 14 && localY >= 14 && localY <= 42)
+            {
+                Plugin.ClosePanel();
+            }
+            else if (localY >= height - 58 && localY <= height - 22 && localX >= width - 150 && localX <= width - 28)
+            {
+                Plugin.StartFromPanel();
+            }
+            else
+            {
+                TryPickScout(localX, localY, width);
+            }
+        }
+
+        _wasDown = down;
+    }
+
+    private static void TryPickScout(int localX, int localY, int width)
+    {
+        if (Plugin.Runner.IsRunning || Plugin.Runner.Scouts.Count == 0)
+        {
+            return;
+        }
+
+        var scoutLeft = width - 280;
+        if (localX < scoutLeft || localY < 92)
+        {
+            return;
+        }
+
+        var index = (localY - 92) / 28;
+        if (index >= 0 && index < Plugin.Runner.Scouts.Count)
+        {
+            Plugin.Runner.ChooseScout(Plugin.Runner.Scouts[index]);
+            _paintKey = "";
+        }
+    }
+
+    private static void EnsurePanel(IntPtr game)
+    {
+        if (_panel != IntPtr.Zero && IsWindow(_panel) && _gameWindow == game)
+        {
+            return;
+        }
+
+        if (_panel != IntPtr.Zero)
+        {
+            DestroyWindow(_panel);
+            _panel = IntPtr.Zero;
+        }
+
+        RegisterPanelClass();
+        _gameWindow = game;
+        _panel = CreateWindowEx(
+            WsExTopmost | WsExToolwindow | WsExNoActivate,
+            ClassName,
+            "Team Reports",
+            WsPopup | WsVisible,
+            0,
+            0,
+            1000,
+            680,
+            game,
+            IntPtr.Zero,
+            GetModuleHandle(null),
+            IntPtr.Zero);
+    }
+
+    private static void RegisterPanelClass()
+    {
+        if (_classRegistered)
+        {
+            return;
+        }
+
+        var wndClass = new WndClassEx
+        {
+            cbSize = (uint)Marshal.SizeOf<WndClassEx>(),
+            lpfnWndProc = Marshal.GetFunctionPointerForDelegate(WindowCallback),
+            hInstance = GetModuleHandle(null),
+            hbrBackground = IntPtr.Zero,
+            lpszClassName = ClassName
+        };
+        RegisterClassEx(ref wndClass);
+        _classRegistered = true;
+    }
+
+    private static IntPtr OnWindowMessage(IntPtr hwnd, uint message, IntPtr wParam, IntPtr lParam)
+    {
+        if (message == WmEraseBkgnd)
+        {
+            return new IntPtr(1);
+        }
+
+        if (message == WmPaint)
+        {
+            Paint(hwnd);
+            return IntPtr.Zero;
+        }
+
+        return DefWindowProc(hwnd, message, wParam, lParam);
+    }
+
+    private static void Paint(IntPtr hwnd)
+    {
+        var hdc = BeginPaint(hwnd, out var paint);
+        if (hdc == IntPtr.Zero)
+        {
+            return;
+        }
+
+        try
+        {
+            GetClientRect(hwnd, out var rect);
+            Fill(hdc, rect, 0x00140F0C);
+            var inner = rect;
+            inner.Left += 1;
+            inner.Top += 1;
+            inner.Right -= 1;
+            inner.Bottom -= 1;
+            Frame(hdc, rect, 0x00C4C42E);
+
+            SetBkMode(hdc, 1);
+            SetTextColor(hdc, 0x00C4C42E);
+            Draw(hdc, "TEAM REPORTS", 24, 18);
+            SetTextColor(hdc, 0x00E8E8E8);
+            Draw(hdc, "Pick a scout, then press Start. Progress updates as each squad is requested.", 24, 46);
+            SetTextColor(hdc, 0x00B0B0B0);
+            Draw(hdc, Plugin.Runner.Status, 24, 68);
+
+            SetTextColor(hdc, 0x00C4C42E);
+            Draw(hdc, "SCOUTS", rect.Right - 280, 68);
+            var scoutY = 92;
+            if (Plugin.Runner.Scouts.Count == 0)
+            {
+                SetTextColor(hdc, 0x00B0B0B0);
+                Draw(hdc, "Reading scouts...", rect.Right - 280, scoutY);
+            }
+            else
+            {
+                foreach (var scout in Plugin.Runner.Scouts)
+                {
+                    var selected = TextRules.SameName(scout, Plugin.Runner.ChosenScout);
+                    var row = new Rect { Left = rect.Right - 286, Top = scoutY - 4, Right = rect.Right - 24, Bottom = scoutY + 22 };
+                    Fill(hdc, row, selected ? 0x00C4C42E : 0x00241C18);
+                    SetTextColor(hdc, selected ? 0x00140F0C : 0x00E8E8E8);
+                    Draw(hdc, scout, rect.Right - 276, scoutY);
+                    scoutY += 28;
+                }
+            }
+
+            SetTextColor(hdc, 0x00C4C42E);
+            Draw(hdc, "CLUBS", 24, 96);
+            var y = 124 - _scroll;
+            foreach (var club in Plugin.Runner.Clubs)
+            {
+                if (y > 110 && y < rect.Bottom - 80)
+                {
+                    SetTextColor(hdc, 0x00E8E8E8);
+                    var total = Math.Max(club.Squads.Count, 0);
+                    Draw(hdc, club.Name + "    " + club.Done + "/" + total, 24, y);
+                }
+
+                y += 22;
+                if (club.Squads.Count == 0)
+                {
+                    if (y > 110 && y < rect.Bottom - 80)
+                    {
+                        SetTextColor(hdc, 0x00888888);
+                        Draw(hdc, "Squads will appear here", 44, y);
+                    }
+
+                    y += 20;
+                }
+                else
+                {
+                    for (var i = 0; i < club.Squads.Count; i++)
+                    {
+                        if (y > 110 && y < rect.Bottom - 80)
+                        {
+                            var done = i < club.Done ? club.Done : club.Done;
+                            SetTextColor(hdc, i < club.Done ? 0x00C4C42E : 0x00C8C8C8);
+                            Draw(hdc, club.Squads[i] + "    " + club.Done + "/" + club.Squads.Count, 44, y);
+                        }
+
+                        y += 20;
+                    }
+                }
+
+                y += 8;
+            }
+
+            var start = new Rect { Left = rect.Right - 150, Top = rect.Bottom - 58, Right = rect.Right - 28, Bottom = rect.Bottom - 22 };
+            var canStart = !Plugin.Runner.IsRunning && Plugin.Runner.Scouts.Count > 0 && !string.IsNullOrWhiteSpace(Plugin.Runner.ChosenScout);
+            Fill(hdc, start, canStart ? 0x00C4C42E : 0x00332A24);
+            SetTextColor(hdc, canStart ? 0x00140F0C : 0x00888888);
+            Draw(hdc, "Start", start.Left + 42, start.Top + 8);
+            SetTextColor(hdc, 0x00E8E8E8);
+            Draw(hdc, "X", rect.Right - 34, 18);
+        }
+        finally
+        {
+            EndPaint(hwnd, ref paint);
+        }
+    }
+
+    private static void Fill(IntPtr hdc, Rect rect, int color)
+    {
+        var brush = CreateSolidBrush(color);
+        FillRect(hdc, ref rect, brush);
+        DeleteObject(brush);
+    }
+
+    private static void Frame(IntPtr hdc, Rect rect, int color)
+    {
+        var pen = CreatePen(0, 2, color);
+        var old = SelectObject(hdc, pen);
+        var oldBrush = SelectObject(hdc, GetStockObject(5));
+        Rectangle(hdc, rect.Left, rect.Top, rect.Right, rect.Bottom);
+        SelectObject(hdc, old);
+        SelectObject(hdc, oldBrush);
+        DeleteObject(pen);
+    }
+
+    private static void Draw(IntPtr hdc, string text, int x, int y)
+    {
+        TextOut(hdc, x, y, text, text.Length);
+    }
+
+    private static IntPtr FindGameWindow()
+    {
+        return NativeButton.GameWindow;
+    }
+
+    private delegate IntPtr WndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Rect
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Point
+    {
+        public int X;
+        public int Y;
+    }
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct WndClassEx
+    {
+        public uint cbSize;
+        public uint style;
+        public IntPtr lpfnWndProc;
+        public int cbClsExtra;
+        public int cbWndExtra;
+        public IntPtr hInstance;
+        public IntPtr hIcon;
+        public IntPtr hCursor;
+        public IntPtr hbrBackground;
+        public string? lpszMenuName;
+        public string lpszClassName;
+        public IntPtr hIconSm;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PaintStruct
+    {
+        public IntPtr hdc;
+        public int fErase;
+        public Rect rcPaint;
+        public int fRestore;
+        public int fIncUpdate;
+        public int reserved1;
+        public int reserved2;
+        public int reserved3;
+        public int reserved4;
+        public int reserved5;
+        public int reserved6;
+        public int reserved7;
+        public int reserved8;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool IsWindow(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern bool GetClientRect(IntPtr hWnd, out Rect lpRect);
+
+    [DllImport("user32.dll")]
+    private static extern bool ClientToScreen(IntPtr hWnd, ref Point lpPoint);
+
+    [DllImport("user32.dll")]
+    private static extern bool GetCursorPos(out Point lpPoint);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr CreateWindowEx(uint dwExStyle, string lpClassName, string lpWindowName, uint dwStyle, int x, int y, int nWidth, int nHeight, IntPtr hWndParent, IntPtr hMenu, IntPtr hInstance, IntPtr lpParam);
+
+    [DllImport("user32.dll")]
+    private static extern bool DestroyWindow(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+    [DllImport("user32.dll")]
+    private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
+
+    [DllImport("user32.dll", EntryPoint = "RegisterClassExW", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern ushort RegisterClassEx(ref WndClassEx lpwcx);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr DefWindowProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr BeginPaint(IntPtr hWnd, out PaintStruct lpPaint);
+
+    [DllImport("user32.dll")]
+    private static extern bool EndPaint(IntPtr hWnd, ref PaintStruct lpPaint);
+
+    [DllImport("user32.dll")]
+    private static extern bool InvalidateRect(IntPtr hWnd, IntPtr lpRect, bool bErase);
+
+    [DllImport("user32.dll")]
+    private static extern int FillRect(IntPtr hDC, ref Rect lprc, IntPtr hbr);
+
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongW")]
+    private static extern int GetWindowLong(IntPtr hWnd, int nIndex);
+
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongW")]
+    private static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateSolidBrush(int color);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreatePen(int style, int width, int color);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr SelectObject(IntPtr hdc, IntPtr hgdiobj);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool DeleteObject(IntPtr ho);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr GetStockObject(int index);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool Rectangle(IntPtr hdc, int left, int top, int right, int bottom);
+
+    [DllImport("gdi32.dll")]
+    private static extern int SetBkMode(IntPtr hdc, int mode);
+
+    [DllImport("gdi32.dll")]
+    private static extern int SetTextColor(IntPtr hdc, int color);
+
+    [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
+    private static extern bool TextOut(IntPtr hdc, int x, int y, string lpString, int c);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr GetModuleHandle(string? lpModuleName);
+}

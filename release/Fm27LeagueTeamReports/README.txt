@@ -27,17 +27,13 @@ You play as a manager, open a league, and normally have to right-click each club
 
 1. Open the league overview or league table, the screen that lists the clubs.
 2. Click the small report icon in the top bar, just left of the settings icons. The icon appears only while a league page is open.
-3. Leave the game focused and do not click around while it runs.
-4. A short status line beside the icon shows which club and squad it is working on.
-5. Click the icon again, or press `F8`, to cancel.
+3. A large panel lists the clubs and their squads. Pick one scout, then press Start.
+4. Leave the game focused and do not click around while it runs. The panel shows progress such as 0/3, 1/3, 2/3, 3/3.
+5. Click the icon again, or press F8, to cancel.
 
 If the icon does not appear, stay on the league screen and press `F8`.
 
-By default the plugin rotates through the scouts in the list, so the reports are not all piled onto one person. To always use one scout, edit:
-
-`Football Manager 27\BepInEx\config\fm27.league.teamreports.cfg`
-
-Set `RotateScouts` to `false` and set `PreferredScout` to that scout's name.
+The scout you pick in the panel is used for every report in that run.
 
 ## If something goes wrong
 
@@ -49,4 +45,4 @@ Those two files show what the plugin could see on screen.
 
 The first version follows the same menus you already use. A game patch or a different skin can move those menus, and then the helper may need a small update.
 
-Current release: 1.0.8.
+Current release: 1.0.9.

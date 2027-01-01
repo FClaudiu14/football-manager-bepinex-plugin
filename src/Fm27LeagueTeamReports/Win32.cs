@@ -97,16 +97,21 @@ internal static class Win32
 
     public static void LeftClick(int screenX, int screenY)
     {
-        SetCursorPos(screenX, screenY);
-        mouse_event(MouseeventfLeftdown, 0, 0, 0, UIntPtr.Zero);
-        mouse_event(MouseeventfLeftup, 0, 0, 0, UIntPtr.Zero);
+        Click(screenX, screenY, MouseeventfLeftdown, MouseeventfLeftup);
     }
 
     public static void RightClick(int screenX, int screenY)
     {
+        Click(screenX, screenY, MouseeventfRightdown, MouseeventfRightup);
+    }
+
+    private static void Click(int screenX, int screenY, uint down, uint up)
+    {
         SetCursorPos(screenX, screenY);
-        mouse_event(MouseeventfRightdown, 0, 0, 0, UIntPtr.Zero);
-        mouse_event(MouseeventfRightup, 0, 0, 0, UIntPtr.Zero);
+        System.Threading.Thread.Sleep(40);
+        mouse_event(down, 0, 0, 0, UIntPtr.Zero);
+        System.Threading.Thread.Sleep(40);
+        mouse_event(up, 0, 0, 0, UIntPtr.Zero);
     }
 
     public static void Scroll(int screenX, int screenY, int wheelDelta)

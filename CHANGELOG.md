@@ -2,6 +2,12 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.0.9
+
+- Clicks now use the same top-left screen position as the club name, so a found club can be opened.
+- The wait timer pauses while Football Manager is not the active window.
+- Clicking the top-bar icon opens a large dark panel. It lists the clubs, their squads, live progress, and the scouts. Start begins the report run with the chosen scout.
+
 ## 1.0.8
 
 - The league control is a small icon in the top bar, in the same place as the old button.

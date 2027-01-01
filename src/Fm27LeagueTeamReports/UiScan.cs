@@ -376,7 +376,7 @@ internal static class UiScan
                 continue;
             }
 
-            if (expectedClub != null && !TextRules.SameName(node.Text, expectedClub) && !TextRules.ContainsName(node.Text, expectedClub))
+            if (expectedClub != null && !TextRules.SameName(node.Text, expectedClub) && !TextRules.ContainsName(node.Text, expectedClub) && !TextRules.ContainsName(expectedClub, node.Text))
             {
                 continue;
             }

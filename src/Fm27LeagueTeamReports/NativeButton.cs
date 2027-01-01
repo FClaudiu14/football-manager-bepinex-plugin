@@ -24,6 +24,7 @@ internal static class NativeButton
     private static readonly WndProc WindowCallback = OnWindowMessage;
     private static IntPtr _button;
     private static IntPtr _gameWindow;
+    internal static IntPtr GameWindow => _gameWindow != IntPtr.Zero ? _gameWindow : _bestWindow;
     private static IntPtr _bestWindow;
     private static int _bestArea;
     private static bool _wasDown;
@@ -85,7 +86,7 @@ internal static class NativeButton
             SetWindowPos(_button, new IntPtr(-1), x, y, ButtonSize, ButtonSize, SwpNoActivate | SwpShowWindow);
             ShowWindow(_button, SwShowNoActivate);
             HandleClick(x, y, ButtonSize, ButtonSize);
-            SyncStatus(game, x, y, status, running || !string.IsNullOrWhiteSpace(status));
+            SyncStatus(game, x, y, status, false);
 
             if (!_logged)
             {
@@ -300,7 +301,7 @@ internal static class NativeButton
             cursor.X >= x && cursor.X <= x + width &&
             cursor.Y >= y && cursor.Y <= y + height)
         {
-            Plugin.ToggleRun();
+            Plugin.TogglePanel();
         }
 
         _wasDown = down;

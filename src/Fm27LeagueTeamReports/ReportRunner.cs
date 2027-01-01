@@ -4,14 +4,24 @@ using UnityEngine;
 
 namespace Fm27LeagueTeamReports;
 
+internal sealed class ClubPlan
+{
+    public ClubPlan(string name)
+    {
+        Name = name;
+    }
+
+    public string Name { get; }
+    public List<string> Squads { get; } = new();
+    public int Done { get; set; }
+}
+
 internal sealed class ReportRunner
 {
     private enum Step
     {
         Idle,
         CollectClubs,
-        OpenClub,
-        WaitForClub,
         OpenClubMenu,
         WaitForTeamReportItem,
         OpenSquadMenu,
@@ -20,28 +30,29 @@ internal sealed class ReportRunner
         WaitForScouts,
         ChooseScout,
         NextSquad,
-        ReturnToLeague,
+        CloseMenu,
         WaitForLeague,
         Finished,
         Failed
     }
 
     private readonly PluginConfig _config;
-    private readonly List<string> _clubs = new();
-    private readonly List<string> _squads = new();
-    private readonly List<string> _done = new();
+    private readonly List<ClubPlan> _clubs = new();
+    private readonly List<string> _scouts = new();
+    private readonly HashSet<string> _textsBeforeScoutList = new(StringComparer.OrdinalIgnoreCase);
 
     private Step _step = Step.Idle;
     private float _stepStarted;
     private float _nextActionAt;
+    private float _pausedAt;
     private int _clubIndex;
     private int _squadIndex;
-    private int _scoutAssignments;
     private int _leagueWaitAttempts;
+    private bool _discovering;
     private string _status = "";
     private string _currentClub = "";
     private string _currentSquad = "";
-    private readonly HashSet<string> _textsBeforeScoutList = new(StringComparer.OrdinalIgnoreCase);
+    private string _chosenScout = "";
 
     public ReportRunner(PluginConfig config)
     {
@@ -49,7 +60,35 @@ internal sealed class ReportRunner
     }
 
     public bool IsRunning => _step is not Step.Idle and not Step.Finished and not Step.Failed;
+    public bool IsDiscovering => _discovering && IsRunning;
     public string Status => _status;
+    public IReadOnlyList<ClubPlan> Clubs => _clubs;
+    public IReadOnlyList<string> Scouts => _scouts;
+    public string ChosenScout => _chosenScout;
+
+    public void ChooseScout(string scout)
+    {
+        _chosenScout = scout;
+    }
+
+    public void Prepare()
+    {
+        if (IsRunning)
+        {
+            return;
+        }
+
+        _clubs.Clear();
+        _scouts.Clear();
+        _clubIndex = 0;
+        _squadIndex = 0;
+        _leagueWaitAttempts = 0;
+        _discovering = true;
+        _currentClub = "";
+        _currentSquad = "";
+        SetStep(Step.CollectClubs, "Reading the clubs in this league...");
+        Plugin.Log.LogInfo("Reading clubs, squads, and scouts for the report panel.");
+    }
 
     public void Start()
     {
@@ -58,17 +97,29 @@ internal sealed class ReportRunner
             return;
         }
 
-        _clubs.Clear();
-        _squads.Clear();
-        _done.Clear();
+        if (_clubs.Count == 0)
+        {
+            Prepare();
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_chosenScout))
+        {
+            _status = "Pick a scout before Start.";
+            return;
+        }
+
         _clubIndex = 0;
         _squadIndex = 0;
-        _scoutAssignments = UnityEngine.Random.Range(0, 17);
         _leagueWaitAttempts = 0;
-        _currentClub = "";
-        _currentSquad = "";
-        SetStep(Step.CollectClubs, "Reading the clubs in this league...");
-        Plugin.Log.LogInfo("League team reports started.");
+        _discovering = false;
+        foreach (var club in _clubs)
+        {
+            club.Done = 0;
+        }
+
+        SetStep(Step.OpenClubMenu, $"Starting with {_clubs[0].Name}.");
+        Plugin.Log.LogInfo("League team reports started with scout " + _chosenScout + ".");
     }
 
     public void Stop(string reason)
@@ -77,12 +128,14 @@ internal sealed class ReportRunner
         {
             _status = reason;
             _step = Step.Idle;
+            _discovering = false;
             return;
         }
 
         Plugin.Log.LogInfo("League team reports stopped: " + reason);
         _status = reason;
         _step = Step.Idle;
+        _discovering = false;
         if (Win32.IsGameForeground())
         {
             Win32.PressEscape();
@@ -103,8 +156,21 @@ internal sealed class ReportRunner
 
         if (!Win32.IsGameForeground())
         {
+            if (_pausedAt <= 0f)
+            {
+                _pausedAt = Time.unscaledTime;
+            }
+
             _status = "Paused: click back into Football Manager.";
             return;
+        }
+
+        if (_pausedAt > 0f)
+        {
+            var pausedFor = Time.unscaledTime - _pausedAt;
+            _stepStarted += pausedFor;
+            _nextActionAt += pausedFor;
+            _pausedAt = 0f;
         }
 
         try
@@ -124,12 +190,6 @@ internal sealed class ReportRunner
         {
             case Step.CollectClubs:
                 CollectClubs();
-                break;
-            case Step.OpenClub:
-                OpenClub();
-                break;
-            case Step.WaitForClub:
-                WaitForClub();
                 break;
             case Step.OpenClubMenu:
                 OpenClubMenu();
@@ -155,8 +215,8 @@ internal sealed class ReportRunner
             case Step.NextSquad:
                 NextSquad();
                 break;
-            case Step.ReturnToLeague:
-                ReturnToLeague();
+            case Step.CloseMenu:
+                CloseMenu();
                 break;
             case Step.WaitForLeague:
                 WaitForLeague();
@@ -190,25 +250,25 @@ internal sealed class ReportRunner
 
         var cap = Math.Max(64, _config.MaxClubs.Value);
         var limit = Math.Min(clubs.Count, cap);
+        _clubs.Clear();
         for (var i = 0; i < limit; i++)
         {
-            _clubs.Add(clubs[i]);
+            _clubs.Add(new ClubPlan(clubs[i]));
         }
 
         Plugin.Log.LogInfo($"Found {_clubs.Count} clubs.");
-        SetStep(Step.OpenClub, $"Found {_clubs.Count} clubs. Starting with {_clubs[0]}.");
+        SetStep(Step.OpenClubMenu, $"Found {_clubs.Count} clubs. Reading {_clubs[0].Name}.");
     }
 
-    private void OpenClub()
+    private void OpenClubMenu()
     {
         if (_clubIndex >= _clubs.Count)
         {
-            Finish();
+            FinishPass();
             return;
         }
 
-        _currentClub = _clubs[_clubIndex];
-        _squads.Clear();
+        _currentClub = _clubs[_clubIndex].Name;
         _squadIndex = 0;
         var node = UiScan.FindLeagueClub(_currentClub);
         if (node == null)
@@ -221,50 +281,13 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (!UiClick.LeftClick(node))
+        if (!UiClick.RightClick(node))
         {
             PauseClick();
             return;
         }
 
-        SetStep(Step.WaitForClub, $"Opening {_currentClub} ({_clubIndex + 1}/{_clubs.Count})...");
-    }
-
-    private void WaitForClub()
-    {
-        var title = UiScan.FindClubTitle(_currentClub);
-        if (title != null && UiScan.LooksLikeClubPage())
-        {
-            SetStep(Step.OpenClubMenu, $"Requesting reports for {_currentClub}...");
-            return;
-        }
-
-        if (TimedOut())
-        {
-            Fail($"The {_currentClub} page did not open.");
-        }
-    }
-
-    private void OpenClubMenu()
-    {
-        var title = UiScan.FindClubTitle(_currentClub) ?? UiScan.FindClubTitle();
-        if (title == null)
-        {
-            if (TimedOut())
-            {
-                Fail($"Could not find the {_currentClub} name to right-click.");
-            }
-
-            return;
-        }
-
-        if (!UiClick.RightClick(title))
-        {
-            PauseClick();
-            return;
-        }
-
-        SetStep(Step.WaitForTeamReportItem, $"Opening the {_currentClub} menu...");
+        SetStep(Step.WaitForTeamReportItem, $"Opening the {_currentClub} menu ({_clubIndex + 1}/{_clubs.Count})...");
     }
 
     private void WaitForTeamReportItem()
@@ -281,8 +304,7 @@ internal sealed class ReportRunner
             if (_config.SkipOwnClub.Value)
             {
                 Plugin.Log.LogInfo($"Skipping {_currentClub}: Get Team Report was not offered.");
-                _done.Add(_currentClub + " (skipped)");
-                SetStep(Step.ReturnToLeague, $"Skipping {_currentClub}.");
+                SetStep(Step.CloseMenu, $"Skipping {_currentClub}.");
                 return;
             }
 
@@ -304,7 +326,6 @@ internal sealed class ReportRunner
         }
 
         UiClick.Hover(item);
-        // Some menus open the squad list on hover, others need a click.
         UiClick.LeftClick(item);
         SetStep(Step.CollectSquads, "Reading the squads for this club...");
     }
@@ -322,32 +343,32 @@ internal sealed class ReportRunner
             return;
         }
 
-        _squads.Clear();
-        _squads.AddRange(found);
-        _squadIndex = 0;
-        Plugin.Log.LogInfo($"{_currentClub} squads: {string.Join(", ", _squads)}");
-        SetStep(Step.RequestSquad, $"{_currentClub}: {_squads.Count} squads.");
+        var club = _clubs[_clubIndex];
+        club.Squads.Clear();
+        club.Squads.AddRange(found);
+        Plugin.Log.LogInfo($"{_currentClub} squads: {string.Join(", ", club.Squads)}");
+        SetStep(Step.RequestSquad, $"{_currentClub}: {club.Squads.Count} squads.");
     }
 
     private void RequestSquad()
     {
-        if (_squadIndex >= _squads.Count)
+        var club = _clubs[_clubIndex];
+        if (_squadIndex >= club.Squads.Count)
         {
-            _done.Add(_currentClub);
-            SetStep(Step.ReturnToLeague, $"Finished {_currentClub}.");
+            SetStep(Step.CloseMenu, $"Finished {_currentClub}.");
             return;
         }
 
-        _currentSquad = _squads[_squadIndex];
+        _currentSquad = club.Squads[_squadIndex];
+        if (_discovering && _scouts.Count > 0 && _clubIndex > 0)
+        {
+            SetStep(Step.CloseMenu, $"Read the squads for {_currentClub}.");
+            return;
+        }
+
         if (UiScan.FindByText(_config.GetTeamReportLabel.Value) == null)
         {
-            SetStep(Step.OpenClubMenu, $"Reopening the menu for {_currentSquad}...");
-            return;
-        }
-
-        if (UiScan.FindByText(_currentSquad) == null)
-        {
-            SetStep(Step.OpenSquadMenu, "Opening the squad list again...");
+            SetStep(Step.OpenClubMenu, $"Reopening the menu for {_currentClub}...");
             return;
         }
 
@@ -364,7 +385,7 @@ internal sealed class ReportRunner
             _textsBeforeScoutList.Add(TextRules.Fold(text));
         }
 
-        SetStep(Step.WaitForScouts, $"Choosing a scout for {_currentSquad}...");
+        SetStep(Step.WaitForScouts, $"Reading scouts for {_currentSquad}...");
     }
 
     private void WaitForScouts()
@@ -372,7 +393,18 @@ internal sealed class ReportRunner
         var scouts = ReadScoutNames();
         if (scouts.Count > 0)
         {
-            SetStep(Step.ChooseScout, $"Assigning a scout for {_currentSquad}...");
+            foreach (var scout in scouts)
+            {
+                AddUnique(_scouts, scout);
+            }
+
+            if (_discovering)
+            {
+                SetStep(Step.CloseMenu, "Scout list read. Pick a scout, then press Start.");
+                return;
+            }
+
+            SetStep(Step.ChooseScout, $"Assigning {_chosenScout} to {_currentSquad}...");
             return;
         }
 
@@ -384,37 +416,22 @@ internal sealed class ReportRunner
 
     private void ChooseScout()
     {
-        var scouts = ReadScoutNames();
-        if (scouts.Count == 0)
-        {
-            if (TimedOut())
-            {
-                Fail($"No scouts were listed for {_currentSquad}.");
-            }
-
-            return;
-        }
-
-        var chosen = ScoutPicker.Pick(scouts, _scoutAssignments, _config.PreferredScout.Value, _config.RotateScouts.Value);
-        if (chosen == null)
-        {
-            Fail("Could not choose a scout.");
-            return;
-        }
-
-        var node = UiScan.FindByText(chosen);
+        var node = UiScan.FindByText(_chosenScout);
         if (node == null)
         {
-            // The preferred scout may be further down the list.
-            var anchor = UiScan.FindByText(scouts[0]);
-            if (anchor != null)
+            var scouts = ReadScoutNames();
+            if (scouts.Count > 0)
             {
-                UiClick.Scroll(anchor, -120);
+                var anchor = UiScan.FindByText(scouts[0]);
+                if (anchor != null)
+                {
+                    UiClick.Scroll(anchor, -120);
+                }
             }
 
             if (TimedOut())
             {
-                Fail($"Could not click scout {chosen}.");
+                Fail($"Could not click scout {_chosenScout}.");
             }
 
             return;
@@ -426,55 +443,48 @@ internal sealed class ReportRunner
             return;
         }
 
-        _scoutAssignments++;
-        Plugin.Log.LogInfo($"Requested {_currentSquad} with {chosen}.");
-        SetStep(Step.NextSquad, $"{_currentSquad}: {chosen}");
+        _clubs[_clubIndex].Done = _squadIndex + 1;
+        Plugin.Log.LogInfo($"Requested {_currentSquad} with {_chosenScout}.");
+        SetStep(Step.NextSquad, $"{_currentClub}: {_clubs[_clubIndex].Done}/{_clubs[_clubIndex].Squads.Count}");
     }
 
     private void NextSquad()
     {
         _squadIndex++;
-        if (_squadIndex >= _squads.Count)
+        if (_squadIndex >= _clubs[_clubIndex].Squads.Count)
         {
-            _done.Add(_currentClub);
-            SetStep(Step.ReturnToLeague, $"Finished {_currentClub}.");
+            SetStep(Step.CloseMenu, $"Finished {_currentClub}.");
             return;
         }
 
         SetStep(Step.OpenClubMenu, $"Next squad for {_currentClub}...");
     }
 
-    private void ReturnToLeague()
+    private void CloseMenu()
     {
-        if (UiScan.LooksLikeLeagueScreen())
+        if (Win32.IsGameForeground())
         {
-            _clubIndex++;
-            SetStep(Step.OpenClub, "Back on the league screen.");
-            return;
-        }
-
-        var back = FindBackControl();
-        if (back != null)
-        {
-            UiClick.LeftClick(back);
-        }
-        else if (Win32.IsGameForeground())
-        {
-            // Last resort: the game's own back control is usually the arrow in the top-left corner.
-            Win32.LeftClick(18, 18);
+            Win32.PressEscape();
         }
 
         _leagueWaitAttempts++;
-        SetStep(Step.WaitForLeague, "Returning to the league...");
+        SetStep(Step.WaitForLeague, "Closing the menu...");
     }
 
     private void WaitForLeague()
     {
-        if (UiScan.LooksLikeLeagueScreen())
+        var menuOpen = UiScan.FindByText(_config.GetTeamReportLabel.Value) != null;
+        if (!menuOpen && UiScan.LooksLikeLeagueScreen())
         {
             _clubIndex++;
             _leagueWaitAttempts = 0;
-            SetStep(Step.OpenClub, "Back on the league screen.");
+            if (_clubIndex >= _clubs.Count)
+            {
+                FinishPass();
+                return;
+            }
+
+            SetStep(Step.OpenClubMenu, "Back on the league screen.");
             return;
         }
 
@@ -482,7 +492,7 @@ internal sealed class ReportRunner
         {
             if (_leagueWaitAttempts < 4)
             {
-                SetStep(Step.ReturnToLeague, "Trying to get back to the league...");
+                SetStep(Step.CloseMenu, "Trying to close the menu...");
                 return;
             }
 
@@ -506,7 +516,6 @@ internal sealed class ReportRunner
                 continue;
             }
 
-            // Squad choices appear beside or under the Get Team Report item.
             if (report != null && node.Bound.x + 8f < report.Bound.x)
             {
                 continue;
@@ -533,7 +542,7 @@ internal sealed class ReportRunner
                 continue;
             }
 
-            if (_squads.Exists(squad => TextRules.SameName(squad, node.Text)))
+            if (_clubs[_clubIndex].Squads.Exists(squad => TextRules.SameName(squad, node.Text)))
             {
                 continue;
             }
@@ -543,13 +552,11 @@ internal sealed class ReportRunner
                 continue;
             }
 
-            // Ignore names that were already on the club page, such as Key People.
             if (_textsBeforeScoutList.Contains(TextRules.Fold(node.Text)))
             {
                 continue;
             }
 
-            // Scout lists are person names, usually two or more words.
             if (!node.Text.Contains(' ') && !node.Text.Contains('\''))
             {
                 continue;
@@ -559,24 +566,6 @@ internal sealed class ReportRunner
         }
 
         return names;
-    }
-
-    private static UiNode? FindBackControl()
-    {
-        foreach (var node in UiScan.CollectTextNodes())
-        {
-            if (node.Bound.x > 80f || node.Bound.y > 70f)
-            {
-                continue;
-            }
-
-            if (TextRules.ContainsName(node.Name, "back") || TextRules.ContainsName(node.Text, "back"))
-            {
-                return node;
-            }
-        }
-
-        return null;
     }
 
     private static void AddUnique(List<string> names, string value)
@@ -611,16 +600,28 @@ internal sealed class ReportRunner
         return (Time.unscaledTime - _stepStarted) * 1000f >= _config.StepTimeoutMs.Value;
     }
 
-    private void Finish()
+    private void FinishPass()
     {
+        if (_discovering)
+        {
+            _discovering = false;
+            _step = Step.Idle;
+            _status = _scouts.Count == 0
+                ? "Clubs and squads are listed. No scouts were found yet."
+                : "Pick a scout, then press Start.";
+            Plugin.Log.LogInfo(_status);
+            return;
+        }
+
         _step = Step.Finished;
-        _status = $"Done. Requested reports for {_done.Count} clubs.";
+        _status = $"Done. Requested reports for {_clubs.Count} clubs.";
         Plugin.Log.LogInfo(_status);
     }
 
     private void Fail(string reason)
     {
         _step = Step.Failed;
+        _discovering = false;
         _status = reason;
         Plugin.Log.LogError(reason);
     }
