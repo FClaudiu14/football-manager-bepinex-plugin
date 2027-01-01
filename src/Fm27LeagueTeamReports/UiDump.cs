@@ -14,6 +14,7 @@ internal static class UiDump
         builder.AppendLine($"FM27 team reports UI dump {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
         builder.AppendLine($"League screen: {UiScan.LooksLikeLeagueScreen()}");
         builder.AppendLine($"Club page: {UiScan.LooksLikeClubPage()}");
+        builder.Append(UiScan.Describe());
         builder.AppendLine("Clubs:");
         foreach (var club in UiScan.CollectLeagueClubs())
         {

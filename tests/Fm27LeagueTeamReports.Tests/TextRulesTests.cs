@@ -6,6 +6,13 @@ namespace Fm27LeagueTeamReports.Tests;
 public class TextRulesTests
 {
     [Fact]
+    public void Normalize_StripsRichTextMarkup()
+    {
+        Assert.Equal("Premier League", TextRules.Normalize("<color=\"#FFFFFF\"><link=\"0\"><style=\"Embed\">Premier League</style></link></color>"));
+        Assert.Equal("Ipswich", TextRules.Normalize("<link=\"0\"><style=\"Norml\">Ipswich</style></link>"));
+    }
+
+    [Fact]
     public void SameName_IgnoresAccentsAndSpacing()
     {
         Assert.True(TextRules.SameName("Club Atlético Tucumán", "  club atletico   tucuman "));

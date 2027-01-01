@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "1.0.3";
+    public const string PluginVersion = "1.0.4";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -95,6 +95,8 @@ public sealed class Plugin : BasePlugin
 
         try
         {
+            NativeButton.Sync(Runner.IsRunning);
+
             if (Hotkeys.Pressed(Settings.DumpHotkey.Value))
             {
                 var path = UiDump.Write();

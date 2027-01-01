@@ -24,6 +24,38 @@ internal static class TextRules
         "stop", "dump ui"
     };
 
+    public static string StripMarkup(string? text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return string.Empty;
+        }
+
+        var builder = new StringBuilder(text.Length);
+        var inside = false;
+        foreach (var ch in text)
+        {
+            if (ch == '<')
+            {
+                inside = true;
+                continue;
+            }
+
+            if (ch == '>')
+            {
+                inside = false;
+                continue;
+            }
+
+            if (!inside)
+            {
+                builder.Append(ch);
+            }
+        }
+
+        return builder.ToString();
+    }
+
     public static string Normalize(string? text)
     {
         if (string.IsNullOrWhiteSpace(text))
@@ -31,7 +63,7 @@ internal static class TextRules
             return string.Empty;
         }
 
-        var trimmed = text.Trim();
+        var trimmed = StripMarkup(text).Trim();
         var builder = new StringBuilder(trimmed.Length);
         var pendingSpace = false;
         foreach (var ch in trimmed)

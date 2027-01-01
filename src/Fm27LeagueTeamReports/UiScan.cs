@@ -18,6 +18,11 @@ internal static class UiScan
 {
     private static readonly List<UIDocument> KnownDocuments = new();
     private static int _lastLoggedCount = -1;
+    private static int _refreshCountdown;
+    private static int _cacheFrame = -1;
+    private static List<UiNode>? _cachedNodes;
+    private static int _lastVisited;
+    private static int _lastTextCount;
 
     private static bool _loggedMissingInstance;
 
@@ -65,12 +70,17 @@ internal static class UiScan
             result.Add(known);
         }
 
-        if (result.Count == 0)
+        var frame = Time.frameCount;
+        if (result.Count == 0 || frame - _refreshCountdown >= 120 || _refreshCountdown == 0)
         {
+            _refreshCountdown = frame == 0 ? 1 : frame;
             foreach (var found in FindDocumentsByReflection())
             {
                 Remember(found);
-                result.Add(found);
+                if (!result.Contains(found))
+                {
+                    result.Add(found);
+                }
             }
         }
 
@@ -285,13 +295,49 @@ internal static class UiScan
 
     public static List<UiNode> CollectTextNodes()
     {
+        var frame = Time.frameCount;
+        if (_cachedNodes != null && _cacheFrame == frame)
+        {
+            return _cachedNodes;
+        }
+
         var nodes = new List<UiNode>();
+        _lastVisited = 0;
         foreach (var root in FindRoots())
         {
             Walk(root, nodes, 0);
         }
 
+        _lastTextCount = nodes.Count;
+        _cacheFrame = frame;
+        _cachedNodes = nodes;
         return nodes;
+    }
+
+    public static string Describe()
+    {
+        CollectTextNodes();
+        var builder = new System.Text.StringBuilder();
+        builder.AppendLine($"Documents: {FindDocuments().Count}");
+        builder.AppendLine($"Walked elements: {_lastVisited}");
+        builder.AppendLine($"Text nodes: {_lastTextCount}");
+        builder.AppendLine("Roots:");
+        foreach (var root in FindRoots())
+        {
+            var visible = "?";
+            try
+            {
+                visible = root.visible ? "yes" : "no";
+            }
+            catch (Exception)
+            {
+                visible = "unreadable";
+            }
+
+            builder.AppendLine($"  {SafeName(root)} children={ChildrenOf(root).Count} visible={visible}");
+        }
+
+        return builder.ToString();
     }
 
     public static UiNode? FindByText(string text, bool exact = true)
@@ -490,22 +536,12 @@ internal static class UiScan
 
     private static void Walk(VisualElement element, List<UiNode> nodes, int depth)
     {
-        if (element == null || depth > 40)
+        if (element == null || depth > 90)
         {
             return;
         }
 
-        try
-        {
-            if (!element.visible)
-            {
-                return;
-            }
-        }
-        catch (Exception)
-        {
-            return;
-        }
+        _lastVisited++;
 
         var text = ReadText(element);
         if (!string.IsNullOrWhiteSpace(text))
@@ -517,65 +553,140 @@ internal static class UiScan
             }
             catch (Exception)
             {
-                bound = element.layout;
+                try
+                {
+                    bound = element.layout;
+                }
+                catch (Exception)
+                {
+                    bound = default;
+                }
             }
 
-            if (bound.width > 1f && bound.height > 1f)
+            nodes.Add(new UiNode
             {
-                nodes.Add(new UiNode
-                {
-                    Element = element,
-                    Text = TextRules.Normalize(text),
-                    Name = SafeName(element),
-                    Bound = bound,
-                    Panel = element.panel
-                });
-            }
+                Element = element,
+                Text = TextRules.Normalize(text),
+                Name = SafeName(element),
+                Bound = bound,
+                Panel = SafePanel(element)
+            });
         }
 
-        int count;
+        foreach (var child in ChildrenOf(element))
+        {
+            Walk(child, nodes, depth + 1);
+        }
+    }
+
+    internal static List<VisualElement> ChildrenOf(VisualElement element)
+    {
+        var children = new List<VisualElement>();
+        try
+        {
+            foreach (var child in element.Children())
+            {
+                if (child != null)
+                {
+                    children.Add(child);
+                }
+            }
+        }
+        catch (Exception)
+        {
+            children.Clear();
+        }
+
+        if (children.Count > 0)
+        {
+            return children;
+        }
+
+        var count = 0;
         try
         {
             count = element.childCount;
         }
         catch (Exception)
         {
-            return;
+            count = 0;
+        }
+
+        if (count <= 0)
+        {
+            try
+            {
+                count = element.hierarchy.childCount;
+            }
+            catch (Exception)
+            {
+                return children;
+            }
         }
 
         for (var i = 0; i < count; i++)
         {
-            VisualElement child;
             try
             {
-                child = element.ElementAt(i);
+                children.Add(element.ElementAt(i));
             }
             catch (Exception)
             {
-                continue;
+                try
+                {
+                    children.Add(element.hierarchy.ElementAt(i));
+                }
+                catch (Exception)
+                {
+                    // Skip a child the skin replaced mid-walk.
+                }
             }
-
-            Walk(child, nodes, depth + 1);
         }
+
+        return children;
     }
 
     private static string ReadText(VisualElement element)
     {
         try
         {
-            var textProperty = element.GetType().GetProperty("text");
-            if (textProperty != null)
+            var textElement = TryCastElement<TextElement>(element);
+            if (textElement != null)
             {
-                var value = textProperty.GetValue(element) as string;
-                if (!string.IsNullOrWhiteSpace(value))
+                foreach (var candidate in new[] { textElement.text, textElement.renderedTextString, textElement.originalText })
                 {
-                    return value;
+                    if (!string.IsNullOrWhiteSpace(candidate))
+                    {
+                        return candidate;
+                    }
                 }
             }
         }
         catch (Exception)
         {
-            // Fall through to the tooltip.
+            // Fall through to reflection.
+        }
+
+        foreach (var propertyName in new[] { "text", "renderedTextString", "originalText", "value" })
+        {
+            try
+            {
+                var property = element.GetType().GetProperty(propertyName);
+                if (property == null || property.PropertyType != typeof(string))
+                {
+                    continue;
+                }
+
+                var value = property.GetValue(element) as string;
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    return value;
+                }
+            }
+            catch (Exception)
+            {
+                // Try the next text field.
+            }
         }
 
         try
@@ -591,6 +702,46 @@ internal static class UiScan
         }
 
         return string.Empty;
+    }
+
+    internal static T? TryCastElement<T>(object? element) where T : class
+    {
+        if (element == null)
+        {
+            return null;
+        }
+
+        if (element is T direct)
+        {
+            return direct;
+        }
+
+        try
+        {
+            var method = element.GetType().GetMethod("TryCast");
+            if (method == null)
+            {
+                return null;
+            }
+
+            return method.MakeGenericMethod(typeof(T)).Invoke(element, null) as T;
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    private static IPanel? SafePanel(VisualElement element)
+    {
+        try
+        {
+            return element.panel;
+        }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 
     private static string SafeName(VisualElement element)
