@@ -14,6 +14,7 @@ public class StageChoiceTests
         Assert.Equal("Overall Table", StageChoice.Preferred(new[] { "Premier Div Opening Stage Group Stage", "Premier Div Closing Stage", "Overall Table", "xG Table" }));
         Assert.Equal("League Overview", StageChoice.Preferred(new[] { "League Overview", "xG Table" }));
         Assert.Equal("League Table", StageChoice.Preferred(new[] { "League Table", "League Overview", "xG Table" }));
+        Assert.Equal("League Table", StageChoice.Preferred(new[] { "League Table", "League Stage", "xG Table" }, false));
         Assert.Null(StageChoice.Preferred(new[] { "xG Table", "Premier Div Closing Stage" }));
         Assert.True(StageChoice.IsWanted("League Table"));
         Assert.True(StageChoice.IsWanted("League Stage"));

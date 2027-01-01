@@ -36,6 +36,7 @@ internal static class NativeButton
     private static bool _logged;
     private static bool _loggedFailure;
     private static bool _running;
+    private static int _menuFontHeight = 20;
     private static bool _classRegistered;
     private static IntPtr _status;
     private static string _statusText = "";
@@ -282,14 +283,15 @@ internal static class NativeButton
             DeleteObject(background);
 
             SetBkMode(hdc, 1);
-            SetTextColor(hdc, _running ? 0x00F4F0EC : 0x00D8D4D0);
-            var oldFont = SelectObject(hdc, HeffemFonts.TopMenu);
+            const int menuInk = 0x00F3F1F0;
+            SetTextColor(hdc, menuInk);
+            var oldFont = SelectObject(hdc, HeffemFonts.TopMenuFor(_menuFontHeight));
             var textRect = rect;
             textRect.Right -= 12;
             DrawText(hdc, "GTR", -1, ref textRect, 0x00000000 | 0x00000004 | 0x00000020);
             SelectObject(hdc, oldFont);
 
-            var ink = CreatePen(0, 1, 0x00D8D4D0);
+            var ink = CreatePen(0, 1, menuInk);
             var oldPen = SelectObject(hdc, ink);
             var midY = (rect.Top + rect.Bottom) / 2;
             var chevronX = rect.Right - 9;
@@ -323,6 +325,7 @@ internal static class NativeButton
             var gap = Math.Max(28, clubWidth + 6);
             buttonHeight = Math.Max(16, clubHeight);
             buttonWidth = Math.Max(42, clubWidth + 16);
+            _menuFontHeight = buttonHeight;
             x = clubX + clubWidth + gap;
             y = clubY;
             return true;

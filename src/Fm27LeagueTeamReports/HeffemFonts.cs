@@ -18,13 +18,34 @@ internal static class HeffemFonts
     public static IntPtr Numbers => Ensure(ref _numbers, 20, 600, "Heffem Numbers");
     public static IntPtr List => Ensure(ref _list, 20, 500, "Heffem Text");
     public static IntPtr Button => Ensure(ref _button, 18, 700, "Heffem Text");
-    public static IntPtr TopMenu => Ensure(ref _topMenu, 20, 500, "Heffem Text");
+    public static IntPtr TopMenu => TopMenuFor(20);
+
+    public static IntPtr TopMenuFor(int height)
+    {
+        var size = Math.Max(12, height);
+        if (_topMenu != IntPtr.Zero && _topMenuHeight == size)
+        {
+            return _topMenu;
+        }
+
+        Load();
+        if (_topMenu != IntPtr.Zero)
+        {
+            DeleteObject(_topMenu);
+        }
+
+        _topMenuHeight = size;
+        _topMenu = CreateFont(-size, 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, Face("Heffem Title"));
+        return _topMenu;
+    }
+
     public static IntPtr Heading => EnsureHeading();
 
     private static IntPtr _heading;
     private static IntPtr _list;
     private static IntPtr _button;
     private static IntPtr _topMenu;
+    private static int _topMenuHeight;
 
     public static void Load()
     {
@@ -97,4 +118,7 @@ internal static class HeffemFonts
 
     [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
     private static extern IntPtr CreateFont(int height, int width, int escapement, int orientation, int weight, uint italic, uint underline, uint strikeOut, uint charSet, uint outputPrecision, uint clipPrecision, uint quality, uint pitchAndFamily, string face);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool DeleteObject(IntPtr ho);
 }

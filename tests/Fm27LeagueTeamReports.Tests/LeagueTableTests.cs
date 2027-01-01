@@ -92,4 +92,22 @@ public class LeagueTableTests
 
         Assert.False(LeagueTable.HasMainTable(cells, "Premier Division"));
     }
+
+    [Fact]
+    public void HasMainTable_IgnoresThePredictedLeagueTable()
+    {
+        var cells = new List<TableCell>
+        {
+            new("Premier League", "CompName", 44, 60, 71, 16),
+            new("Predicted League Table", "text", 40, 137, 142, 16),
+            new("Pos.", "text", 74, 178, 87, 15),
+            new("Team", "text", 166, 178, 299, 15),
+            new("1", "", 74, 203, 7, 16),
+            new("Man City", "", 181, 203, 45, 16),
+            new("2", "", 74, 232, 7, 16),
+            new("Spurs", "", 181, 232, 30, 16)
+        };
+
+        Assert.False(LeagueTable.HasMainTable(cells, "Premier League"));
+    }
 }

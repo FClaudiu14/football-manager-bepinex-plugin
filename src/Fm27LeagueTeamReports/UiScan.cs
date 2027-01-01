@@ -1184,12 +1184,25 @@ internal static class UiScan
 
     public static bool StageTableReady()
     {
-        if (FindStageMenu() == null || LooksLikeGroupTables())
+        if (LooksLikeGroupTables() || LooksLikeSeasonPreview())
         {
             return false;
         }
 
         return CollectMainLeagueClubs().Count >= 2;
+    }
+
+    public static bool LooksLikeSeasonPreview()
+    {
+        foreach (var node in CollectTextNodes())
+        {
+            if (node.OnScreen && TextRules.SameName(node.Text, "Predicted League Table"))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public static bool LooksLikeGroupTables()

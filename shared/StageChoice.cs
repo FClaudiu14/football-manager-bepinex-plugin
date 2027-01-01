@@ -7,6 +7,11 @@ internal static class StageChoice
 {
     public static string? Preferred(IEnumerable<string> labels)
     {
+        return Preferred(labels, true);
+    }
+
+    public static string? Preferred(IEnumerable<string> labels, bool allowLeagueStage)
+    {
         var hasLeagueTable = false;
         var hasLeagueStage = false;
         var hasLeagueOverview = false;
@@ -34,7 +39,7 @@ internal static class StageChoice
             }
         }
 
-        if (hasLeagueStage)
+        if (allowLeagueStage && hasLeagueStage)
         {
             return "League Stage";
         }

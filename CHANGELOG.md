@@ -2,6 +2,12 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.12
+
+- Restores the Stages path that opened the full club table in 1.1.9 and 1.1.10. After Start, the helper opens Stages, chooses the option that shows every club, then continues.
+- If League Stage opens the season preview instead of the full club table, the helper goes back and chooses League Table.
+- GTR uses the same top-menu font, size, and color as PORTAL, SQUAD, TACTICS, RECRUITMENT, TRAINING, and CLUB.
+
 ## 1.1.11
 
 - GTR sits on the same top row as PORTAL, SQUAD, TACTICS, RECRUITMENT, TRAINING, and CLUB, with the same font, size, and color.

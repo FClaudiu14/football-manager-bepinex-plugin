@@ -80,6 +80,7 @@ internal sealed class ReportRunner
     private bool _popupConfirmedThisSession;
     private bool _sawPopupThisReport;
     private bool _hoveredLeagueTable;
+    private bool _preferLeagueTable;
     private bool _readingScouts;
     private string _status = "";
     private string _currentClub = "";
@@ -1273,6 +1274,7 @@ internal sealed class ReportRunner
         _stageScrolls = 0;
         _stageIdleScrolls = 0;
         _menuRetries = 0;
+        _preferLeagueTable = false;
         _stageClubs.Clear();
         SetStep(Step.OpenStagesTab, status);
     }
@@ -1331,12 +1333,6 @@ internal sealed class ReportRunner
         }
 
         if (_menuRetries >= 2 && UiScan.OnStagesPage())
-        {
-            SetStep(Step.OpenStageMenu, "Checking the stage menu...");
-            return;
-        }
-
-        if (UiScan.OnStagesPage())
         {
             SetStep(Step.OpenStageMenu, "Checking the stage menu...");
             return;
@@ -1403,7 +1399,13 @@ internal sealed class ReportRunner
 
         if (menu == null)
         {
-            if (TimedOut())
+            if (UiScan.LooksLikeSeasonPreview() && !_preferLeagueTable && (Time.unscaledTime - _stepStarted) > 1.2f)
+            {
+                RetryLeagueTable("Opening the full league table...");
+                return;
+            }
+
+            if (StagesTimedOut())
             {
                 Fail("The stage menu was not found.");
             }
@@ -1437,7 +1439,7 @@ internal sealed class ReportRunner
                 PauseClick();
             }
 
-            if (TimedOut())
+            if (StagesTimedOut())
             {
                 Fail("The full league table option was not in the stage menu.");
             }
@@ -1446,8 +1448,8 @@ internal sealed class ReportRunner
         }
 
         var labels = UiScan.StageMenuChoiceLabels();
-        var choice = StageChoice.Preferred(labels);
-        if (choice == "League Table" && !_hoveredLeagueTable)
+        var choice = StageChoice.Preferred(labels, !_preferLeagueTable);
+        if (!_preferLeagueTable && choice == "League Table" && !_hoveredLeagueTable)
         {
             var leagueTable = UiScan.FindLeagueTableMenuItem();
             if (leagueTable != null)
@@ -1459,7 +1461,7 @@ internal sealed class ReportRunner
             }
         }
 
-        if (_hoveredLeagueTable)
+        if (!_preferLeagueTable && _hoveredLeagueTable)
         {
             var leagueStage = UiScan.FindStageChoice("League Stage");
             if (leagueStage != null)
@@ -1474,7 +1476,7 @@ internal sealed class ReportRunner
 
         if (choice == null)
         {
-            if (TimedOut())
+            if (StagesTimedOut())
             {
                 Fail("The full league table option was not in the stage menu.");
             }
@@ -1485,7 +1487,7 @@ internal sealed class ReportRunner
         var item = UiScan.FindStageChoice(choice);
         if (item == null)
         {
-            if (TimedOut())
+            if (StagesTimedOut())
             {
                 Fail(choice + " was not found in the stage menu.");
             }
@@ -1516,10 +1518,24 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (TimedOut())
+        if (UiScan.LooksLikeSeasonPreview() && !_preferLeagueTable && (Time.unscaledTime - _stepStarted) > 1.2f)
+        {
+            RetryLeagueTable("Opening the full league table...");
+            return;
+        }
+
+        if (StagesTimedOut())
         {
             Fail("The Stages table did not appear.");
         }
+    }
+
+    private void RetryLeagueTable(string status)
+    {
+        _preferLeagueTable = true;
+        _hoveredLeagueTable = false;
+        _menuRetries = 0;
+        SetStep(Step.OpenStagesTab, status);
     }
 
     private void ReadStageClubs()
