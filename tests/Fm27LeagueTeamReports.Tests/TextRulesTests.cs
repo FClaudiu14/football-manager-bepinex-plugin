@@ -21,6 +21,16 @@ public class TextRulesTests
     }
 
     [Fact]
+    public void ClubNamesMatch_DoesNotTreatShortCodesAsOtherClubs()
+    {
+        Assert.True(TextRules.ClubNamesMatch("AFC Telford", "AFC Telford United"));
+        Assert.False(TextRules.ClubNamesMatch("FOR", "AFC Telford"));
+        Assert.False(TextRules.ClubNamesMatch("Fortaleza F.C.", "FOR"));
+        Assert.True(TextRules.ClubNamesMatch("FOR", "FOR"));
+        Assert.False(TextRules.ClubNamesMatch("CEC", "AFC Telford"));
+    }
+
+    [Fact]
     public void ClubName_RejectsTableHeadersAndNumbers()
     {
         Assert.False(TextRules.IsLikelyClubName("Pts"));

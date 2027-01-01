@@ -32,6 +32,7 @@ internal sealed class ReportRunner
         ReadRecruitmentScouts,
         ScrollRecruitment,
         LeaveStaff,
+        OpenClubLeague,
         WaitForLeagueAfterStaff,
         OpenStagesTab,
         WaitForStagesDropdown,
@@ -338,6 +339,9 @@ internal sealed class ReportRunner
             case Step.LeaveStaff:
                 LeaveStaff();
                 break;
+            case Step.OpenClubLeague:
+                OpenClubLeague();
+                break;
             case Step.WaitForLeagueAfterStaff:
                 WaitForLeagueAfterStaff();
                 break;
@@ -638,8 +642,64 @@ internal sealed class ReportRunner
 
     private void LeaveStaff()
     {
-        ClickBack();
-        _leagueWaitAttempts++;
+        if (UiScan.LooksLikeLeagueScreen())
+        {
+            FinishScoutRead(_scouts.Count == 0 ? "No scouts were found." : "Pick a scout, then press Start.");
+            return;
+        }
+
+        var club = UiScan.FindVisibleText("CLUB", 40f) ?? UiScan.FindByText("CLUB");
+        if (club == null)
+        {
+            if (TimedOut())
+            {
+                FinishScoutRead("Scouts were read, but CLUB was not found.");
+            }
+
+            return;
+        }
+
+        if (!UiClick.LeftClick(club))
+        {
+            PauseClick();
+            return;
+        }
+
+        SetStep(Step.OpenClubLeague, "Opening Club to return to the league...");
+    }
+
+    private void OpenClubLeague()
+    {
+        if (UiScan.LooksLikeLeagueScreen())
+        {
+            FinishScoutRead(_scouts.Count == 0 ? "No scouts were found." : "Pick a scout, then press Start.");
+            return;
+        }
+
+        var league = UiScan.LooksLikeClubPage() ? UiScan.FindClubLeagueLink() : null;
+        if (league == null)
+        {
+            if (TimedOut())
+            {
+                if (_leagueWaitAttempts < 4)
+                {
+                    _leagueWaitAttempts++;
+                    SetStep(Step.LeaveStaff, "Trying to get back to the league...");
+                    return;
+                }
+
+                FinishScoutRead("Scouts were read, but the league name under the club was not found.");
+            }
+
+            return;
+        }
+
+        if (!UiClick.LeftClick(league))
+        {
+            PauseClick();
+            return;
+        }
+
         SetStep(Step.WaitForLeagueAfterStaff, "Returning to the league...");
     }
 
@@ -653,8 +713,9 @@ internal sealed class ReportRunner
 
         if (TimedOut())
         {
-            if (_leagueWaitAttempts < 6)
+            if (_leagueWaitAttempts < 4)
             {
+                _leagueWaitAttempts++;
                 SetStep(Step.LeaveStaff, "Trying to get back to the league...");
                 return;
             }
@@ -1231,8 +1292,8 @@ internal sealed class ReportRunner
 
         if (string.IsNullOrWhiteSpace(_managedClub))
         {
-            _managedClub = clubName;
-            HumanClub.Remember(clubName);
+            Plugin.Log.LogInfo("Not marking " + clubName + " as your club. Your club is unknown.");
+            return;
         }
 
         foreach (var club in _clubs)

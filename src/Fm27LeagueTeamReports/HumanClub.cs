@@ -12,26 +12,23 @@ internal static class HumanClub
 
     public static string? Read(IReadOnlyList<string> leagueClubs)
     {
-        if (!string.IsNullOrWhiteSpace(_cached) && IsLeagueClub(_cached, leagueClubs))
+        if (!string.IsNullOrWhiteSpace(_cached))
         {
-            return MatchLeague(_cached, leagueClubs);
+            return MatchLeague(_cached, leagueClubs) ?? _cached;
         }
 
-        _cached = null;
-
-        var fromGame = ReadFromGame();
-        var gameClub = MatchLeague(fromGame, leagueClubs);
-        if (!string.IsNullOrWhiteSpace(gameClub) && IsLeagueClub(gameClub, leagueClubs))
+        var fromGame = StripSquadSize(ReadFromGame());
+        if (!string.IsNullOrWhiteSpace(fromGame))
         {
-            _cached = gameClub;
+            _cached = MatchLeague(fromGame, leagueClubs) ?? fromGame;
             Plugin.Log.LogInfo("Managed club from game data: " + _cached);
             return _cached;
         }
 
         var fromUi = ReadFromUi(leagueClubs);
-        if (!string.IsNullOrWhiteSpace(fromUi) && IsLeagueClub(fromUi, leagueClubs))
+        if (!string.IsNullOrWhiteSpace(fromUi))
         {
-            _cached = fromUi;
+            _cached = MatchLeague(fromUi, leagueClubs) ?? fromUi;
             Plugin.Log.LogInfo("Managed club from the screen: " + _cached);
             return _cached;
         }
@@ -54,9 +51,7 @@ internal static class HumanClub
             return false;
         }
 
-        return TextRules.SameName(clubName, managedClub) ||
-               TextRules.ContainsName(managedClub, clubName) ||
-               TextRules.ContainsName(clubName, managedClub);
+        return TextRules.ClubNamesMatch(clubName, managedClub);
     }
 
     private static string? ReadFromGame()
@@ -113,7 +108,7 @@ internal static class HumanClub
             foreach (var root in UiScan.FindRoots())
             {
                 var found = ReadBindingClub(root, 0);
-                var matched = MatchLeague(found, leagueClubs);
+                var matched = MatchLeague(found, leagueClubs) ?? StripSquadSize(found);
                 if (!string.IsNullOrWhiteSpace(matched))
                 {
                     return matched;
@@ -137,8 +132,8 @@ internal static class HumanClub
                     continue;
                 }
 
-                var matched = MatchLeague(node.Text, leagueClubs);
-                if (string.IsNullOrWhiteSpace(matched) || !IsLeagueClub(matched, leagueClubs) || TextRules.SameName(matched, opponent) || TextRules.ContainsName(opponent, matched))
+                var matched = MatchLeague(node.Text, leagueClubs) ?? StripSquadSize(node.Text);
+                if (string.IsNullOrWhiteSpace(matched) || TextRules.SameName(matched, opponent) || TextRules.ClubNamesMatch(matched, opponent))
                 {
                     continue;
                 }
@@ -183,7 +178,7 @@ internal static class HumanClub
                     continue;
                 }
 
-                var matched = MatchLeague(node.Text, leagueClubs);
+                var matched = MatchLeague(node.Text, leagueClubs) ?? StripSquadSize(node.Text);
                 if (!string.IsNullOrWhiteSpace(matched))
                 {
                     return matched;
@@ -382,24 +377,6 @@ internal static class HumanClub
         return null;
     }
 
-    private static bool IsLeagueClub(string? name, IReadOnlyList<string> leagueClubs)
-    {
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            return false;
-        }
-
-        foreach (var club in leagueClubs)
-        {
-            if (Matches(club, name))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     private static string? MatchLeague(string? raw, IReadOnlyList<string> leagueClubs)
     {
         var cleaned = StripSquadSize(raw);
@@ -410,13 +387,21 @@ internal static class HumanClub
 
         foreach (var club in leagueClubs)
         {
+            if (TextRules.SameName(club, cleaned))
+            {
+                return club;
+            }
+        }
+
+        foreach (var club in leagueClubs)
+        {
             if (Matches(club, cleaned))
             {
                 return club;
             }
         }
 
-        return cleaned;
+        return null;
     }
 
     internal static string StripSquadSize(string? value)

@@ -117,6 +117,23 @@ internal static class TextRules
         return b.Length > 0 && a.Contains(b, StringComparison.Ordinal);
     }
 
+    public static bool ClubNamesMatch(string? left, string? right)
+    {
+        if (SameName(left, right))
+        {
+            return true;
+        }
+
+        var a = Fold(left);
+        var b = Fold(right);
+        if (a.Length < 5 || b.Length < 5)
+        {
+            return false;
+        }
+
+        return a.Contains(b, StringComparison.Ordinal) || b.Contains(a, StringComparison.Ordinal);
+    }
+
     public static bool IsIgnoredLabel(string? text)
     {
         return IgnoredLabels.Contains(Normalize(text));

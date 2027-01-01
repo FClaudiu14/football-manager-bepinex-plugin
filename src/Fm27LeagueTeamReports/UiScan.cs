@@ -443,7 +443,7 @@ internal static class UiScan
                 continue;
             }
 
-            if (!TextRules.SameName(node.Text, expectedClub) && !TextRules.ContainsName(node.Text, expectedClub))
+            if (!TextRules.ClubNamesMatch(node.Text, expectedClub))
             {
                 continue;
             }
@@ -545,6 +545,54 @@ internal static class UiScan
         }
 
         return hasOverview && hasTeamReport && FindClubTitle() != null;
+    }
+
+    public static UiNode? FindClubLeagueLink()
+    {
+        var title = FindClubTitle();
+        if (title == null)
+        {
+            return null;
+        }
+
+        UiNode? afterDot = null;
+        UiNode? underClub = null;
+        var sawDot = false;
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen)
+            {
+                continue;
+            }
+
+            if (node.Bound.y < title.Bound.y + title.Bound.height - 6f || node.Bound.y > title.Bound.y + title.Bound.height + 28f)
+            {
+                continue;
+            }
+
+            if (node.Bound.x + 4f < title.Bound.x || node.Bound.x > title.Bound.x + title.Bound.width + 80f)
+            {
+                continue;
+            }
+
+            if (TextRules.SameName(node.Text, "·") || TextRules.SameName(node.Text, "-"))
+            {
+                sawDot = true;
+                continue;
+            }
+
+            if (sawDot && (afterDot == null || node.Bound.x < afterDot.Bound.x))
+            {
+                afterDot = node;
+            }
+
+            if (underClub == null || node.Bound.x > underClub.Bound.x)
+            {
+                underClub = node;
+            }
+        }
+
+        return afterDot ?? underClub;
     }
 
     public static bool LooksLikeLeagueScreen()

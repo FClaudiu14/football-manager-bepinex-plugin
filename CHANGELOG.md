@@ -2,6 +2,12 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.15
+
+- After Refresh scouts, the helper clicks CLUB, then the league name under the club name, to return to the league.
+- The helper skips only the real managed club. A short club code such as FOR no longer matches AFC Telford or Fortaleza F.C.
+- GTR text is 2 sizes larger and sits a few pixels lower, to match the other items in the top row.
+
 ## 1.1.14
 
 - Start reads the clubs on the league that is open now. A later Start on another league no longer reuses the previous league's club list.
