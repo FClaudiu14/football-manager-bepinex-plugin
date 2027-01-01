@@ -414,8 +414,8 @@ internal static class UiScan
                 continue;
             }
 
-            // The club name sits beside the logo, above the squad tabs.
-            if (node.Bound.y < 70f || node.Bound.y > 190f || node.Bound.x > 560f || node.Bound.height < 18f)
+            // The club name sits beside the logo, below the squad tabs.
+            if (node.Bound.y < 90f || node.Bound.y > 190f || node.Bound.x > 560f || node.Bound.height < 18f || SquadMenu.IsHeaderSquadTab(node.Text))
             {
                 continue;
             }
@@ -763,22 +763,72 @@ internal static class UiScan
         return fallbackIndex < numbers.Count ? numbers[fallbackIndex].Text : null;
     }
 
-    public static UiNode? FindSquadMenuItem(string squadName, UiNode? report)
+    public static List<UiNode> CollectTeamReportSquadNodes(UiNode report, string clubName)
     {
-        UiNode? best = null;
+        var items = new List<UiNode>();
         foreach (var node in FindMenuItems())
+        {
+            if (!SquadMenu.IsSubmenuSquad(node.Text, node.Bound.x, node.Bound.y, node.Bound.width, report.Bound.x, report.Bound.y, report.Bound.width, clubName))
+            {
+                continue;
+            }
+
+            items.Add(node);
+        }
+
+        items.Sort((left, right) =>
+        {
+            var y = left.Bound.y.CompareTo(right.Bound.y);
+            return y != 0 ? y : left.Bound.x.CompareTo(right.Bound.x);
+        });
+        return items;
+    }
+
+    public static UiNode? FindSquadMenuItem(string squadName, UiNode? report, string clubName)
+    {
+        if (report == null)
+        {
+            return null;
+        }
+
+        UiNode? best = null;
+        foreach (var node in CollectTeamReportSquadNodes(report, clubName))
         {
             if (!TextRules.SameName(node.Text, squadName))
             {
                 continue;
             }
 
-            if (report != null && node.Bound.x + 8f < report.Bound.x)
+            if (best == null || node.Bound.y < best.Bound.y)
+            {
+                best = node;
+            }
+        }
+
+        return best;
+    }
+
+    public static UiNode? FindScoutPickerItem(string scoutName, UiNode? squad)
+    {
+        UiNode? best = null;
+        foreach (var node in FindMenuItems())
+        {
+            if (!node.OnScreen || !TextRules.SameName(node.Text, scoutName))
             {
                 continue;
             }
 
-            if (best == null || node.Bound.x > best.Bound.x)
+            if (squad != null && node.Bound.x + 8f < squad.Bound.x)
+            {
+                continue;
+            }
+
+            if (node.Bound.y <= SquadMenu.HeaderTabMaxY)
+            {
+                continue;
+            }
+
+            if (best == null || (squad != null && Math.Abs(node.Bound.y - squad.Bound.y) < Math.Abs(best.Bound.y - squad.Bound.y)))
             {
                 best = node;
             }
@@ -972,7 +1022,7 @@ internal static class UiScan
         var items = new List<UiNode>();
         foreach (var node in CollectTextNodes())
         {
-            if (node.Bound.height < 10f || node.Bound.height > 42f || node.Bound.width < 40f)
+            if (!node.OnScreen || node.Bound.height < 10f || node.Bound.height > 42f || node.Bound.width < 40f)
             {
                 continue;
             }

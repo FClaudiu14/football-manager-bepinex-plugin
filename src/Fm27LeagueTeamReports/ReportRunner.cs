@@ -68,6 +68,8 @@ internal sealed class ReportRunner
     private string _currentSquad = "";
     private string _chosenScout = "";
     private string _managedClub = "";
+    private bool _resumeStartAfterScouts;
+    private readonly List<ScoutRow> _cachedScouts = new();
 
     public ReportRunner(PluginConfig config)
     {
@@ -95,13 +97,11 @@ internal sealed class ReportRunner
         }
 
         _clubs.Clear();
-        _scouts.Clear();
-        _chosenScout = "";
         _clubIndex = 0;
         _squadIndex = 0;
         _menuRetries = 0;
         _scoutScrolls = 0;
-        _scouts.Clear();
+        _resumeStartAfterScouts = false;
         _managedClub = UiScan.FindManagedClub() ?? "";
         var clubs = UiScan.CollectLeagueClubs();
         foreach (var club in clubs)
@@ -121,8 +121,17 @@ internal sealed class ReportRunner
             Plugin.Log.LogInfo("Skipping " + _managedClub + ": this is your club.");
         }
 
-        _readingScouts = true;
-        SetStep(Step.OpenClubArea, "Opening Club to read the recruitment staff...");
+        RestoreCachedScouts();
+        if (_scouts.Count > 0)
+        {
+            _readingScouts = false;
+            _step = Step.Idle;
+            _status = "Pick a scout, then press Start.";
+            Plugin.Log.LogInfo("Using the saved scout list. Pick a scout, then press Start.");
+            return;
+        }
+
+        BeginScoutRead("Opening Club to read the recruitment staff...");
     }
 
     public void Start()
@@ -138,9 +147,16 @@ internal sealed class ReportRunner
             return;
         }
 
+        if (_scouts.Count == 0)
+        {
+            _resumeStartAfterScouts = !string.IsNullOrWhiteSpace(_chosenScout);
+            BeginScoutRead("The scout list is missing. Reading it now...");
+            return;
+        }
+
         if (string.IsNullOrWhiteSpace(_chosenScout))
         {
-            _status = "Pick a scout before Start.";
+            _status = "Pick a scout, then press Start.";
             return;
         }
 
@@ -662,9 +678,14 @@ internal sealed class ReportRunner
             return;
         }
 
+        if (ReadSquadNames().Count > 0)
+        {
+            SetStep(Step.CollectSquads, "Reading the squads for this club...");
+            return;
+        }
+
         UiClick.Hover(item);
-        UiClick.LeftClick(item);
-        SetStep(Step.CollectSquads, "Reading the squads for this club...");
+        SetStep(Step.CollectSquads, "Opening the squad list beside Get Team Report...");
     }
 
     private void CollectSquads()
@@ -672,6 +693,12 @@ internal sealed class ReportRunner
         var found = ReadSquadNames();
         if (found.Count == 0)
         {
+            var report = UiScan.FindByText(_config.GetTeamReportLabel.Value);
+            if (report != null)
+            {
+                UiClick.Hover(report);
+            }
+
             if (TimedOut())
             {
                 Fail($"No squads appeared for {_currentClub}.");
@@ -704,8 +731,19 @@ internal sealed class ReportRunner
             return;
         }
 
-        var squad = UiScan.FindSquadMenuItem(_currentSquad, report);
-        if (squad == null || !UiClick.LeftClick(squad))
+        var squad = UiScan.FindSquadMenuItem(_currentSquad, report, _currentClub);
+        if (squad == null)
+        {
+            UiClick.Hover(report);
+            if (TimedOut())
+            {
+                Fail($"Could not find {_currentSquad} in the Get Team Report list.");
+            }
+
+            return;
+        }
+
+        if (!UiClick.LeftClick(squad))
         {
             PauseClick();
             return;
@@ -724,8 +762,7 @@ internal sealed class ReportRunner
 
     private void WaitForScouts()
     {
-        var found = ReadScoutNames();
-        if (UiScan.FindByText(_chosenScout) != null || found.Count > 0)
+        if (FindChosenScout() != null)
         {
             SetStep(Step.ChooseScout, $"Assigning {_chosenScout} to {_currentSquad}...");
             return;
@@ -739,17 +776,13 @@ internal sealed class ReportRunner
 
     private void ChooseScout()
     {
-        var node = UiScan.FindByText(_chosenScout);
+        var node = FindChosenScout();
         if (node == null)
         {
-            var scouts = ReadScoutNames();
-            if (scouts.Count > 0)
+            var anchor = CurrentSquadNode() ?? FindVisibleScoutAnchor();
+            if (anchor != null)
             {
-                var anchor = UiScan.FindByText(scouts[0]);
-                if (anchor != null)
-                {
-                    UiClick.Scroll(anchor, -120);
-                }
+                UiClick.Scroll(anchor, -120);
             }
 
             if (TimedOut())
@@ -902,27 +935,73 @@ internal sealed class ReportRunner
     {
         var names = new List<string>();
         var report = UiScan.FindByText(_config.GetTeamReportLabel.Value);
-        foreach (var node in UiScan.FindMenuItems())
+        if (report == null)
         {
-            if (!TextRules.IsLikelySquadName(node.Text, _currentClub))
-            {
-                continue;
-            }
+            return names;
+        }
 
-            if (TextRules.SameName(node.Text, _config.GetTeamReportLabel.Value))
-            {
-                continue;
-            }
-
-            if (report != null && node.Bound.x + 8f < report.Bound.x)
-            {
-                continue;
-            }
-
+        foreach (var node in UiScan.CollectTeamReportSquadNodes(report, _currentClub))
+        {
             AddUnique(names, node.Text);
         }
 
         return names;
+    }
+
+    private UiNode? FindChosenScout()
+    {
+        return UiScan.FindScoutPickerItem(_chosenScout, CurrentSquadNode());
+    }
+
+    private UiNode? FindVisibleScoutAnchor()
+    {
+        foreach (var scout in _scouts)
+        {
+            var node = UiScan.FindScoutPickerItem(scout.Name, CurrentSquadNode());
+            if (node != null)
+            {
+                return node;
+            }
+        }
+
+        return null;
+    }
+
+    private UiNode? CurrentSquadNode()
+    {
+        var report = UiScan.FindByText(_config.GetTeamReportLabel.Value);
+        return UiScan.FindSquadMenuItem(_currentSquad, report, _currentClub);
+    }
+
+    private void BeginScoutRead(string status)
+    {
+        _readingScouts = true;
+        _leagueWaitAttempts = 0;
+        _scoutScrolls = 0;
+        SetStep(Step.OpenClubArea, status);
+    }
+
+    private void RestoreCachedScouts()
+    {
+        _scouts.Clear();
+        foreach (var scout in _cachedScouts)
+        {
+            _scouts.Add(scout);
+        }
+    }
+
+    private void RememberScouts()
+    {
+        if (_scouts.Count == 0)
+        {
+            return;
+        }
+
+        _cachedScouts.Clear();
+        foreach (var scout in _scouts)
+        {
+            _cachedScouts.Add(scout);
+        }
     }
 
     private List<string> ReadScoutNames()
@@ -1009,9 +1088,32 @@ internal sealed class ReportRunner
     private void FinishScoutRead(string status)
     {
         _readingScouts = false;
+        RememberScouts();
+        if (_resumeStartAfterScouts && _scouts.Count > 0 && !string.IsNullOrWhiteSpace(_chosenScout))
+        {
+            _resumeStartAfterScouts = false;
+            var stillThere = false;
+            foreach (var scout in _scouts)
+            {
+                if (TextRules.SameName(scout.Name, _chosenScout))
+                {
+                    stillThere = true;
+                    break;
+                }
+            }
+
+            if (stillThere)
+            {
+                _step = Step.Idle;
+                Start();
+                return;
+            }
+        }
+
+        _resumeStartAfterScouts = false;
         _step = Step.Idle;
-        _status = status;
-        Plugin.Log.LogInfo(status);
+        _status = _scouts.Count == 0 ? status : "Pick a scout, then press Start.";
+        Plugin.Log.LogInfo(_status);
     }
 
     private void Finish()

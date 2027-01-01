@@ -29,8 +29,8 @@ You play as a manager, open a league, and normally have to right-click each club
 
 1. Open the league overview or league table, the screen that lists the clubs.
 2. Click the small report icon in the top bar, just right of the gear. The icon appears only while a league page is open.
-3. A panel lists every club in that league. Your own club is marked skipped. The helper opens Club, Staff, Recruitment Team, scrolls that list, and lists every staff member whose Club Job is Scout, with JCA and JPA.
-4. Pick one scout, then press Start.
+3. A panel lists every club in that league. Your own club is marked skipped. The helper reads the scouts by itself. It may open Club, Staff, Recruitment Team, then return to the league. You do not press Start for that.
+4. Pick one scout, then press Start once.
 5. The panel shows progress such as 0/3, 1/3, 2/3, 3/3. Scroll the club list if a long league does not all fit. Close stays available while the helper is working.
 6. Click Close, the icon again, or press F8, to cancel.
 
@@ -50,4 +50,4 @@ Those two files show what the plugin could see on screen.
 
 The first version follows the same menus you already use. A game patch or a different skin can move those menus, and then the helper may need a small update.
 
-Current release: 1.0.12.
+Current release: 1.0.13.

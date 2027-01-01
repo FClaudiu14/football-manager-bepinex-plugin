@@ -2,6 +2,14 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.0.13
+
+- The club list uses a slightly larger font and fills the panel down to the buttons.
+- Scout names are a little larger, and they stay clear of JCA and JPA.
+- Opening the panel reads the scouts by itself. You pick one scout and press Start once.
+- The scout list is kept, so a later Start does not visit Recruitment Team again unless the list is missing.
+- After the club-name right-click, the helper hovers Get Team Report, picks each squad from that submenu, then picks the chosen scout. It does not click Under 21 or the other squad names in the top club menu.
+
 ## 1.0.12
 
 - The Recruitment Team list is scrolled until every Club Job Scout is read, with JCA and JPA.

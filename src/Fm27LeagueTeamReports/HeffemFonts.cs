@@ -13,12 +13,14 @@ internal static class HeffemFonts
     private static IntPtr _title;
     private static IntPtr _numbers;
 
-    public static IntPtr Text => Ensure(ref _text, 17, 500, "Heffem Text");
+    public static IntPtr Text => Ensure(ref _text, 18, 500, "Heffem Text");
     public static IntPtr Title => Ensure(ref _title, 16, 700, "Heffem Title");
-    public static IntPtr Numbers => Ensure(ref _numbers, 17, 600, "Heffem Numbers");
+    public static IntPtr Numbers => Ensure(ref _numbers, 20, 600, "Heffem Numbers");
+    public static IntPtr List => Ensure(ref _list, 20, 500, "Heffem Text");
     public static IntPtr Heading => EnsureHeading();
 
     private static IntPtr _heading;
+    private static IntPtr _list;
 
     public static void Load()
     {

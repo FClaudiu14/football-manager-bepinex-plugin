@@ -202,7 +202,7 @@ internal static class ProgressPanel
             {
                 Plugin.StartFromPanel();
             }
-            else if (localX >= width - 388 && localX <= width - 360 && localY >= 132 && localY <= height - 78)
+            else if (localX >= width - 418 && localX <= width - 390 && localY >= 132 && localY <= height - 78)
             {
                 NudgeScroll(localY < height / 2 ? -96 : 96);
             }
@@ -222,13 +222,13 @@ internal static class ProgressPanel
             return;
         }
 
-        var scoutLeft = width - 400;
+        var scoutLeft = width - 430;
         if (localX < scoutLeft || localY < 146)
         {
             return;
         }
 
-        var index = (localY - 146) / 28;
+        var index = (localY - 146) / PanelLayout.ScoutRowHeight;
         if (index >= 0 && index < Plugin.Runner.Scouts.Count)
         {
             Plugin.Runner.ChooseScout(Plugin.Runner.Scouts[index].Name);
@@ -336,14 +336,14 @@ internal static class ProgressPanel
         }
     }
 
-    private static int ClubRowHeight(ClubPlan club)
+    private static int ClubRowHeight(ClubPlan club, int baseHeight)
     {
-        if (club.Skipped || club.Squads.Count == 0)
+        if (club.Squads.Count == 0)
         {
-            return 24;
+            return baseHeight;
         }
 
-        return 22 + club.Squads.Count * 18;
+        return baseHeight + club.Squads.Count * 18;
     }
 
     private static void Paint(IntPtr hwnd)
@@ -361,6 +361,7 @@ internal static class ProgressPanel
             Frame(hdc, rect, 0x002F2B2A);
 
             var font = HeffemFonts.Text;
+            var listFont = HeffemFonts.List;
             var titleFont = HeffemFonts.Title;
             var numberFont = HeffemFonts.Numbers;
             var oldFont = font != IntPtr.Zero ? SelectObject(hdc, titleFont != IntPtr.Zero ? titleFont : font) : IntPtr.Zero;
@@ -386,15 +387,26 @@ internal static class ProgressPanel
 
             var clubs = CopyClubs();
             var scouts = CopyScouts();
-            var scoutLeft = rect.Right - 400;
-            var columnWidth = Math.Max(240, (scoutLeft - 56) / 2);
-            var rows = (clubs.Count + 1) / 2;
+            var scoutLeft = rect.Right - 430;
+            var viewTop = 146;
+            var viewBottom = rect.Bottom - 78;
+            var layout = PanelLayout.MeasureClubs(clubs.Count, Math.Max(1, viewBottom - viewTop));
+            var columnWidth = Math.Max(240, (scoutLeft - 56) / Math.Max(1, layout.Columns));
             var contentHeight = 0;
+            var rows = layout.Rows;
             for (var row = 0; row < rows; row++)
             {
-                var left = ClubRowHeight(clubs[row * 2]);
-                var right = row * 2 + 1 < clubs.Count ? ClubRowHeight(clubs[row * 2 + 1]) : 0;
-                contentHeight += Math.Max(left, right);
+                var rowHeight = layout.RowHeight;
+                for (var column = 0; column < layout.Columns; column++)
+                {
+                    var index = row * layout.Columns + column;
+                    if (index < clubs.Count)
+                    {
+                        rowHeight = Math.Max(rowHeight, ClubRowHeight(clubs[index], layout.RowHeight));
+                    }
+                }
+
+                contentHeight += rowHeight;
             }
 
             SetTextColor(hdc, 0x00D8C71B);
@@ -405,24 +417,39 @@ internal static class ProgressPanel
                 Draw(hdc, "Club list is not ready yet.", 28, 146);
             }
 
-            var viewTop = 146;
-            var viewBottom = rect.Bottom - 78;
             var maxScroll = Math.Max(0, contentHeight - (viewBottom - viewTop));
             if (_scroll > maxScroll)
             {
                 _scroll = maxScroll;
             }
 
+            if (listFont != IntPtr.Zero)
+            {
+                SelectObject(hdc, listFont);
+            }
+
             var yCursor = viewTop - _scroll;
             for (var row = 0; row < rows; row++)
             {
-                var leftClub = clubs[row * 2];
-                var rightClub = row * 2 + 1 < clubs.Count ? clubs[row * 2 + 1] : null;
-                var rowHeight = Math.Max(ClubRowHeight(leftClub), rightClub == null ? 0 : ClubRowHeight(rightClub));
-                PaintClub(hdc, leftClub, 28, yCursor, viewTop, viewBottom);
-                if (rightClub != null)
+                var rowHeight = layout.RowHeight;
+                for (var column = 0; column < layout.Columns; column++)
                 {
-                    PaintClub(hdc, rightClub, 28 + columnWidth, yCursor, viewTop, viewBottom);
+                    var index = row * layout.Columns + column;
+                    if (index < clubs.Count)
+                    {
+                        rowHeight = Math.Max(rowHeight, ClubRowHeight(clubs[index], layout.RowHeight));
+                    }
+                }
+
+                for (var column = 0; column < layout.Columns; column++)
+                {
+                    var index = row * layout.Columns + column;
+                    if (index >= clubs.Count)
+                    {
+                        continue;
+                    }
+
+                    PaintClub(hdc, clubs[index], 28 + column * columnWidth, yCursor, viewTop, viewBottom, layout.RowHeight);
                 }
 
                 yCursor += rowHeight;
@@ -445,8 +472,8 @@ internal static class ProgressPanel
 
             SetTextColor(hdc, 0x00D8C71B);
             Draw(hdc, "SCOUT", scoutLeft, 118);
-            Draw(hdc, "JCA", scoutLeft + 250, 118);
-            Draw(hdc, "JPA", scoutLeft + 310, 118);
+            Draw(hdc, "JCA", scoutLeft + PanelLayout.ScoutJcaOffset, 118);
+            Draw(hdc, "JPA", scoutLeft + PanelLayout.ScoutJpaOffset, 118);
             var scoutY = 146;
             if (scouts.Count == 0)
             {
@@ -463,23 +490,23 @@ internal static class ProgressPanel
                     }
 
                     var selected = TextRules.SameName(scout.Name, Plugin.Runner.ChosenScout);
-                    var row = new Rect { Left = scoutLeft - 8, Top = scoutY - 4, Right = rect.Right - 24, Bottom = scoutY + 22 };
+                    var row = new Rect { Left = scoutLeft - 8, Top = scoutY - 4, Right = rect.Right - 24, Bottom = scoutY + PanelLayout.ScoutRowHeight - 6 };
                     Fill(hdc, row, selected ? 0x00D8C71B : 0x00292524);
                     SetTextColor(hdc, selected ? 0x00140F0C : 0x00E8E8E8);
-                    Draw(hdc, ShortScoutName(scout.Name), scoutLeft, scoutY);
+                    if (listFont != IntPtr.Zero)
+                    {
+                        SelectObject(hdc, listFont);
+                    }
+
+                    Draw(hdc, PanelLayout.FitScoutName(scout.Name), scoutLeft, scoutY);
                     if (numberFont != IntPtr.Zero)
                     {
                         SelectObject(hdc, numberFont);
                     }
 
-                    Draw(hdc, scout.Jca, scoutLeft + 250, scoutY);
-                    Draw(hdc, scout.Jpa, scoutLeft + 310, scoutY);
-                    if (font != IntPtr.Zero)
-                    {
-                        SelectObject(hdc, font);
-                    }
-
-                    scoutY += 28;
+                    Draw(hdc, scout.Jca, scoutLeft + PanelLayout.ScoutJcaOffset, scoutY);
+                    Draw(hdc, scout.Jpa, scoutLeft + PanelLayout.ScoutJpaOffset, scoutY);
+                    scoutY += PanelLayout.ScoutRowHeight;
                 }
             }
 
@@ -498,9 +525,9 @@ internal static class ProgressPanel
         }
     }
 
-    private static void PaintClub(IntPtr hdc, ClubPlan club, int x, int y, int viewTop, int viewBottom)
+    private static void PaintClub(IntPtr hdc, ClubPlan club, int x, int y, int viewTop, int viewBottom, int rowHeight)
     {
-        if (y + ClubRowHeight(club) < viewTop || y > viewBottom)
+        if (y + ClubRowHeight(club, rowHeight) < viewTop || y > viewBottom)
         {
             return;
         }
@@ -531,16 +558,6 @@ internal static class ProgressPanel
     private static List<ScoutRow> CopyScouts()
     {
         return new List<ScoutRow>(Plugin.Runner.Scouts);
-    }
-
-    private static string ShortScoutName(string name)
-    {
-        if (string.IsNullOrEmpty(name) || name.Length <= 24)
-        {
-            return name;
-        }
-
-        return name.Substring(0, 23) + "…";
     }
 
     private static void DrawButton(IntPtr hdc, int left, int top, int right, int bottom, string text, bool enabled)

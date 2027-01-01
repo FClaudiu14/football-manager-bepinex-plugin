@@ -4,15 +4,15 @@ BepInEx plugin for Football Manager 27 on Windows. Open a league, click the smal
 
 Normally you right-click each club, pick **Get Team Report**, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
 
-**Current release: 1.0.12**
+**Current release: 1.0.13**
 
 ## Download
 
-1. Open the [1.0.12 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.12).
-2. Download **Fm27LeagueTeamReports-1.0.12.zip**.
+1. Open the [1.0.13 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.13).
+2. Download **Fm27LeagueTeamReports-1.0.13.zip**.
 3. Unzip it. You should see a folder named `Fm27LeagueTeamReports`.
 
-You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.12.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.12.zip).
+You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.13.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.13.zip).
 
 The latest download is always on the [Releases](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases) page.
 
@@ -41,8 +41,8 @@ The latest download is always on the [Releases](https://github.com/FClaudiu14/fo
 
 1. Open the league overview or league table, the screen that lists the clubs.
 2. Click the small report icon in the top bar, just right of the gear. The icon appears only while a league page is open.
-3. A panel lists every club in that league. Your own club is marked skipped. The helper opens Club, Staff, Recruitment Team, scrolls that list, and lists every staff member whose Club Job is Scout, with JCA and JPA.
-4. Pick one scout, then press **Start**.
+3. A panel lists every club in that league. Your own club is marked skipped. The helper reads the scouts by itself. It may open Club, Staff, Recruitment Team, then return to the league. You do not press Start for that.
+4. Pick one scout, then press **Start** once.
 5. The panel shows progress such as 0/3, 1/3, 2/3, 3/3. Scroll the club list if a long league does not all fit. Close stays available while the helper is working.
 6. Click Close, the icon again, or press `F8`, to cancel.
 
@@ -66,6 +66,7 @@ The plugin follows the same menus you already use. A game patch or a different s
 
 Short notes for each version. Full notes are in [CHANGELOG.md](CHANGELOG.md).
 
+- **1.0.13** — Fills the club list, reads scouts when the panel opens, and uses the Get Team Report squad submenu.
 - **1.0.12** — Reads every scout, keeps the club list visible, right-clicks the club name, and uses the Heffem fonts.
 - **1.0.11** — Smaller theme-sized panel, scouts from Recruitment Team, and a Close button that stays usable.
 - **1.0.10** — Shows every club, skips your own club at once, and reads scouts from the real scout list.
