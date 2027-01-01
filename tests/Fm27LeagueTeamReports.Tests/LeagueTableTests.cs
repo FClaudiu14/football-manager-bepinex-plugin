@@ -110,4 +110,31 @@ public class LeagueTableTests
 
         Assert.False(LeagueTable.HasMainTable(cells, "Premier League"));
     }
+
+    [Fact]
+    public void ClubsForCompetition_ReadsBrazilianShortClubCodes()
+    {
+        var cells = new List<TableCell>
+        {
+            new("First Division", "CompName", 56, 60, 60, 16),
+            new("First Division", "label", 70, 122, 68, 16),
+            new("League Table", "label", 224, 122, 69, 16),
+            new("Overall", "label", 349, 122, 38, 16),
+            new("Pos", "text", 40, 163, 51, 15),
+            new("Team", "text", 140, 163, 1241, 15),
+            new("Pld", "text", 1390, 163, 14, 15),
+            new("Pts", "text", 1614, 163, 14, 15),
+            new("1", "Position", 36, 184, 29, 24),
+            new("CEC", "primary-text", 156, 187, 21, 16),
+            new("2", "Position", 36, 207, 29, 24),
+            new("GRE", "primary-text", 156, 211, 22, 16),
+            new("3", "Position", 36, 231, 29, 24),
+            new("FLA", "primary-text", 156, 235, 20, 16)
+        };
+
+        var clubs = LeagueTable.ClubsForCompetition(cells, "First Division");
+
+        Assert.Equal(new[] { "CEC", "GRE", "FLA" }, clubs.ConvertAll(club => club.Text));
+        Assert.True(LeagueTable.HasMainTable(cells, "First Division"));
+    }
 }

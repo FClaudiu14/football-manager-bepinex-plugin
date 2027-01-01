@@ -312,9 +312,9 @@ internal static class NativeButton
             }
 
             var gap = Math.Max(28, clubWidth + 6);
-            buttonHeight = Math.Max(16, clubHeight);
-            buttonWidth = Math.Max(36, clubWidth + 8);
-            _menuFontHeight = Math.Max(14, clubHeight - 5);
+            buttonHeight = Math.Max(14, clubHeight - 2);
+            buttonWidth = Math.Max(28, clubWidth);
+            _menuFontHeight = Math.Max(12, clubHeight - 7);
             x = clubX + clubWidth + gap;
             y = clubY;
             return true;

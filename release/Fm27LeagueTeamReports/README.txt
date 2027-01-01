@@ -34,7 +34,7 @@ You play as a manager, open a league, and normally have to right-click each club
 5. Pick one scout, then press Start once. After Start, the helper clicks Stages, clicks Stages again, then opens the second dropdown on the line below Stages. That dropdown can be named League Table, Overall Table, or the current stage. The helper then chooses League Stage, League Table, League Overview, or Overall Table, whichever shows the full club list. This does not depend on the league name. If you are already on the Stages page, it skips the Stages clicks. If the full league table is already on screen, it reads every team from that table, clicks each club name in that table, and requests a report for every squad shown in the Get Team Report menu.
 6. While the helper is working, the panel hides so it cannot cover a menu. Press F8 to cancel.
 7. Click Close, the icon again, or press F8, to cancel.
-8. If you stop and press Start again, finished clubs and finished squads are skipped until Football Manager is fully closed. The helper continues from the next unfinished squad.
+8. If you stop and press Start again on the same league, finished clubs and finished squads are skipped until Football Manager is fully closed. The helper continues from the next unfinished squad. If you open a different league and press Start, the helper reads that league's Stages table and does not reuse the previous league's clubs.
 9. Press Reset Progress if you want the next Start to request those finished clubs and squads again. This does not clear the saved scout list.
 
 If the icon does not appear, stay on the league screen and press `F8`.
@@ -53,4 +53,4 @@ Those two files show what the plugin could see on screen.
 
 The first version follows the same menus you already use. A game patch or a different skin can move those menus, and then the helper may need a small update.
 
-Current release: 1.1.13.
+Current release: 1.1.14.

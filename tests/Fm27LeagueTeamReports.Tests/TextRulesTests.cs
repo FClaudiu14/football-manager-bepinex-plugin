@@ -27,6 +27,9 @@ public class TextRulesTests
         Assert.False(TextRules.IsLikelyClubName("12"));
         Assert.False(TextRules.IsLikelyClubName("29,500 all-seater"));
         Assert.True(TextRules.IsLikelyClubName("Club Atlético Tucumán"));
+        Assert.True(TextRules.IsLikelyClubName("CEC"));
+        Assert.True(TextRules.IsLikelyClubName("GRE"));
+        Assert.True(TextRules.IsLikelyClubName("FLA"));
     }
 
     [Fact]

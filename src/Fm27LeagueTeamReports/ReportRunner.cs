@@ -207,7 +207,7 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (_clubs.Count == 0 || !UiScan.StageTableReady())
+        if (_clubs.Count == 0 || !UiScan.StageTableReady() || !SavedClubsMatchCurrentLeague())
         {
             _startAfterClubs = true;
             BeginClubRead("Opening Stages to read the league table...");
@@ -230,6 +230,35 @@ internal sealed class ReportRunner
 
         SetStep(Step.OpenClub, "Starting the team reports.");
         Plugin.Log.LogInfo("League team reports started with scout " + _chosenScout + ".");
+    }
+
+    private bool SavedClubsMatchCurrentLeague()
+    {
+        var visible = UiScan.CollectLeagueClubs();
+        if (visible.Count < 2)
+        {
+            return false;
+        }
+
+        var matches = 0;
+        foreach (var club in _clubs)
+        {
+            foreach (var name in visible)
+            {
+                if (TextRules.SameName(club.Name, name))
+                {
+                    matches++;
+                    break;
+                }
+            }
+
+            if (matches >= 2)
+            {
+                return true;
+            }
+        }
+
+        return matches >= 1 && _clubs.Count <= 2;
     }
 
     public void Stop(string reason)
@@ -1276,6 +1305,8 @@ internal sealed class ReportRunner
         _menuRetries = 0;
         _stageMenuClicked = false;
         _stageClubs.Clear();
+        _clubs.Clear();
+        _managedClub = "";
         SetStep(Step.OpenStagesTab, status);
     }
 
@@ -1343,6 +1374,17 @@ internal sealed class ReportRunner
         var item = UiScan.FindStagesMenuItem();
         if (item == null)
         {
+            if ((Time.unscaledTime - _stepStarted) < 1.2f)
+            {
+                return;
+            }
+
+            if (UiScan.StageTableReady())
+            {
+                SetStep(Step.ReadStageClubs, "Reading every team from the Stages table...");
+                return;
+            }
+
             if (UiScan.OnStagesPage())
             {
                 SetStep(Step.OpenStageMenu, "Checking the stage menu...");

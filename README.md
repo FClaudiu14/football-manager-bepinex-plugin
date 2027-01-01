@@ -4,15 +4,15 @@ BepInEx plugin for Football Manager 27 on Windows. Open a league, click GTR, pic
 
 Normally you right-click each club, pick **Get Team Report**, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
 
-**Current release: 1.1.13**
+**Current release: 1.1.14**
 
 ## Download
 
-1. Open the [1.1.13 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.1.13).
-2. Download **Fm27LeagueTeamReports-1.1.13.zip**.
+1. Open the [1.1.14 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.1.14).
+2. Download **Fm27LeagueTeamReports-1.1.14.zip**.
 3. Unzip it. You should see a folder named `Fm27LeagueTeamReports`.
 
-You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.1.13.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.1.13.zip).
+You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.1.14.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.1.14.zip).
 
 The latest download is always on the [Releases](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases) page.
 
@@ -46,7 +46,7 @@ The latest download is always on the [Releases](https://github.com/FClaudiu14/fo
 5. Pick one scout, then press **Start** once. After Start, the helper clicks Stages, clicks Stages again, then opens the second dropdown on the line below Stages. That dropdown can be named League Table, Overall Table, or the current stage. The helper then chooses League Stage, League Table, League Overview, or Overall Table, whichever shows the full club list. This does not depend on the league name. If you are already on the Stages page, it skips the Stages clicks. If the full league table is already on screen, it reads every team from that table, clicks each club name in that table, and requests a report for every squad shown in the Get Team Report menu.
 6. While the helper is working, the panel hides so it cannot cover a menu. Press `F8` to cancel.
 7. Click Close, the icon again, or press `F8`, to cancel.
-8. If you stop and press Start again, finished clubs and finished squads are skipped until Football Manager is fully closed. The helper continues from the next unfinished squad.
+8. If you stop and press Start again on the same league, finished clubs and finished squads are skipped until Football Manager is fully closed. The helper continues from the next unfinished squad. If you open a different league and press Start, the helper reads that league's Stages table and does not reuse the previous league's clubs.
 9. Press **Reset Progress** if you want the next Start to request those finished clubs and squads again. This does not clear the saved scout list.
 
 If GTR does not appear, stay on the league screen and press `F8`.
@@ -69,6 +69,7 @@ The plugin follows the same menus you already use. A game patch or a different s
 
 Short notes for each version. Full notes are in [CHANGELOG.md](CHANGELOG.md).
 
+- **1.1.14** — Start reads the open league again, and GTR is a bit smaller and narrower.
 - **1.1.13** — Clicks Stages, then Stages again, then the League Table dropdown once, and matches GTR to TRAINING and CLUB.
 - **1.1.12** — Restores the Stages path that opens the full club table, and matches GTR to the other top menu items.
 - **1.1.11** — Puts GTR on the top menu row, and keeps Stages navigation slower than the club reports.
