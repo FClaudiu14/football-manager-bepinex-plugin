@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "1.0.17";
+    public const string PluginVersion = "1.0.18";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -123,6 +123,16 @@ public sealed class Plugin : BasePlugin
         }
 
         Runner.RefreshScouts();
+    }
+
+    internal static void ResetProgressFromPanel()
+    {
+        if (!_loaded || Runner.IsRunning || Runner.IsReadingScouts)
+        {
+            return;
+        }
+
+        Runner.ResetProgress();
     }
 
     internal static void ToggleRun()

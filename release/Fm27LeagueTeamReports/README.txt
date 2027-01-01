@@ -35,6 +35,7 @@ You play as a manager, open a league, and normally have to right-click each club
 6. While the helper is working, the panel hides so it cannot cover a menu. Press F8 to cancel.
 7. Click Close, the icon again, or press F8, to cancel.
 8. If you stop and press Start again, clubs whose squad reports all finished are skipped until Football Manager is fully closed.
+9. Press Reset Progress if you want the next Start to request those finished clubs again. This does not clear the saved scout list.
 
 If the icon does not appear, stay on the league screen and press `F8`.
 
@@ -52,4 +53,4 @@ Those two files show what the plugin could see on screen.
 
 The first version follows the same menus you already use. A game patch or a different skin can move those menus, and then the helper may need a small update.
 
-Current release: 1.0.17.
+Current release: 1.0.18.

@@ -4,15 +4,15 @@ BepInEx plugin for Football Manager 27 on Windows. Open a league, click the smal
 
 Normally you right-click each club, pick **Get Team Report**, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
 
-**Current release: 1.0.17**
+**Current release: 1.0.18**
 
 ## Download
 
-1. Open the [1.0.17 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.17).
-2. Download **Fm27LeagueTeamReports-1.0.17.zip**.
+1. Open the [1.0.18 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.0.18).
+2. Download **Fm27LeagueTeamReports-1.0.18.zip**.
 3. Unzip it. You should see a folder named `Fm27LeagueTeamReports`.
 
-You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.17.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.17.zip).
+You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.0.18.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.0.18.zip).
 
 The latest download is always on the [Releases](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases) page.
 
@@ -47,6 +47,7 @@ The latest download is always on the [Releases](https://github.com/FClaudiu14/fo
 6. While the helper is working, the panel hides so it cannot cover a menu. Press `F8` to cancel.
 7. Click Close, the icon again, or press `F8`, to cancel.
 8. If you stop and press Start again, clubs whose squad reports all finished are skipped until Football Manager is fully closed.
+9. Press **Reset Progress** if you want the next Start to request those finished clubs again. This does not clear the saved scout list.
 
 If the icon does not appear, stay on the league screen and press `F8`.
 
@@ -68,6 +69,7 @@ The plugin follows the same menus you already use. A game patch or a different s
 
 Short notes for each version. Full notes are in [CHANGELOG.md](CHANGELOG.md).
 
+- **1.0.18** — Adds Reset Progress, which clears finished-club memory and keeps the saved scout list.
 - **1.0.17** — Shows the saved scout list, adds Refresh scouts, keeps club progress, and skips finished clubs until the game is closed.
 - **1.0.16** — Clicks the Recruitment Team list before scrolling, and confirms the Scout Team popup with Yes.
 - **1.0.15** — Scrolls Recruitment Team from the center of the screen, and clicks Get Team Report so the squad submenu opens.

@@ -156,6 +156,26 @@ internal sealed class ReportRunner
         BeginScoutRead("Opening Club to read the recruitment staff...");
     }
 
+    public void ResetProgress()
+    {
+        if (IsRunning)
+        {
+            return;
+        }
+
+        _sessionProgress.Clear();
+        foreach (var club in _clubs)
+        {
+            club.Done = 0;
+            club.Squads.Clear();
+        }
+
+        _clubIndex = 0;
+        _squadIndex = 0;
+        _status = _scouts.Count > 0 ? "Progress cleared. Pick a scout, then press Start." : "Progress cleared. Press Refresh scouts to read the scout list.";
+        Plugin.Log.LogInfo("Finished-club progress was cleared. The saved scout list was kept.");
+    }
+
     public void Start()
     {
         if (IsRunning)

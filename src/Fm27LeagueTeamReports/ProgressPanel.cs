@@ -208,6 +208,10 @@ internal static class ProgressPanel
             {
                 Plugin.StartFromPanel();
             }
+            else if (localY >= height - 58 && localY <= height - 22 && localX >= width - 420 && localX <= width - 260)
+            {
+                Plugin.ResetProgressFromPanel();
+            }
             else if (localX >= width - 430 && localX <= width - 250 && localY >= 84 && localY <= 112)
             {
                 Plugin.RefreshScoutsFromPanel();
@@ -524,8 +528,10 @@ internal static class ProgressPanel
             }
 
             var canStart = !Plugin.Runner.IsRunning && scouts.Count > 0 && !string.IsNullOrWhiteSpace(Plugin.Runner.ChosenScout);
+            var canReset = !Plugin.Runner.IsRunning && !Plugin.Runner.IsReadingScouts;
             DrawButton(hdc, rect.Right - 150, rect.Bottom - 58, rect.Right - 28, rect.Bottom - 22, "Start", canStart);
             DrawButton(hdc, rect.Right - 250, rect.Bottom - 58, rect.Right - 160, rect.Bottom - 22, "Close", true);
+            DrawButton(hdc, rect.Right - 420, rect.Bottom - 58, rect.Right - 260, rect.Bottom - 22, "Reset Progress", canReset);
             DrawButton(hdc, rect.Right - 46, 12, rect.Right - 14, 44, "X", true);
             if (oldFont != IntPtr.Zero)
             {

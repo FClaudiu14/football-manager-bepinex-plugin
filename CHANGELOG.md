@@ -2,6 +2,12 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.0.18
+
+- Reset Progress clears the finished-club memory, so the next Start requests those team reports again.
+- Reset Progress does not clear the saved scout list.
+- Finished clubs are still remembered until Football Manager is fully closed, unless Reset Progress is pressed.
+
 ## 1.0.17
 
 - Opening the panel shows the saved scout list. It does not visit Recruitment Team by itself.
