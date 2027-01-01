@@ -2,6 +2,15 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1
+
+- After a league finishes, only the club line shows the squad count. Squad names under it no longer repeat that count.
+- The club list scrolls faster, and the scroll bar can be clicked and dragged.
+- Refresh scouts, Reset Progress, Close, and Start use the same larger bold button text.
+- The club list is clipped so it stays below the header while scrolling.
+- The TEAM REPORTS title is a bit bigger.
+- The club list is read from the Stages table. The helper opens Stages, chooses League Stage or Overall Table, then reads every team. This is used for leagues other than the Premier League as well.
+
 ## 1.0.18
 
 - Reset Progress clears the finished-club memory, so the next Start requests those team reports again.

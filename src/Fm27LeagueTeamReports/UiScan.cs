@@ -979,6 +979,130 @@ internal static class UiScan
         return null;
     }
 
+    public static UiNode? FindCompetitionTab(string tabName)
+    {
+        UiNode? best = null;
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen || !TextRules.SameName(node.Text, tabName))
+            {
+                continue;
+            }
+
+            if (node.Bound.y < 36f || node.Bound.y > 110f)
+            {
+                continue;
+            }
+
+            if (best == null || node.Bound.x < best.Bound.x)
+            {
+                best = node;
+            }
+        }
+
+        return best;
+    }
+
+    public static UiNode? FindStageMenu()
+    {
+        UiNode? best = null;
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen || node.Bound.y < 88f || node.Bound.y > 190f || node.Bound.x > 820f)
+            {
+                continue;
+            }
+
+            if (TextRules.SameName(node.Text, "Stages") || TextRules.SameName(node.Text, "Overview"))
+            {
+                continue;
+            }
+
+            var folded = TextRules.Fold(node.Text);
+            if (!StageChoice.IsWanted(node.Text) &&
+                folded.IndexOf("stage", StringComparison.Ordinal) < 0 &&
+                !TextRules.SameName(node.Text, "xG Table"))
+            {
+                continue;
+            }
+
+            if (best == null || node.Bound.y < best.Bound.y || (Math.Abs(node.Bound.y - best.Bound.y) < 4f && node.Bound.x < best.Bound.x))
+            {
+                best = node;
+            }
+        }
+
+        return best;
+    }
+
+    public static bool StageMenuOpen()
+    {
+        var menu = FindStageMenu();
+        if (menu == null)
+        {
+            return false;
+        }
+
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen || node.Bound.y < menu.Bound.y + 16f)
+            {
+                continue;
+            }
+
+            if (StageChoice.IsWanted(node.Text) || TextRules.SameName(node.Text, "xG Table") || TextRules.ContainsName(node.Text, "Stage"))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static UiNode? FindStageChoice(string choice)
+    {
+        var menu = FindStageMenu();
+        UiNode? best = null;
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen || !TextRules.SameName(node.Text, choice))
+            {
+                continue;
+            }
+
+            if (menu != null && node.Bound.y < menu.Bound.y + 12f)
+            {
+                continue;
+            }
+
+            if (best == null || node.Bound.y > best.Bound.y)
+            {
+                best = node;
+            }
+        }
+
+        return best;
+    }
+
+    public static bool StageTableReady()
+    {
+        var menu = FindStageMenu();
+        return menu != null && StageChoice.IsWanted(menu.Text) && CollectLeagueClubs().Count >= 2;
+    }
+
+    public static UiNode? FindStageTableAnchor()
+    {
+        foreach (var node in CollectTextNodes())
+        {
+            if (node.OnScreen && (TextRules.SameName(node.Text, "Pos") || TextRules.SameName(node.Text, "Team") || TextRules.SameName(node.Text, "Club")))
+            {
+                return node;
+            }
+        }
+
+        return FindStageMenu();
+    }
+
     private static string? CompetitionName(List<UiNode> nodes)
     {
         foreach (var node in nodes)

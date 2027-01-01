@@ -34,6 +34,14 @@ internal static class ProgressPanel
     private static bool _visible;
     private static bool _clickThrough;
     private static int _scroll;
+    private static int _maxScroll;
+    private static int _contentHeight;
+    private static int _viewTop = 150;
+    private static int _viewBottom;
+    private static bool _draggingThumb;
+    private static int _dragGrab;
+    private static Rect _scrollTrack;
+    private static Rect _scrollThumb;
     private static string _paintKey = "";
     private static Rect _panelRect;
 
@@ -216,13 +224,25 @@ internal static class ProgressPanel
             {
                 Plugin.RefreshScoutsFromPanel();
             }
-            else if (localX >= width - 418 && localX <= width - 390 && localY >= 132 && localY <= height - 78)
+            else if (HitScrollBar(localX, localY))
             {
-                NudgeScroll(localY < height / 2 ? -96 : 96);
+                BeginScrollDrag(localY);
             }
             else
             {
                 TryPickScout(localX, localY, width);
+            }
+        }
+
+        if (_draggingThumb)
+        {
+            if (down && GetCursorPos(out var dragCursor))
+            {
+                DragScroll(dragCursor.Y - _panelRect.Top);
+            }
+            else
+            {
+                _draggingThumb = false;
             }
         }
 
@@ -315,7 +335,7 @@ internal static class ProgressPanel
         if (message == WmMouseWheel)
         {
             var delta = (short)((wParam.ToInt64() >> 16) & 0xFFFF);
-            NudgeScroll(delta > 0 ? -48 : 48);
+            NudgeScroll(delta > 0 ? -96 : 96);
             return IntPtr.Zero;
         }
 
@@ -326,11 +346,11 @@ internal static class ProgressPanel
     {
         if (Win32.IsKeyDown(VkPrior))
         {
-            NudgeScroll(-48);
+            NudgeScroll(-96);
         }
         else if (Win32.IsKeyDown(VkNext))
         {
-            NudgeScroll(48);
+            NudgeScroll(96);
         }
     }
 
@@ -381,29 +401,31 @@ internal static class ProgressPanel
             var oldFont = font != IntPtr.Zero ? SelectObject(hdc, titleFont != IntPtr.Zero ? titleFont : font) : IntPtr.Zero;
             SetBkMode(hdc, 1);
             SetTextColor(hdc, 0x00D8C71B);
-            Draw(hdc, "TEAM REPORTS", 28, 16);
+            Draw(hdc, "TEAM REPORTS", 28, 12);
             if (HeffemFonts.Heading != IntPtr.Zero)
             {
                 SelectObject(hdc, HeffemFonts.Heading);
             }
 
             SetTextColor(hdc, 0x00F4F4F4);
-            Draw(hdc, "Pick a scout, then press Start", 28, 38);
+            Draw(hdc, "Pick a scout, then press Start", 28, 46);
             if (font != IntPtr.Zero)
             {
                 SelectObject(hdc, font);
             }
 
             SetTextColor(hdc, 0x00C8C8C8);
-            Draw(hdc, "The helper clicks the game screens, so the page changes stay visible.", 28, 68);
+            Draw(hdc, "The helper clicks the game screens, so the page changes stay visible.", 28, 74);
             SetTextColor(hdc, 0x00B0B0B0);
-            Draw(hdc, Plugin.Runner.Status, 28, 90);
+            Draw(hdc, Plugin.Runner.Status, 28, 96);
 
             var clubs = CopyClubs();
             var scouts = CopyScouts();
             var scoutLeft = rect.Right - 430;
-            var viewTop = 146;
+            var viewTop = 150;
             var viewBottom = rect.Bottom - 78;
+            _viewTop = viewTop;
+            _viewBottom = viewBottom;
             var layout = PanelLayout.MeasureClubs(clubs.Count, Math.Max(1, viewBottom - viewTop));
             var columnWidth = Math.Max(240, (scoutLeft - 56) / Math.Max(1, layout.Columns));
             var contentHeight = 0;
@@ -424,14 +446,16 @@ internal static class ProgressPanel
             }
 
             SetTextColor(hdc, 0x00D8C71B);
-            Draw(hdc, "CLUBS", 28, 118);
+            Draw(hdc, "CLUBS", 28, 122);
             if (clubs.Count == 0)
             {
                 SetTextColor(hdc, 0x00B0B0B0);
-                Draw(hdc, "Club list is not ready yet.", 28, 146);
+                Draw(hdc, Plugin.Runner.IsReadingClubs ? "Reading the Stages table..." : "Club list is not ready yet.", 28, 150);
             }
 
             var maxScroll = Math.Max(0, contentHeight - (viewBottom - viewTop));
+            _contentHeight = contentHeight;
+            _maxScroll = maxScroll;
             if (_scroll > maxScroll)
             {
                 _scroll = maxScroll;
@@ -442,6 +466,8 @@ internal static class ProgressPanel
                 SelectObject(hdc, listFont);
             }
 
+            var clip = SaveDC(hdc);
+            IntersectClipRect(hdc, 16, viewTop, scoutLeft - 36, viewBottom);
             var yCursor = viewTop - _scroll;
             for (var row = 0; row < rows; row++)
             {
@@ -469,14 +495,24 @@ internal static class ProgressPanel
                 yCursor += rowHeight;
             }
 
+            if (clip != 0)
+            {
+                RestoreDC(hdc, clip);
+            }
+
             if (maxScroll > 0)
             {
-                var track = new Rect { Left = scoutLeft - 28, Top = viewTop, Right = scoutLeft - 20, Bottom = viewBottom };
-                Fill(hdc, track, 0x00241C18);
+                _scrollTrack = new Rect { Left = scoutLeft - 32, Top = viewTop, Right = scoutLeft - 16, Bottom = viewBottom };
+                Fill(hdc, _scrollTrack, 0x00241C18);
                 var thumbHeight = Math.Max(28, (viewBottom - viewTop) * (viewBottom - viewTop) / Math.Max(1, contentHeight));
                 var thumbTop = viewTop + (maxScroll == 0 ? 0 : _scroll * (viewBottom - viewTop - thumbHeight) / maxScroll);
-                var thumb = new Rect { Left = track.Left, Top = thumbTop, Right = track.Right, Bottom = thumbTop + thumbHeight };
-                Fill(hdc, thumb, 0x00D8C71B);
+                _scrollThumb = new Rect { Left = _scrollTrack.Left, Top = thumbTop, Right = _scrollTrack.Right, Bottom = thumbTop + thumbHeight };
+                Fill(hdc, _scrollThumb, 0x00D8C71B);
+            }
+            else
+            {
+                _scrollTrack = default;
+                _scrollThumb = default;
             }
 
             if (font != IntPtr.Zero)
@@ -565,7 +601,7 @@ internal static class ProgressPanel
         for (var i = 0; i < club.Squads.Count; i++)
         {
             SetTextColor(hdc, i < club.Done ? 0x00D8C71B : 0x00C8C8C8);
-            Draw(hdc, club.Squads[i] + "    " + club.Done + "/" + club.Squads.Count, x + 16, y + 18 + i * 18);
+            Draw(hdc, club.Squads[i], x + 16, y + 18 + i * 18);
         }
     }
 
@@ -584,7 +620,51 @@ internal static class ProgressPanel
         var rect = new Rect { Left = left, Top = top, Right = right, Bottom = bottom };
         Fill(hdc, rect, enabled ? 0x00D8C71B : 0x00292524);
         SetTextColor(hdc, enabled ? 0x00140F0C : 0x00888888);
-        Draw(hdc, text, left + 18, top + 8);
+        if (HeffemFonts.Button != IntPtr.Zero)
+        {
+            SelectObject(hdc, HeffemFonts.Button);
+        }
+
+        Draw(hdc, text, left + 16, top + 7);
+    }
+
+    private static bool HitScrollBar(int localX, int localY)
+    {
+        return _maxScroll > 0 &&
+               localX >= _scrollTrack.Left - 4 && localX <= _scrollTrack.Right + 4 &&
+               localY >= _scrollTrack.Top && localY <= _scrollTrack.Bottom;
+    }
+
+    private static void BeginScrollDrag(int localY)
+    {
+        if (localY >= _scrollThumb.Top && localY <= _scrollThumb.Bottom)
+        {
+            _draggingThumb = true;
+            _dragGrab = localY - _scrollThumb.Top;
+            return;
+        }
+
+        NudgeScroll(localY < _scrollThumb.Top ? -180 : 180);
+    }
+
+    private static void DragScroll(int localY)
+    {
+        var trackHeight = Math.Max(1, _scrollTrack.Bottom - _scrollTrack.Top);
+        var thumbHeight = Math.Max(1, _scrollThumb.Bottom - _scrollThumb.Top);
+        var travel = Math.Max(1, trackHeight - thumbHeight);
+        var thumbTop = Math.Max(_scrollTrack.Top, Math.Min(_scrollTrack.Bottom - thumbHeight, localY - _dragGrab));
+        var next = _maxScroll == 0 ? 0 : (thumbTop - _scrollTrack.Top) * _maxScroll / travel;
+        if (next == _scroll)
+        {
+            return;
+        }
+
+        _scroll = next;
+        _paintKey = "";
+        if (_panel != IntPtr.Zero)
+        {
+            InvalidateRect(_panel, IntPtr.Zero, true);
+        }
     }
 
     private static void Fill(IntPtr hdc, Rect rect, int color)
@@ -739,6 +819,15 @@ internal static class ProgressPanel
 
     [DllImport("gdi32.dll")]
     private static extern bool Rectangle(IntPtr hdc, int left, int top, int right, int bottom);
+
+    [DllImport("gdi32.dll")]
+    private static extern int SaveDC(IntPtr hdc);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool RestoreDC(IntPtr hdc, int saved);
+
+    [DllImport("gdi32.dll")]
+    private static extern int IntersectClipRect(IntPtr hdc, int left, int top, int right, int bottom);
 
     [DllImport("gdi32.dll")]
     private static extern int SetBkMode(IntPtr hdc, int mode);

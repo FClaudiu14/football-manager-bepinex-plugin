@@ -33,6 +33,14 @@ internal sealed class ReportRunner
         ScrollRecruitment,
         LeaveStaff,
         WaitForLeagueAfterStaff,
+        OpenStagesTab,
+        WaitForStagesPage,
+        OpenStageMenu,
+        ChooseStageTable,
+        WaitForStageTable,
+        ReadStageClubs,
+        ScrollStageTable,
+        ScrollStageHome,
         OpenClub,
         WaitForClub,
         OpenClubMenu,
@@ -74,6 +82,12 @@ internal sealed class ReportRunner
     private string _chosenScout = "";
     private string _managedClub = "";
     private bool _resumeStartAfterScouts;
+    private bool _readingClubs;
+    private bool _startAfterClubs;
+    private bool _continueRunAfterClubs;
+    private int _stageScrolls;
+    private int _stageIdleScrolls;
+    private readonly List<string> _stageClubs = new();
     private readonly List<ScoutRow> _cachedScouts = new();
 
     public ReportRunner(PluginConfig config)
@@ -87,6 +101,7 @@ internal sealed class ReportRunner
 
     public bool IsRunning => _step is not Step.Idle and not Step.Finished and not Step.Failed;
     public bool IsReadingScouts => _readingScouts && IsRunning;
+    public bool IsReadingClubs => _readingClubs && IsRunning;
     public string Status => _status;
     public IReadOnlyList<ClubPlan> Clubs => _clubs;
     public IReadOnlyList<ScoutRow> Scouts => _scouts;
@@ -112,38 +127,9 @@ internal sealed class ReportRunner
         _menuRetries = 0;
         _scoutScrolls = 0;
         _resumeStartAfterScouts = false;
-        _managedClub = UiScan.FindManagedClub() ?? "";
-        var clubs = UiScan.CollectLeagueClubs();
-        foreach (var club in clubs)
-        {
-            var plan = new ClubPlan(club);
-            RestoreSessionProgress(plan);
-            if (_config.SkipOwnClub.Value && HumanClub.Matches(club, _managedClub))
-            {
-                plan.Skipped = true;
-            }
-
-            _clubs.Add(plan);
-        }
-
-        Plugin.Log.LogInfo($"Panel loaded {_clubs.Count} clubs. Managed club: {(_managedClub.Length == 0 ? "unknown" : _managedClub)}.");
-        if (!string.IsNullOrWhiteSpace(_managedClub))
-        {
-            Plugin.Log.LogInfo("Skipping " + _managedClub + ": this is your club.");
-        }
-
+        _startAfterClubs = false;
         RestoreCachedScouts();
-        _readingScouts = false;
-        _step = Step.Idle;
-        if (_scouts.Count > 0)
-        {
-            _status = "Pick a scout, then press Start.";
-            Plugin.Log.LogInfo("Using the saved scout list. Pick a scout, then press Start.");
-            return;
-        }
-
-        _status = "Press Refresh scouts to read the scout list.";
-        Plugin.Log.LogInfo(_status);
+        BeginClubRead("Opening Stages to read the league table...");
     }
 
     public void RefreshScouts()
@@ -185,7 +171,15 @@ internal sealed class ReportRunner
 
         if (_clubs.Count == 0)
         {
-            _status = "Open a league page, then open this panel again.";
+            _startAfterClubs = true;
+            BeginClubRead("Opening Stages to read the league table...");
+            return;
+        }
+
+        if (!UiScan.StageTableReady())
+        {
+            _startAfterClubs = true;
+            BeginClubRead("Opening Stages to read the league table...");
             return;
         }
 
@@ -240,6 +234,9 @@ internal sealed class ReportRunner
         _status = reason;
         _step = Step.Idle;
         _readingScouts = false;
+        _readingClubs = false;
+        _startAfterClubs = false;
+        _continueRunAfterClubs = false;
         CloseOpenMenu();
     }
 
@@ -302,6 +299,30 @@ internal sealed class ReportRunner
                 break;
             case Step.WaitForLeagueAfterStaff:
                 WaitForLeagueAfterStaff();
+                break;
+            case Step.OpenStagesTab:
+                OpenStagesTab();
+                break;
+            case Step.WaitForStagesPage:
+                WaitForStagesPage();
+                break;
+            case Step.OpenStageMenu:
+                OpenStageMenu();
+                break;
+            case Step.ChooseStageTable:
+                ChooseStageTable();
+                break;
+            case Step.WaitForStageTable:
+                WaitForStageTable();
+                break;
+            case Step.ReadStageClubs:
+                ReadStageClubs();
+                break;
+            case Step.ScrollStageTable:
+                ScrollStageTable();
+                break;
+            case Step.ScrollStageHome:
+                ScrollStageHome();
                 break;
             case Step.OpenClub:
                 OpenClub();
@@ -579,7 +600,9 @@ internal sealed class ReportRunner
     {
         if (UiScan.LooksLikeLeagueScreen())
         {
-            FinishScoutRead(_scouts.Count == 0 ? "No scouts were found." : "Pick a scout, then press Start.");
+            _readingScouts = false;
+            RememberScouts();
+            BeginClubRead("Opening Stages to read the league table...");
             return;
         }
 
@@ -639,6 +662,13 @@ internal sealed class ReportRunner
             return;
         }
 
+        if (!UiScan.StageTableReady())
+        {
+            _continueRunAfterClubs = true;
+            BeginClubRead("Opening Stages before the next club...");
+            return;
+        }
+
         _currentClub = _clubs[_clubIndex].Name;
         _squadIndex = 0;
         _menuRetries = 0;
@@ -646,6 +676,7 @@ internal sealed class ReportRunner
         var node = UiScan.FindLeagueClub(_currentClub);
         if (node == null)
         {
+            ScrollStageTableForClub();
             if (TimedOut())
             {
                 Fail($"Could not find {_currentClub} on the league screen.");
@@ -994,6 +1025,13 @@ internal sealed class ReportRunner
         }
 
         _clubIndex++;
+        if (!UiScan.StageTableReady())
+        {
+            _continueRunAfterClubs = true;
+            BeginClubRead("Opening Stages for the next club...");
+            return;
+        }
+
         SetStep(Step.OpenClub, "Back on the league screen.");
     }
 
@@ -1151,6 +1189,271 @@ internal sealed class ReportRunner
         _scoutScrolls = 0;
         _scoutIdleScrolls = 0;
         SetStep(Step.OpenClubArea, status);
+    }
+
+    private void BeginClubRead(string status)
+    {
+        _readingClubs = true;
+        _stageScrolls = 0;
+        _stageIdleScrolls = 0;
+        _stageClubs.Clear();
+        SetStep(Step.OpenStagesTab, status);
+    }
+
+    private void OpenStagesTab()
+    {
+        if (UiScan.StageTableReady())
+        {
+            SetStep(Step.ReadStageClubs, "Reading every team from the Stages table...");
+            return;
+        }
+
+        var tab = UiScan.FindCompetitionTab("Stages");
+        if (tab == null)
+        {
+            if (TimedOut())
+            {
+                Fail("The Stages tab was not found.");
+            }
+
+            return;
+        }
+
+        if (!UiClick.LeftClick(tab))
+        {
+            PauseClick();
+            return;
+        }
+
+        SetStep(Step.WaitForStagesPage, "Opening Stages...");
+    }
+
+    private void WaitForStagesPage()
+    {
+        if (UiScan.FindStageMenu() != null || UiScan.CollectLeagueClubs().Count >= 2)
+        {
+            SetStep(Step.OpenStageMenu, "Checking the stage menu...");
+            return;
+        }
+
+        if (TimedOut())
+        {
+            Fail("The Stages page did not open.");
+        }
+    }
+
+    private void OpenStageMenu()
+    {
+        var menu = UiScan.FindStageMenu();
+        if (menu != null && StageChoice.IsWanted(menu.Text) && UiScan.CollectLeagueClubs().Count >= 2)
+        {
+            SetStep(Step.ReadStageClubs, "Reading every team from the Stages table...");
+            return;
+        }
+
+        if (menu == null)
+        {
+            if (TimedOut())
+            {
+                Fail("The stage menu was not found.");
+            }
+
+            return;
+        }
+
+        if (!UiClick.LeftClick(menu))
+        {
+            PauseClick();
+            return;
+        }
+
+        SetStep(Step.ChooseStageTable, "Choosing League Stage or Overall Table...");
+    }
+
+    private void ChooseStageTable()
+    {
+        var labels = new List<string>();
+        foreach (var text in UiScan.OnScreenTexts())
+        {
+            labels.Add(text);
+        }
+
+        var choice = StageChoice.Preferred(labels);
+        if (choice == null)
+        {
+            if (TimedOut())
+            {
+                Fail("League Stage and Overall Table were not in the stage menu.");
+            }
+
+            return;
+        }
+
+        var item = UiScan.FindStageChoice(choice) ?? UiScan.FindByText(choice);
+        if (item == null)
+        {
+            if (TimedOut())
+            {
+                Fail(choice + " was not found in the stage menu.");
+            }
+
+            return;
+        }
+
+        if (!UiClick.LeftClick(item))
+        {
+            PauseClick();
+            return;
+        }
+
+        SetStep(Step.WaitForStageTable, "Opening the " + choice + " table...");
+    }
+
+    private void WaitForStageTable()
+    {
+        if (UiScan.StageTableReady())
+        {
+            SetStep(Step.ReadStageClubs, "Reading every team from the Stages table...");
+            return;
+        }
+
+        if (TimedOut())
+        {
+            Fail("The Stages table did not appear.");
+        }
+    }
+
+    private void ReadStageClubs()
+    {
+        var before = _stageClubs.Count;
+        foreach (var name in UiScan.CollectLeagueClubs())
+        {
+            AddUnique(_stageClubs, name);
+        }
+
+        if (_stageClubs.Count > before)
+        {
+            _stageIdleScrolls = 0;
+            Plugin.Log.LogInfo("Stages table clubs so far: " + _stageClubs.Count);
+        }
+        else
+        {
+            _stageIdleScrolls++;
+        }
+
+        if (_stageIdleScrolls >= 2 || _stageScrolls >= 16)
+        {
+            _stageScrolls = 0;
+            _stageIdleScrolls = 0;
+            SetStep(Step.ScrollStageHome, "Returning to the top of the Stages table...");
+            return;
+        }
+
+        SetStep(Step.ScrollStageTable, "Scrolling the Stages table for more teams...");
+    }
+
+    private void ScrollStageHome()
+    {
+        if (_stageClubs.Count > 0 && UiScan.FindLeagueClub(_stageClubs[0]) != null)
+        {
+            FinishClubRead();
+            return;
+        }
+
+        var anchor = UiScan.FindStageTableAnchor();
+        if (anchor != null)
+        {
+            UiClick.Hover(anchor);
+            UiClick.Scroll(anchor, 120);
+        }
+        else
+        {
+            UiClick.ScrollWindowCenter(5);
+        }
+
+        _stageScrolls++;
+        if (_stageScrolls >= 16)
+        {
+            FinishClubRead();
+            return;
+        }
+
+        SetStep(Step.ScrollStageHome, "Returning to the top of the Stages table...");
+    }
+
+    private void ScrollStageTable()
+    {
+        ScrollStageTableForClub();
+        _stageScrolls++;
+        SetStep(Step.ReadStageClubs, "Reading more teams from the Stages table...");
+    }
+
+    private void ScrollStageTableForClub()
+    {
+        var anchor = UiScan.FindStageTableAnchor();
+        if (anchor != null)
+        {
+            UiClick.Hover(anchor);
+            UiClick.Scroll(anchor, -120);
+            return;
+        }
+
+        UiClick.ScrollWindowCenter(-5);
+    }
+
+    private void FinishClubRead()
+    {
+        _readingClubs = false;
+        _clubs.Clear();
+        _managedClub = "";
+        foreach (var club in _stageClubs)
+        {
+            var plan = new ClubPlan(club);
+            RestoreSessionProgress(plan);
+            _clubs.Add(plan);
+        }
+
+        _managedClub = HumanClub.Read(_stageClubs) ?? UiScan.FindManagedClub() ?? "";
+        foreach (var club in _clubs)
+        {
+            if (_config.SkipOwnClub.Value && HumanClub.Matches(club.Name, _managedClub))
+            {
+                club.Skipped = true;
+            }
+        }
+
+        Plugin.Log.LogInfo($"Panel loaded {_clubs.Count} clubs from Stages. Managed club: {(_managedClub.Length == 0 ? "unknown" : _managedClub)}.");
+        if (!string.IsNullOrWhiteSpace(_managedClub))
+        {
+            Plugin.Log.LogInfo("Skipping " + _managedClub + ": this is your club.");
+        }
+
+        if (_startAfterClubs)
+        {
+            _startAfterClubs = false;
+            _step = Step.Idle;
+            Start();
+            return;
+        }
+
+        if (_continueRunAfterClubs)
+        {
+            _continueRunAfterClubs = false;
+            SetStep(Step.OpenClub, "Back on the Stages table.");
+            return;
+        }
+
+        _step = Step.Idle;
+        if (_scouts.Count > 0)
+        {
+            _status = "Pick a scout, then press Start.";
+        }
+        else
+        {
+            _status = "Press Refresh scouts to read the scout list.";
+        }
+
+        Plugin.Log.LogInfo(_status);
     }
 
     private void RestoreCachedScouts()
