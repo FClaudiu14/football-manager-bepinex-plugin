@@ -71,5 +71,25 @@ public class LeagueTableTests
         Assert.Equal(new[] { "Spurs", "Sunderland", "AFC Telford", "Ipswich" }, clubs.ConvertAll(club => club.Text));
         Assert.Equal(156, clubs[0].X);
         Assert.Equal(187, clubs[0].Y);
+        Assert.True(LeagueTable.HasMainTable(cells, "Premier League"));
+    }
+
+    [Fact]
+    public void HasMainTable_IgnoresTheSidebarTableOnAFixturesPage()
+    {
+        var cells = new List<TableCell>
+        {
+            new("Premier Division", "CompName", 40, 60, 75, 16),
+            new("Argentine Premier Division Closing Stage Semi Final", "label", 241, 122, 268, 16),
+            new("League Table", "primary-text", 1116, 443, 72, 20),
+            new("Premier League", "label", 1158, 482, 81, 16),
+            new("Pos", "text", 1128, 516, 51, 15),
+            new("Team", "text", 1183, 516, 266, 15),
+            new("Pld", "text", 1460, 518, 14, 15),
+            new("1", "Position", 1124, 534, 28, 20),
+            new("Spurs", "primary-text", 1199, 536, 30, 16)
+        };
+
+        Assert.False(LeagueTable.HasMainTable(cells, "Premier Division"));
     }
 }

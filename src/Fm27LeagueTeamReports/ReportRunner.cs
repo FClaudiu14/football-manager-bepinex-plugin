@@ -77,6 +77,8 @@ internal sealed class ReportRunner
     private int _scoutIdleScrolls;
     private int _reportClicks;
     private bool _hidPopupAgain;
+    private bool _popupConfirmedThisSession;
+    private bool _sawPopupThisReport;
     private bool _readingScouts;
     private string _status = "";
     private string _currentClub = "";
@@ -945,42 +947,62 @@ internal sealed class ReportRunner
         RememberClub(_clubs[_clubIndex]);
         Plugin.Log.LogInfo($"Requested {_currentSquad} with {_chosenScout}.");
         _hidPopupAgain = false;
+        _sawPopupThisReport = false;
         SetStep(Step.ConfirmReport, "Confirming the team report...");
     }
 
     private void ConfirmReport()
     {
-        if (!UiScan.ConfirmPopupOpen())
+        if (UiScan.ConfirmPopupOpen())
         {
-            if ((Time.unscaledTime - _stepStarted) < 1.2f)
+            _sawPopupThisReport = true;
+            var hide = UiScan.FindHidePopupAgain();
+            if (hide != null && !_hidPopupAgain)
             {
+                UiClick.LeftClickCheckbox(hide);
+                _hidPopupAgain = true;
+                PauseClick();
                 return;
             }
 
+            var yes = UiScan.FindPopupYes();
+            if (yes != null)
+            {
+                UiClick.LeftClick(yes);
+                PauseClick();
+                return;
+            }
+
+            if (TimedOut())
+            {
+                Fail("The team report confirmation did not close.");
+            }
+
+            return;
+        }
+
+        if (_sawPopupThisReport)
+        {
+            _popupConfirmedThisSession = true;
             SetStep(Step.NextSquad, $"{_currentClub}: {_clubs[_clubIndex].Done}/{_clubs[_clubIndex].Squads.Count}");
             return;
         }
 
-        var hide = UiScan.FindHidePopupAgain();
-        if (hide != null && !_hidPopupAgain)
+        if (_popupConfirmedThisSession)
         {
-            UiClick.LeftClickCheckbox(hide);
-            _hidPopupAgain = true;
-            PauseClick();
+            SetStep(Step.NextSquad, $"{_currentClub}: {_clubs[_clubIndex].Done}/{_clubs[_clubIndex].Squads.Count}");
             return;
         }
 
-        var yes = UiScan.FindPopupYes();
-        if (yes != null)
+        if ((Time.unscaledTime - _stepStarted) < 1.2f)
         {
-            UiClick.LeftClick(yes);
-            PauseClick();
             return;
         }
 
         if (TimedOut())
         {
-            Fail("The team report confirmation did not close.");
+            Fail("The team report confirmation did not appear.");
+            return;
         }
     }
 
@@ -1298,7 +1320,13 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (TimedOut())
+        if (UiScan.OnStagesPage())
+        {
+            SetStep(Step.OpenStageMenu, "Checking the stage menu...");
+            return;
+        }
+
+        if (StagesTimedOut())
         {
             Fail("The Stages menu did not open.");
         }
@@ -1315,7 +1343,7 @@ internal sealed class ReportRunner
                 return;
             }
 
-            if (TimedOut())
+            if (StagesTimedOut())
             {
                 Fail("The second Stages click was not found.");
             }
@@ -1340,7 +1368,7 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (TimedOut())
+        if (StagesTimedOut())
         {
             Fail("The Stages page did not open.");
         }
@@ -1430,7 +1458,7 @@ internal sealed class ReportRunner
     private void ReadStageClubs()
     {
         var before = _stageClubs.Count;
-        foreach (var name in UiScan.CollectLeagueClubs())
+        foreach (var name in UiScan.CollectMainLeagueClubs())
         {
             AddUnique(_stageClubs, name);
         }
@@ -1670,6 +1698,11 @@ internal sealed class ReportRunner
     private bool TimedOut()
     {
         return (Time.unscaledTime - _stepStarted) * 1000f >= _config.StepTimeoutMs.Value;
+    }
+
+    private bool StagesTimedOut()
+    {
+        return (Time.unscaledTime - _stepStarted) * 1000f >= Math.Max(_config.StepTimeoutMs.Value, 15000);
     }
 
     private void FinishScoutRead(string status)

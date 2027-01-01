@@ -1044,31 +1044,36 @@ internal static class UiScan
 
     public static UiNode? FindStageMenu()
     {
-        UiNode? best = null;
-        foreach (var node in CollectTextNodes())
+        var nodes = CollectTextNodes();
+        var cells = new List<TableCell>();
+        foreach (var node in nodes)
         {
-            if (!node.OnScreen || node.Bound.y < 100f || node.Bound.y > 160f || node.Bound.x > 820f)
+            if (!node.OnScreen)
             {
                 continue;
             }
 
-            if (TextRules.SameName(node.Text, "Stages") || TextRules.SameName(node.Text, "Overview") || TextRules.SameName(node.Text, "Overall"))
-            {
-                continue;
-            }
+            cells.Add(new TableCell(node.Text, node.Name, node.Bound.x, node.Bound.y, node.Bound.width, node.Bound.height));
+        }
 
-            if (!StageChoice.IsTableMenu(node.Text))
-            {
-                continue;
-            }
+        var picked = StageMenu.SecondDropdown(cells);
+        if (picked == null)
+        {
+            return null;
+        }
 
-            if (best == null || node.Bound.y < best.Bound.y || (Math.Abs(node.Bound.y - best.Bound.y) < 4f && node.Bound.x < best.Bound.x))
+        foreach (var node in nodes)
+        {
+            if (node.OnScreen &&
+                TextRules.SameName(node.Text, picked.Value.Text) &&
+                Math.Abs(node.Bound.x - picked.Value.X) < 1f &&
+                Math.Abs(node.Bound.y - picked.Value.Y) < 1f)
             {
-                best = node;
+                return node;
             }
         }
 
-        return best;
+        return null;
     }
 
     public static bool StageMenuOpen()
@@ -1081,12 +1086,12 @@ internal static class UiScan
 
         foreach (var node in CollectTextNodes())
         {
-            if (!node.OnScreen || node.Bound.y < menu.Bound.y + 16f || node.Bound.y > menu.Bound.y + 140f)
+            if (!node.OnScreen || node.Bound.y < menu.Bound.y + 16f || node.Bound.y > menu.Bound.y + 220f)
             {
                 continue;
             }
 
-            if (Math.Abs(node.Bound.x - menu.Bound.x) > 220f)
+            if (Math.Abs(node.Bound.x - menu.Bound.x) > 320f)
             {
                 continue;
             }
@@ -1116,7 +1121,7 @@ internal static class UiScan
                 continue;
             }
 
-            if (menu != null && (node.Bound.y > menu.Bound.y + 140f || Math.Abs(node.Bound.x - menu.Bound.x) > 220f))
+            if (menu != null && (node.Bound.y > menu.Bound.y + 220f || Math.Abs(node.Bound.x - menu.Bound.x) > 320f))
             {
                 continue;
             }
@@ -1132,13 +1137,45 @@ internal static class UiScan
 
     public static bool StageTableReady()
     {
-        if (CollectLeagueClubs().Count < 2)
+        if (FindStageMenu() == null)
         {
             return false;
         }
 
-        var menu = FindStageMenu();
-        return menu != null && StageChoice.IsWanted(menu.Text);
+        return CollectMainLeagueClubs().Count >= 2;
+    }
+
+    public static List<string> CollectMainLeagueClubs()
+    {
+        var names = new List<string>();
+        if (!HasMainLeagueTable())
+        {
+            return names;
+        }
+
+        foreach (var node in CollectLeagueClubNodes())
+        {
+            names.Add(node.Text);
+        }
+
+        return names;
+    }
+
+    public static bool HasMainLeagueTable()
+    {
+        var nodes = CollectTextNodes();
+        var cells = new List<TableCell>();
+        foreach (var node in nodes)
+        {
+            if (!node.OnScreen)
+            {
+                continue;
+            }
+
+            cells.Add(new TableCell(node.Text, node.Name, node.Bound.x, node.Bound.y, node.Bound.width, node.Bound.height));
+        }
+
+        return LeagueTable.HasMainTable(cells, CompetitionName(nodes));
     }
 
     public static UiNode? FindStageTableAnchor()

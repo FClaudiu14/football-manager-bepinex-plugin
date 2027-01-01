@@ -2,6 +2,13 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.6
+
+- After the first team-report confirmation in a game session, later squads no longer wait for that popup.
+- A squad is counted done after that first confirmation, or straight away on later squads once the popup has already been confirmed.
+- On Stages, the helper clicks the second dropdown on the line below Stages, even when that dropdown is named for the current stage.
+- After that dropdown opens, the helper chooses League Table or Overall Table.
+
 ## 1.1.5
 
 - The helper skips only your own club. In this save that club is AFC Telford.

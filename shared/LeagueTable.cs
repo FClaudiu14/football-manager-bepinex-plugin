@@ -25,6 +25,12 @@ internal readonly struct TableCell
 
 internal static class LeagueTable
 {
+    public static bool HasMainTable(IReadOnlyList<TableCell> cells, string? competition)
+    {
+        var table = ChooseTable(cells, competition);
+        return table != null && table.Value.TeamX < 900f;
+    }
+
     public static List<TableCell> ClubsForCompetition(IReadOnlyList<TableCell> cells, string? competition)
     {
         var table = ChooseTable(cells, competition);
