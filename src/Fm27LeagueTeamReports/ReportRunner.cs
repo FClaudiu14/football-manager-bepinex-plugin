@@ -948,6 +948,12 @@ internal sealed class ReportRunner
         Plugin.Log.LogInfo($"Requested {_currentSquad} with {_chosenScout}.");
         _hidPopupAgain = false;
         _sawPopupThisReport = false;
+        if (_popupConfirmedThisSession)
+        {
+            SetStep(Step.NextSquad, $"{_currentClub}: {_clubs[_clubIndex].Done}/{_clubs[_clubIndex].Squads.Count}");
+            return;
+        }
+
         SetStep(Step.ConfirmReport, "Confirming the team report...");
     }
 
@@ -999,11 +1005,8 @@ internal sealed class ReportRunner
             return;
         }
 
-        if (TimedOut())
-        {
-            Fail("The team report confirmation did not appear.");
-            return;
-        }
+        _popupConfirmedThisSession = true;
+        SetStep(Step.NextSquad, $"{_currentClub}: {_clubs[_clubIndex].Done}/{_clubs[_clubIndex].Squads.Count}");
     }
 
     private void NextSquad()
@@ -1393,6 +1396,12 @@ internal sealed class ReportRunner
             return;
         }
 
+        if (UiScan.StageMenuOpen())
+        {
+            SetStep(Step.ChooseStageTable, "Choosing League Table or Overall Table...");
+            return;
+        }
+
         if (!UiClick.LeftClick(menu))
         {
             PauseClick();
@@ -1404,13 +1413,24 @@ internal sealed class ReportRunner
 
     private void ChooseStageTable()
     {
-        var labels = new List<string>();
-        foreach (var text in UiScan.OnScreenTexts())
+        if (!UiScan.StageMenuOpen())
         {
-            labels.Add(text);
+            var menu = UiScan.FindStageMenu();
+            if (menu != null && (Time.unscaledTime - _stepStarted) > 0.6f)
+            {
+                UiClick.LeftClick(menu);
+                PauseClick();
+            }
+
+            if (TimedOut())
+            {
+                Fail("League Table and Overall Table were not in the stage menu.");
+            }
+
+            return;
         }
 
-        var choice = StageChoice.Preferred(labels);
+        var choice = StageChoice.Preferred(UiScan.StageMenuChoiceLabels());
         if (choice == null)
         {
             if (TimedOut())

@@ -2,6 +2,13 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.7
+
+- The helper checks for the confirmation popup only on the first team report after the game is launched.
+- If that first popup does not appear, the helper continues and skips the confirmation check for later reports in that game session.
+- After opening the second Stages dropdown, the helper chooses League Table or Overall Table from that menu.
+- A leftover League Table label from another page is no longer clicked in place of Overall Table.
+
 ## 1.1.6
 
 - After the first team-report confirmation in a game session, later squads no longer wait for that popup.

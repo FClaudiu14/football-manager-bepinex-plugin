@@ -4,15 +4,15 @@ BepInEx plugin for Football Manager 27 on Windows. Open a league, click the smal
 
 Normally you right-click each club, pick **Get Team Report**, pick each squad, pick a scout, then move to the next club. This plugin does that loop for you.
 
-**Current release: 1.1.6**
+**Current release: 1.1.7**
 
 ## Download
 
-1. Open the [1.1.6 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.1.6).
-2. Download **Fm27LeagueTeamReports-1.1.6.zip**.
+1. Open the [1.1.7 release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v1.1.7).
+2. Download **Fm27LeagueTeamReports-1.1.7.zip**.
 3. Unzip it. You should see a folder named `Fm27LeagueTeamReports`.
 
-You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.1.6.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.1.6.zip).
+You can also download the same zip from this repository: [release/Fm27LeagueTeamReports-1.1.7.zip](https://github.com/FClaudiu14/football-manager-bepinex-plugin/raw/main/release/Fm27LeagueTeamReports-1.1.7.zip).
 
 The latest download is always on the [Releases](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases) page.
 
@@ -69,6 +69,7 @@ The plugin follows the same menus you already use. A game patch or a different s
 
 Short notes for each version. Full notes are in [CHANGELOG.md](CHANGELOG.md).
 
+- **1.1.7** — Continues if the first confirmation popup does not appear, and chooses Overall Table from the open Stages menu.
 - **1.1.6** — Skips the confirmation wait after the first report, and opens the Stages table on leagues whose second dropdown uses the stage name.
 - **1.1.5** — Does not treat another club as your club, and keeps going after a club page.
 - **1.1.4** — Clicks the club name in the Stages league table, not the smaller table on the right.

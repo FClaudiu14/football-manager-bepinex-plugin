@@ -44,4 +44,14 @@ internal static class StageMenu
 
         return cell.Text.Length >= 3;
     }
+
+    public static bool IsOpenMenuItem(TableCell menu, TableCell item)
+    {
+        if (item.Y < menu.Y + 12f || item.Y > menu.Y + 220f)
+        {
+            return false;
+        }
+
+        return item.X >= menu.X - 24f && item.X <= menu.X + 260f;
+    }
 }

@@ -43,4 +43,15 @@ public class StageMenuTests
         Assert.Equal("Argentine Premier Division Closing Stage Semi Final", menu.Value.Text);
         Assert.Equal(241, menu.Value.X);
     }
+
+    [Fact]
+    public void IsOpenMenuItem_IgnoresTheLeftoverOverviewLeagueTable()
+    {
+        var menu = new TableCell("Argentine Premier Division Closing Stage Semi Final", "label", 241, 122, 268, 16);
+        var leftover = new TableCell("League Table", "text", 547, 254, 194, 16);
+        var overall = new TableCell("Overall Table", "text", 249, 214, 90, 16);
+
+        Assert.False(StageMenu.IsOpenMenuItem(menu, leftover));
+        Assert.True(StageMenu.IsOpenMenuItem(menu, overall));
+    }
 }

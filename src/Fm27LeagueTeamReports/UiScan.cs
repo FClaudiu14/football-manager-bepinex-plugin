@@ -1086,12 +1086,7 @@ internal static class UiScan
 
         foreach (var node in CollectTextNodes())
         {
-            if (!node.OnScreen || node.Bound.y < menu.Bound.y + 16f || node.Bound.y > menu.Bound.y + 220f)
-            {
-                continue;
-            }
-
-            if (Math.Abs(node.Bound.x - menu.Bound.x) > 320f)
+            if (!node.OnScreen || !IsOpenStageMenuItem(menu, node))
             {
                 continue;
             }
@@ -1116,12 +1111,7 @@ internal static class UiScan
                 continue;
             }
 
-            if (menu != null && node.Bound.y < menu.Bound.y + 12f)
-            {
-                continue;
-            }
-
-            if (menu != null && (node.Bound.y > menu.Bound.y + 220f || Math.Abs(node.Bound.x - menu.Bound.x) > 320f))
+            if (menu != null && !IsOpenStageMenuItem(menu, node))
             {
                 continue;
             }
@@ -1133,6 +1123,33 @@ internal static class UiScan
         }
 
         return best;
+    }
+
+    public static List<string> StageMenuChoiceLabels()
+    {
+        var labels = new List<string>();
+        var menu = FindStageMenu();
+        if (menu == null)
+        {
+            return labels;
+        }
+
+        foreach (var node in CollectTextNodes())
+        {
+            if (node.OnScreen && IsOpenStageMenuItem(menu, node))
+            {
+                labels.Add(node.Text);
+            }
+        }
+
+        return labels;
+    }
+
+    private static bool IsOpenStageMenuItem(UiNode menu, UiNode node)
+    {
+        return StageMenu.IsOpenMenuItem(
+            new TableCell(menu.Text, menu.Name, menu.Bound.x, menu.Bound.y, menu.Bound.width, menu.Bound.height),
+            new TableCell(node.Text, node.Name, node.Bound.x, node.Bound.y, node.Bound.width, node.Bound.height));
     }
 
     public static bool StageTableReady()
