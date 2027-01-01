@@ -124,12 +124,10 @@ internal static class LeagueTable
                 continue;
             }
 
-            var title = TitleAbove(cells, team);
+            var title = TitleAbove(cells, team, competition);
             var matches = !string.IsNullOrWhiteSpace(competition) && TextRules.ContainsName(title, competition);
             var band = new TableBand(pos.Value.X, team.X, stat.Value.X, team.Y, matches);
-            if (best == null ||
-                (band.MatchesCompetition && !best.Value.MatchesCompetition) ||
-                (band.MatchesCompetition == best.Value.MatchesCompetition && band.TeamX < best.Value.TeamX))
+            if (best == null || BetterTable(band, best.Value))
             {
                 best = band;
             }
@@ -138,10 +136,29 @@ internal static class LeagueTable
         return best;
     }
 
-    private static string TitleAbove(IReadOnlyList<TableCell> cells, TableCell team)
+    private static bool BetterTable(TableBand candidate, TableBand current)
+    {
+        var candidateMain = candidate.TeamX < 900f;
+        var currentMain = current.TeamX < 900f;
+        if (candidateMain != currentMain)
+        {
+            return candidateMain;
+        }
+
+        if (candidate.MatchesCompetition != current.MatchesCompetition)
+        {
+            return candidate.MatchesCompetition;
+        }
+
+        return candidate.TeamX < current.TeamX;
+    }
+
+    private static string TitleAbove(IReadOnlyList<TableCell> cells, TableCell team, string? competition)
     {
         string title = "";
         var bestY = float.MinValue;
+        string preferred = "";
+        var preferredY = float.MinValue;
         foreach (var cell in cells)
         {
             if (cell.Y >= team.Y - 4f || cell.Y < team.Y - 90f)
@@ -154,14 +171,28 @@ internal static class LeagueTable
                 continue;
             }
 
-            if (cell.Y > bestY && cell.Text.Length >= 3)
+            if (cell.Text.Length < 3)
+            {
+                continue;
+            }
+
+            if (cell.Y > bestY)
             {
                 bestY = cell.Y;
                 title = cell.Text;
             }
+
+            var useful = TextRules.SameName(cell.Text, "League Table") ||
+                         TextRules.SameName(cell.Text, "Overall Table") ||
+                         (!string.IsNullOrWhiteSpace(competition) && TextRules.ContainsName(cell.Text, competition));
+            if (useful && cell.Y > preferredY)
+            {
+                preferredY = cell.Y;
+                preferred = cell.Text;
+            }
         }
 
-        return title;
+        return preferred.Length > 0 ? preferred : title;
     }
 
     private static bool IsPosition(TableCell cell)

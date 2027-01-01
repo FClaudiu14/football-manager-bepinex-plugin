@@ -2,6 +2,11 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.1.4
+
+- After reading the Stages table, the helper clicks the club name in that main league table.
+- It no longer clicks the same club name in the smaller table on the right, which did not open the club page.
+
 ## 1.1.3
 
 - If the Stages league table is already on screen, the helper accepts it and reads every club name.

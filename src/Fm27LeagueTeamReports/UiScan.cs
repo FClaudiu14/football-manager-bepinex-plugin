@@ -1133,12 +1133,28 @@ internal static class UiScan
 
     public static UiNode? FindStageTableAnchor()
     {
+        UiNode? best = null;
         foreach (var node in CollectTextNodes())
         {
-            if (node.OnScreen && (TextRules.SameName(node.Text, "Pos") || TextRules.SameName(node.Text, "Team") || TextRules.SameName(node.Text, "Club")))
+            if (!node.OnScreen || node.Bound.x > 900f)
             {
-                return node;
+                continue;
             }
+
+            if (!TextRules.SameName(node.Text, "Pos") && !TextRules.SameName(node.Text, "Team"))
+            {
+                continue;
+            }
+
+            if (best == null || node.Bound.x < best.Bound.x)
+            {
+                best = node;
+            }
+        }
+
+        if (best != null)
+        {
+            return best;
         }
 
         return FindStageMenu();

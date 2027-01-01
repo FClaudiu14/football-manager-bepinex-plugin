@@ -42,6 +42,8 @@ public class LeagueTableTests
         var cells = new List<TableCell>
         {
             new("Premier League", "CompName", 44, 60, 71, 16),
+            new("All", "text", 53, 148, 14, 16),
+            new("Premier League", "ClubText", 1082, 125, 110, 20),
             new("League Table", "label", 237, 122, 69, 16),
             new("League Table", "text", 547, 254, 194, 16),
             new("League Table", "primary-text", 1116, 443, 72, 20),
@@ -67,5 +69,7 @@ public class LeagueTableTests
         var clubs = LeagueTable.ClubsForCompetition(cells, "Premier League");
 
         Assert.Equal(new[] { "Spurs", "Sunderland", "AFC Telford", "Ipswich" }, clubs.ConvertAll(club => club.Text));
+        Assert.Equal(156, clubs[0].X);
+        Assert.Equal(187, clubs[0].Y);
     }
 }
