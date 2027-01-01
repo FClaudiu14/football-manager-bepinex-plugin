@@ -36,6 +36,7 @@ internal static class NativeButton
             if (!visible && !running)
             {
                 Hide();
+                LogHidden("league page is not open");
                 return;
             }
 
@@ -43,6 +44,7 @@ internal static class NativeButton
             if (game == IntPtr.Zero || !IsWindowVisible(game) || IsIconic(game) || !Win32.IsGameForeground())
             {
                 Hide();
+                LogHidden("Football Manager is not the active window");
                 return;
             }
 
@@ -109,6 +111,19 @@ internal static class NativeButton
         {
             ShowWindow(_status, SwHide);
         }
+    }
+
+    private static string _lastHidden = "";
+
+    private static void LogHidden(string reason)
+    {
+        if (reason == _lastHidden)
+        {
+            return;
+        }
+
+        _lastHidden = reason;
+        Plugin.Log.LogInfo("Get Team Reports button hidden: " + reason);
     }
 
     private static void SyncStatus(IntPtr game, Point origin, int x, int y, string status, bool visible)

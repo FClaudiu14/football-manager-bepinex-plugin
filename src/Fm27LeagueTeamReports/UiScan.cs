@@ -12,6 +12,7 @@ internal sealed class UiNode
     public string Name { get; init; } = "";
     public Rect Bound { get; init; }
     public IPanel? Panel { get; init; }
+    public bool OnScreen { get; init; }
 }
 
 internal static class UiScan
@@ -397,7 +398,7 @@ internal static class UiScan
 
     public static bool LooksLikeClubPage()
     {
-        var texts = VisibleTexts();
+        var texts = OnScreenTexts();
         var hasOverview = false;
         var hasTeamReport = false;
         foreach (var text in texts)
@@ -420,33 +421,41 @@ internal static class UiScan
     {
         if (LooksLikeClubPage())
         {
+            LogDetection(false, "club page");
             return false;
         }
 
-        var labels = VisibleTexts();
-        var clubs = CollectLeagueClubs();
-        if (clubs.Count < 6)
+        var labels = OnScreenTexts();
+        var tabs = CountCompetitionTabs(labels);
+        if (tabs >= 3)
         {
-            return false;
-        }
-
-        if (TextRules.LooksLikeLeagueTableHeader(labels))
-        {
+            LogDetection(true, "competition tabs " + tabs);
             return true;
         }
 
-        var hasTableWord = false;
-        foreach (var label in labels)
+        var clubs = CollectLeagueClubs();
+        if (TextRules.LooksLikeLeagueTableHeader(labels) && clubs.Count >= 6)
         {
-            var folded = TextRules.Fold(label);
-            if (folded is "pos" or "pld" or "pts" or "played" or "points")
+            LogDetection(true, "table headers and " + clubs.Count + " clubs");
+            return true;
+        }
+
+        LogDetection(false, $"tabs={tabs} clubs={clubs.Count} texts={labels.Count}");
+        return false;
+    }
+
+    public static List<string> OnScreenTexts()
+    {
+        var texts = new List<string>();
+        foreach (var node in CollectTextNodes())
+        {
+            if (node.OnScreen)
             {
-                hasTableWord = true;
-                break;
+                texts.Add(node.Text);
             }
         }
 
-        return hasTableWord && clubs.Count >= 8;
+        return texts;
     }
 
     public static List<string> CollectLeagueClubs()
@@ -454,24 +463,24 @@ internal static class UiScan
         var clubs = new List<(string Name, float Y, float X)>();
         foreach (var node in CollectTextNodes())
         {
-            if (!TextRules.IsLikelyClubName(node.Text))
+            if (!node.OnScreen || !TextRules.IsLikelyClubName(node.Text))
             {
                 continue;
             }
 
-            if (node.Bound.width < 28f || node.Bound.height < 6f || node.Bound.height > 56f)
+            if (node.Bound.width < 20f || node.Bound.height < 6f || node.Bound.height > 64f)
             {
                 continue;
             }
 
             // League tables sit in the main content area, below the top bars.
-            if (node.Bound.y < 120f)
+            if (node.Bound.y < 100f)
             {
                 continue;
             }
 
             // The standings table sits on the left of the league page.
-            if (node.Bound.x > 640f)
+            if (node.Bound.x > 900f)
             {
                 continue;
             }
@@ -509,13 +518,86 @@ internal static class UiScan
 
     public static List<string> VisibleTexts()
     {
-        var texts = new List<string>();
-        foreach (var node in CollectTextNodes())
+        return OnScreenTexts();
+    }
+
+    private static int CountCompetitionTabs(List<string> labels)
+    {
+        var found = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var label in labels)
         {
-            texts.Add(node.Text);
+            var folded = TextRules.Fold(label);
+            if (folded is "overview" or "stages" or "fixtures" or "news" or "stats" or "statistics" or "ins and outs" or "about" or "teams" or "table")
+            {
+                found.Add(folded);
+            }
         }
 
-        return texts;
+        if (!found.Contains("overview"))
+        {
+            return 0;
+        }
+
+        if (!found.Contains("stages") && !found.Contains("fixtures") && !found.Contains("table"))
+        {
+            return 0;
+        }
+
+        return found.Count;
+    }
+
+    private static string _lastDetection = "";
+
+    private static void LogDetection(bool league, string detail)
+    {
+        var line = (league ? "League page detected: " : "League page not detected: ") + detail;
+        if (line == _lastDetection)
+        {
+            return;
+        }
+
+        _lastDetection = line;
+        Plugin.Log.LogInfo(line);
+    }
+
+    private static bool IsOnScreen(VisualElement element, Rect bound)
+    {
+        if (bound.width <= 1f || bound.height <= 1f)
+        {
+            return false;
+        }
+
+        try
+        {
+            if (!element.visible)
+            {
+                return false;
+            }
+        }
+        catch (Exception)
+        {
+            // A missing visibility flag should not hide a laid-out label.
+        }
+
+        return bound.y > -20f && bound.x > -40f;
+    }
+
+    private static int ReadChildCount(VisualElement element)
+    {
+        try
+        {
+            var property = element.GetType().GetProperty("childCount");
+            if (property?.GetValue(element) is int count)
+            {
+                return count;
+            }
+        }
+        catch (Exception)
+        {
+            // Fall through.
+        }
+
+        return 0;
     }
 
     public static List<UiNode> FindMenuItems()
@@ -574,7 +656,8 @@ internal static class UiScan
                 Text = TextRules.Normalize(text),
                 Name = SafeName(element),
                 Bound = bound,
-                Panel = SafePanel(element)
+                Panel = SafePanel(element),
+                OnScreen = IsOnScreen(element, bound)
             });
         }
 
@@ -625,6 +708,11 @@ internal static class UiScan
         catch (Exception)
         {
             count = 0;
+        }
+
+        if (count <= 0)
+        {
+            count = ReadChildCount(element);
         }
 
         if (count <= 0)

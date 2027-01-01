@@ -60,4 +60,4 @@ dotnet build src/Fm27LeagueTeamReports/Fm27LeagueTeamReports.csproj -c Release
 
 The plugin DLL is written to `src/Fm27LeagueTeamReports/bin/Release/Fm27LeagueTeamReports.dll`.
 
-Current release: 1.0.5. The button now appears only on a league page, in the top bar, and the club scan no longer stops as soon as it starts.
+Current release: 1.0.6. The button appears on any league overview, including the Premier League and other leagues, by recognising the league page tabs.
