@@ -38,6 +38,11 @@ public class TextRulesTests
         Assert.False(TextRules.IsLikelySquadName("Sunderland Overview", "Sunderland"));
         Assert.False(TextRules.IsLikelySquadName("Sunderland Squad", "Sunderland"));
         Assert.False(TextRules.IsLikelySquadName("AFC Telford United Squad", "AFC Telford"));
+        Assert.False(TextRules.IsLikelySquadName("Premier League", "Spurs"));
+        Assert.False(TextRules.IsLikelySquadName("Premier League", null));
+        Assert.False(TextRules.IsLikelySquadName("Bergvall", "Spurs"));
+        Assert.True(TextRules.IsScoutRole("Chief Scout"));
+        Assert.True(TextRules.IsScoutRole("Scout"));
     }
 
     [Fact]

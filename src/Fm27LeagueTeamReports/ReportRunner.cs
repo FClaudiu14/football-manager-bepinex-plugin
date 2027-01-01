@@ -62,6 +62,7 @@ internal sealed class ReportRunner
     private int _leagueWaitAttempts;
     private int _menuRetries;
     private int _scoutScrolls;
+    private int _scoutIdleScrolls;
     private bool _readingScouts;
     private string _status = "";
     private string _currentClub = "";
@@ -128,6 +129,17 @@ internal sealed class ReportRunner
             _step = Step.Idle;
             _status = "Pick a scout, then press Start.";
             Plugin.Log.LogInfo("Using the saved scout list. Pick a scout, then press Start.");
+            return;
+        }
+
+        var live = StaffLiveRead.TryRead();
+        if (live.Count > 0)
+        {
+            _scouts.AddRange(live);
+            RememberScouts();
+            _readingScouts = false;
+            _step = Step.Idle;
+            _status = "Pick a scout, then press Start.";
             return;
         }
 
@@ -445,7 +457,7 @@ internal sealed class ReportRunner
         {
             if (TimedOut())
             {
-                FinishScoutRead("No staff with Club Job Scout were found.");
+                FinishScoutRead("No staff with Club Job Scout or Chief Scout were found.");
             }
 
             return;
@@ -453,7 +465,16 @@ internal sealed class ReportRunner
 
         var before = _scouts.Count;
         MergeScouts(found);
-        if (_scouts.Count > before && _scoutScrolls < 20)
+        if (_scouts.Count > before)
+        {
+            _scoutIdleScrolls = 0;
+        }
+        else if (_scoutScrolls > 0)
+        {
+            _scoutIdleScrolls++;
+        }
+
+        if (_scoutScrolls < 24 && _scoutIdleScrolls < 2)
         {
             SetStep(Step.ScrollRecruitment, "Scrolling the recruitment list for more scouts...");
             return;
@@ -463,7 +484,7 @@ internal sealed class ReportRunner
         {
             if (TimedOut())
             {
-                FinishScoutRead("No staff with Club Job Scout were found.");
+                FinishScoutRead("No staff with Club Job Scout or Chief Scout were found.");
             }
 
             return;
@@ -482,7 +503,8 @@ internal sealed class ReportRunner
         var anchor = UiScan.FindRecruitmentTableAnchor();
         if (anchor != null)
         {
-            UiClick.Scroll(anchor, -240);
+            UiClick.Hover(anchor);
+            UiClick.Scroll(anchor, -360);
         }
 
         _scoutScrolls++;
@@ -675,12 +697,6 @@ internal sealed class ReportRunner
                 Fail("The Get Team Report menu closed before a squad could be chosen.");
             }
 
-            return;
-        }
-
-        if (ReadSquadNames().Count > 0)
-        {
-            SetStep(Step.CollectSquads, "Reading the squads for this club...");
             return;
         }
 
@@ -978,6 +994,7 @@ internal sealed class ReportRunner
         _readingScouts = true;
         _leagueWaitAttempts = 0;
         _scoutScrolls = 0;
+        _scoutIdleScrolls = 0;
         SetStep(Step.OpenClubArea, status);
     }
 

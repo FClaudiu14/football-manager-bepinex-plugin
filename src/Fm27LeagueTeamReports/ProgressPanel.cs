@@ -99,7 +99,13 @@ internal static class ProgressPanel
 
         _panelRect = new Rect { Left = x, Top = y, Right = x + width, Bottom = y + height };
 
-        SetClickThrough(Plugin.Runner.IsReadingScouts || Plugin.Runner.IsRunning);
+        if (Plugin.Runner.IsReadingScouts || Plugin.Runner.IsRunning)
+        {
+            ShowWindow(_panel, SwHide);
+            return;
+        }
+
+        SetClickThrough(false);
         SetWindowPos(_panel, new IntPtr(-1), x, y, width, height, SwpNoActivate | SwpShowWindow);
         SetWindowRgn(_panel, CreateRoundRectRgn(0, 0, width + 1, height + 1, 18, 18), true);
         ShowWindow(_panel, SwShowNoActivate);

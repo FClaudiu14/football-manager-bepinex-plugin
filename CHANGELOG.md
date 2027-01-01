@@ -2,6 +2,13 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.0.14
+
+- After the club-name right-click, only the Get Team Report submenu counts as a squad list. Club-page labels such as Premier League are ignored.
+- The panel hides while the helper is clicking, so it cannot cover Get Team Report. Press F8 to cancel.
+- Recruitment Team is scrolled with the cursor over a scout until no new scouts appear. Chief Scout is included.
+- The helper first tries to read scouts from the same kind of live game data Heffem uses. If that list is not safe, it still reads Recruitment Team.
+
 ## 1.0.13
 
 - The club list uses a slightly larger font and fills the panel down to the buttons.

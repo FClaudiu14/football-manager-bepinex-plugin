@@ -213,7 +213,7 @@ internal static class TextRules
 
         if (string.IsNullOrWhiteSpace(clubName))
         {
-            return true;
+            return false;
         }
 
         return ContainsName(value, clubName) || Fold(clubName).Contains(Fold(value), StringComparison.Ordinal);

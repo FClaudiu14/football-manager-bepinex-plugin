@@ -471,12 +471,32 @@ internal static class UiScan
 
     public static UiNode? FindRecruitmentTableAnchor()
     {
+        UiNode? job = null;
         foreach (var node in CollectTextNodes())
         {
-            if (node.OnScreen && TextRules.SameName(node.Text, "Scout"))
+            if (node.OnScreen && (TextRules.SameName(node.Text, "Scout") || TextRules.SameName(node.Text, "Chief Scout")))
             {
-                return node;
+                job = node;
+                break;
             }
+        }
+
+        if (job != null)
+        {
+            foreach (var node in CollectTextNodes())
+            {
+                if (!node.OnScreen || Math.Abs(node.Bound.y - job.Bound.y) > 10f || node.Bound.x >= job.Bound.x)
+                {
+                    continue;
+                }
+
+                if (TextRules.IsLikelyScoutName(node.Text) && (node.Text.Contains(' ') || node.Text.Contains('\'')))
+                {
+                    return node;
+                }
+            }
+
+            return job;
         }
 
         return FindByText("Recruitment Team");
@@ -671,7 +691,7 @@ internal static class UiScan
 
         foreach (var job in nodes)
         {
-            if (!job.OnScreen || !TextRules.SameName(job.Text, "Scout"))
+            if (!job.OnScreen || (!TextRules.SameName(job.Text, "Scout") && !TextRules.SameName(job.Text, "Chief Scout")))
             {
                 continue;
             }
@@ -766,9 +786,10 @@ internal static class UiScan
     public static List<UiNode> CollectTeamReportSquadNodes(UiNode report, string clubName)
     {
         var items = new List<UiNode>();
+        var clubTitle = FindClubTitle(clubName)?.Text;
         foreach (var node in FindMenuItems())
         {
-            if (!SquadMenu.IsSubmenuSquad(node.Text, node.Bound.x, node.Bound.y, node.Bound.width, report.Bound.x, report.Bound.y, report.Bound.width, clubName))
+            if (!SquadMenu.IsSubmenuSquad(node.Text, node.Bound.x, node.Bound.y, node.Bound.width, report.Bound.x, report.Bound.y, report.Bound.width, clubName, clubTitle))
             {
                 continue;
             }

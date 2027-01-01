@@ -23,7 +23,8 @@ internal static class SquadMenu
         float reportX,
         float reportY,
         float reportWidth,
-        string? clubName)
+        string? clubName,
+        string? clubTitle = null)
     {
         if (itemY <= HeaderTabMaxY)
         {
@@ -35,18 +36,13 @@ internal static class SquadMenu
             return false;
         }
 
-        if (!TextRules.IsLikelySquadName(text, clubName) && !TextRules.IsLikelyClubName(text))
-        {
-            return false;
-        }
-
-        if (itemX + 8f < reportX)
+        if (!IsSquadChoice(text, clubName, clubTitle))
         {
             return false;
         }
 
         var reportRight = reportX + Math.Max(40f, reportWidth);
-        if (itemX + 4f < reportRight - 12f && itemX < reportX + 24f)
+        if (itemX + 4f < reportRight - 8f)
         {
             return false;
         }
@@ -57,5 +53,20 @@ internal static class SquadMenu
         }
 
         return itemWidth >= 36f;
+    }
+
+    private static bool IsSquadChoice(string? text, string? clubName, string? clubTitle)
+    {
+        if (!string.IsNullOrWhiteSpace(clubName) && TextRules.IsLikelySquadName(text, clubName))
+        {
+            return true;
+        }
+
+        if (!string.IsNullOrWhiteSpace(clubTitle) && TextRules.IsLikelySquadName(text, clubTitle))
+        {
+            return true;
+        }
+
+        return TextRules.SameName(text, clubName) || TextRules.SameName(text, clubTitle);
     }
 }
