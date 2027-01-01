@@ -42,6 +42,7 @@ internal sealed class ReportRunner
         RequestSquad,
         WaitForScouts,
         ChooseScout,
+        ConfirmReport,
         NextSquad,
         ReturnToLeague,
         WaitForLeague,
@@ -64,6 +65,7 @@ internal sealed class ReportRunner
     private int _scoutScrolls;
     private int _scoutIdleScrolls;
     private int _reportClicks;
+    private bool _hidPopupAgain;
     private bool _readingScouts;
     private string _status = "";
     private string _currentClub = "";
@@ -295,6 +297,9 @@ internal sealed class ReportRunner
                 break;
             case Step.ChooseScout:
                 ChooseScout();
+                break;
+            case Step.ConfirmReport:
+                ConfirmReport();
                 break;
             case Step.NextSquad:
                 NextSquad();
@@ -665,6 +670,12 @@ internal sealed class ReportRunner
             return;
         }
 
+        if (UiScan.ConfirmPopupOpen())
+        {
+            SetStep(Step.ConfirmReport, "Confirming the team report...");
+            return;
+        }
+
         if (UiScan.FindByText(_config.GetTeamReportLabel.Value) != null)
         {
             SetStep(Step.OpenSquadMenu, "Choosing a squad...");
@@ -839,7 +850,44 @@ internal sealed class ReportRunner
 
         _clubs[_clubIndex].Done = _squadIndex + 1;
         Plugin.Log.LogInfo($"Requested {_currentSquad} with {_chosenScout}.");
-        SetStep(Step.NextSquad, $"{_currentClub}: {_clubs[_clubIndex].Done}/{_clubs[_clubIndex].Squads.Count}");
+        _hidPopupAgain = false;
+        SetStep(Step.ConfirmReport, "Confirming the team report...");
+    }
+
+    private void ConfirmReport()
+    {
+        if (!UiScan.ConfirmPopupOpen())
+        {
+            if ((Time.unscaledTime - _stepStarted) < 1.2f)
+            {
+                return;
+            }
+
+            SetStep(Step.NextSquad, $"{_currentClub}: {_clubs[_clubIndex].Done}/{_clubs[_clubIndex].Squads.Count}");
+            return;
+        }
+
+        var hide = UiScan.FindHidePopupAgain();
+        if (hide != null && !_hidPopupAgain)
+        {
+            UiClick.LeftClick(hide);
+            _hidPopupAgain = true;
+            PauseClick();
+            return;
+        }
+
+        var yes = UiScan.FindPopupYes();
+        if (yes != null)
+        {
+            UiClick.LeftClick(yes);
+            PauseClick();
+            return;
+        }
+
+        if (TimedOut())
+        {
+            Fail("The team report confirmation did not close.");
+        }
     }
 
     private void NextSquad()

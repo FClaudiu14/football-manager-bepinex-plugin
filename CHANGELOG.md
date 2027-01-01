@@ -2,6 +2,13 @@
 
 All notable changes to FM27 League Team Reports.
 
+## 1.0.16
+
+- Recruitment Team is clicked in the center of the screen, then scrolled with the mouse wheel until no new scouts appear.
+- After a scout is chosen, the Scout Team popup is confirmed: the helper ticks Do not show this message again when that box is there, then clicks Yes.
+- Any later Yes/No popup is confirmed with Yes, then the helper continues with the other squads and clubs.
+- Club dashboard labels such as Estimated Value and Youth Coaching are not treated as scout names.
+
 ## 1.0.15
 
 - Recruitment Team is scrolled from the center of the screen with real mouse-wheel notches until no new scouts appear.

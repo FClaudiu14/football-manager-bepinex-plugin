@@ -182,9 +182,11 @@ internal static class Win32
 
         var direction = notches < 0 ? -1 : 1;
         var count = Math.Abs(notches);
-        Plugin.Log.LogInfo($"Moving the cursor to the screen center {x},{y} and scrolling {count} wheel notch(es).");
+        Plugin.Log.LogInfo($"Clicking the screen center {x},{y}, then scrolling {count} wheel notch(es).");
+        LeftClick(x, y);
+        System.Threading.Thread.Sleep(160);
         SetCursorPos(x, y);
-        System.Threading.Thread.Sleep(120);
+        System.Threading.Thread.Sleep(80);
         for (var i = 0; i < count; i++)
         {
             SendWheel(direction * 120);

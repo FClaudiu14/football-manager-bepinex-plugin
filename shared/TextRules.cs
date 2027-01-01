@@ -167,7 +167,7 @@ internal static class TextRules
         }
 
         var folded = Fold(value);
-        if (folded is "average age" or "youth recruitment" or "senior squad" or "scouting" or "recruitment team" or "club job")
+        if (folded is "average age" or "youth recruitment" or "youth coaching" or "estimated value" or "senior squad" or "scouting" or "recruitment team" or "club job")
         {
             return false;
         }
@@ -176,6 +176,9 @@ internal static class TextRules
         if (folded.Contains("report", StringComparison.Ordinal) ||
             folded.Contains("recruitment", StringComparison.Ordinal) ||
             folded.Contains("average age", StringComparison.Ordinal) ||
+            folded.Contains("estimated value", StringComparison.Ordinal) ||
+            folded.Contains("youth coaching", StringComparison.Ordinal) ||
+            folded.Contains("coaching", StringComparison.Ordinal) ||
             value.Contains("job", StringComparison.OrdinalIgnoreCase) ||
             value.Contains(':') ||
             value.StartsWith("Navigation", StringComparison.OrdinalIgnoreCase) ||

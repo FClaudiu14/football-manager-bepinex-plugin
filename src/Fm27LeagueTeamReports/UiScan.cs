@@ -709,7 +709,7 @@ internal static class UiScan
                     continue;
                 }
 
-                if (person == null || node.Bound.x > person.Bound.x)
+                if (person == null || node.Bound.x < person.Bound.x)
                 {
                     person = node;
                 }
@@ -827,6 +827,57 @@ internal static class UiScan
         }
 
         return best;
+    }
+
+    public static bool ConfirmPopupOpen()
+    {
+        var yes = false;
+        var no = false;
+        var scoutTeam = false;
+        foreach (var node in CollectTextNodes())
+        {
+            if (!node.OnScreen)
+            {
+                continue;
+            }
+
+            if (TextRules.SameName(node.Text, "Yes"))
+            {
+                yes = true;
+            }
+
+            if (TextRules.SameName(node.Text, "No"))
+            {
+                no = true;
+            }
+
+            if (TextRules.ContainsName(node.Text, "Scout Team") ||
+                TextRules.ContainsName(node.Text, "Do not show this message again") ||
+                TextRules.ContainsName(node.Text, "compile a team report"))
+            {
+                scoutTeam = true;
+            }
+        }
+
+        return scoutTeam || (yes && no);
+    }
+
+    public static UiNode? FindPopupYes()
+    {
+        return FindByText("Yes");
+    }
+
+    public static UiNode? FindHidePopupAgain()
+    {
+        foreach (var node in CollectTextNodes())
+        {
+            if (node.OnScreen && TextRules.ContainsName(node.Text, "Do not show this message again"))
+            {
+                return node;
+            }
+        }
+
+        return null;
     }
 
     public static UiNode? FindScoutPickerItem(string scoutName, UiNode? squad)
