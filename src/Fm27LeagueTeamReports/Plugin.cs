@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "1.0.6";
+    public const string PluginVersion = "1.0.7";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -97,9 +97,15 @@ public sealed class Plugin : BasePlugin
         {
             if (Hotkeys.Pressed(Settings.DumpHotkey.Value))
             {
-                var path = UiDump.Write();
-                Overlay.Sync(true, "UI dump saved: " + path, false);
-                return;
+                try
+                {
+                    var path = UiDump.Write();
+                    Plugin.Log.LogInfo("UI dump saved: " + path);
+                }
+                catch (Exception ex)
+                {
+                    LogOnce("UI dump failed: " + ex.Message);
+                }
             }
 
             if (Hotkeys.Pressed(Settings.StartHotkey.Value))

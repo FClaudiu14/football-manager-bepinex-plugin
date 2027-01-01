@@ -425,7 +425,7 @@ internal static class UiScan
             return false;
         }
 
-        var labels = OnScreenTexts();
+        var labels = AllTexts();
         var tabs = CountCompetitionTabs(labels);
         if (tabs >= 3)
         {
@@ -518,7 +518,18 @@ internal static class UiScan
 
     public static List<string> VisibleTexts()
     {
-        return OnScreenTexts();
+        return AllTexts();
+    }
+
+    public static List<string> AllTexts()
+    {
+        var texts = new List<string>();
+        foreach (var node in CollectTextNodes())
+        {
+            texts.Add(node.Text);
+        }
+
+        return texts;
     }
 
     private static int CountCompetitionTabs(List<string> labels)
@@ -565,18 +576,6 @@ internal static class UiScan
         if (bound.width <= 1f || bound.height <= 1f)
         {
             return false;
-        }
-
-        try
-        {
-            if (!element.visible)
-            {
-                return false;
-            }
-        }
-        catch (Exception)
-        {
-            // A missing visibility flag should not hide a laid-out label.
         }
 
         return bound.y > -20f && bound.x > -40f;
@@ -680,26 +679,6 @@ internal static class UiScan
     internal static List<VisualElement> ChildrenOf(VisualElement element)
     {
         var children = new List<VisualElement>();
-        try
-        {
-            foreach (var child in element.Children())
-            {
-                if (child != null)
-                {
-                    children.Add(child);
-                }
-            }
-        }
-        catch (Exception)
-        {
-            children.Clear();
-        }
-
-        if (children.Count > 0)
-        {
-            return children;
-        }
-
         var count = 0;
         try
         {

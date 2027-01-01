@@ -60,4 +60,4 @@ dotnet build src/Fm27LeagueTeamReports/Fm27LeagueTeamReports.csproj -c Release
 
 The plugin DLL is written to `src/Fm27LeagueTeamReports/bin/Release/Fm27LeagueTeamReports.dll`.
 
-Current release: 1.0.6. The button appears on any league overview, including the Premier League and other leagues, by recognising the league page tabs.
+Current release: 1.0.7. This build walks the league screen with the child lookup this FM27 build actually has, so the league page can be recognised and the button can appear.
