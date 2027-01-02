@@ -616,6 +616,24 @@ internal static class UiScan
         return false;
     }
 
+    public static bool LooksLikeLeagueMenu()
+    {
+        if (LooksLikeClubPage())
+        {
+            return false;
+        }
+
+        var competition = CompetitionName(CollectTextNodes());
+        var tabs = CountCompetitionTabs(OnScreenTextsNearTop());
+        if (!string.IsNullOrWhiteSpace(competition) && tabs >= 3)
+        {
+            LogDetection(true, competition + ", tabs " + tabs);
+            return true;
+        }
+
+        return false;
+    }
+
     public static List<string> OnScreenTexts()
     {
         var texts = new List<string>();

@@ -142,6 +142,13 @@ internal static class TextRules
             return false;
         }
 
+        if (value.IndexOf("Module", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            value.IndexOf("Clone", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            value.IndexOf('(') >= 0)
+        {
+            return false;
+        }
+
         return true;
     }
 

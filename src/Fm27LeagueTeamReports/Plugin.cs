@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "0.9.0";
+    public const string PluginVersion = "0.9.1";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -69,7 +69,7 @@ public sealed class Plugin : BasePlugin
         }
 
         _loaded = true;
-        Log.LogInfo($"{PluginName} 0.9 beta loaded. Open a league screen and click GTR, or press {Settings.StartHotkey.Value}.");
+        Log.LogInfo($"{PluginName} 0.9.1 beta loaded. Open a league screen and click GTR, or press {Settings.StartHotkey.Value}.");
     }
 
     internal static void TogglePanel()
@@ -191,7 +191,7 @@ public sealed class Plugin : BasePlugin
                 _scanCountdown = 20;
                 try
                 {
-                    _onLeague = UiScan.LooksLikeLeagueScreen();
+                    _onLeague = UiScan.LooksLikeLeagueMenu();
                 }
                 catch (Exception ex)
                 {

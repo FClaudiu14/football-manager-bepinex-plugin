@@ -4,12 +4,12 @@ This is a helper for Football Manager 27 on Windows. It asks for a team report f
 
 Without this helper, you would right-click each club, choose Get Team Report, choose each squad, choose a scout, and then move to the next club. The helper does that loop for you.
 
-**This build is 0.9 beta.**
+**This build is 0.9.1 beta.**
 
 ## Download
 
-1. Open the [0.9 beta release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v0.9-beta).
-2. Download **Fm27LeagueTeamReports-0.9-beta.zip**.
+1. Open the [0.9.1 beta release page](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases/tag/v0.9.1-beta).
+2. Download **Fm27LeagueTeamReports-0.9.1-beta.zip**.
 3. Unzip it. You should see a folder named `Fm27LeagueTeamReports`.
 
 The latest download is always on the [Releases](https://github.com/FClaudiu14/football-manager-bepinex-plugin/releases) page.

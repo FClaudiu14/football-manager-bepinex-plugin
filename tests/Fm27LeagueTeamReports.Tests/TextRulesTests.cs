@@ -38,6 +38,7 @@ public class TextRulesTests
         Assert.Null(TextRules.PreferManagedClubName("FOR", "TEL"));
         Assert.False(TextRules.IsUsableManagedClubName("FOR"));
         Assert.True(TextRules.IsUsableManagedClubName("AFC Telford"));
+        Assert.False(TextRules.IsUsableManagedClubName("ManagerAppearanceModule(Clone)"));
         Assert.False(TextRules.ClubNamesMatch("AFC Telford", "Fortaleza F.C."));
     }
 

@@ -27,12 +27,26 @@ internal static class HumanClub
             return _cached;
         }
 
-        var fromGame = TextRules.PreferManagedClubName(null, StripSquadSize(ReadFromGame()));
+        var rawGame = StripSquadSize(ReadFromGame());
+        if (!string.IsNullOrWhiteSpace(rawGame) && !TextRules.IsUsableManagedClubName(rawGame))
+        {
+            Plugin.Log.LogInfo("Ignored a game-data name that is not a club: " + rawGame);
+        }
+
+        var fromGame = TextRules.PreferManagedClubName(null, rawGame);
         if (!string.IsNullOrWhiteSpace(fromGame))
         {
-            _cached = MatchLeague(fromGame, leagueClubs) ?? fromGame;
-            Plugin.Log.LogInfo("Managed club from game data: " + _cached);
-            return _cached;
+            var matched = MatchLeague(fromGame, leagueClubs);
+            if (leagueClubs.Count > 0 && matched == null)
+            {
+                Plugin.Log.LogInfo("Ignored a game-data name that is not in this league: " + fromGame);
+            }
+            else
+            {
+                _cached = matched ?? fromGame;
+                Plugin.Log.LogInfo("Managed club from game data: " + _cached);
+                return _cached;
+            }
         }
 
         Plugin.Log.LogInfo("Managed club was not found on the match banner.");
@@ -82,6 +96,11 @@ internal static class HumanClub
                 foreach (var type in types)
                 {
                     var typeName = type.Name ?? "";
+                    if (typeName.IndexOf("Module", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        continue;
+                    }
+
                     if (typeName.IndexOf("Human", StringComparison.OrdinalIgnoreCase) < 0 &&
                         typeName.IndexOf("Manager", StringComparison.OrdinalIgnoreCase) < 0)
                     {
@@ -89,7 +108,7 @@ internal static class HumanClub
                     }
 
                     var name = ReadClubFromObject(TryStaticValue(type));
-                    if (!string.IsNullOrWhiteSpace(name))
+                    if (TextRules.IsUsableManagedClubName(name))
                     {
                         return name;
                     }
@@ -106,7 +125,7 @@ internal static class HumanClub
 
     private static string? ReadFromUi(IReadOnlyList<string> leagueClubs)
     {
-        var banner = ReadBannerClub();
+        var banner = ReadBannerClub(leagueClubs);
         if (TextRules.IsUsableManagedClubName(banner))
         {
             return MatchLeague(banner, leagueClubs) ?? banner;
@@ -143,18 +162,26 @@ internal static class HumanClub
         return null;
     }
 
-    private static string? ReadBannerClub()
+    private static string? ReadBannerClub(IReadOnlyList<string> leagueClubs)
     {
+        var besideManager = ReadClubAboveBannerManager();
+        if (TextRules.IsUsableManagedClubName(besideManager))
+        {
+            return MatchLeague(besideManager, leagueClubs) ?? besideManager;
+        }
+
         UiNode? rightClub = null;
+        UiNode? leagueClub = null;
         var clubCount = 0;
         foreach (var node in UiScan.CollectTextNodes())
         {
-            if (!node.OnScreen || !string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase))
+            if (!node.OnScreen || node.Bound.height < 16f || node.Bound.y < 90f || node.Bound.y > 220f)
             {
                 continue;
             }
 
-            if (node.Bound.height < 18f || node.Bound.y < 90f || node.Bound.y > 220f)
+            var namedClub = string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase);
+            if (!namedClub && node.Bound.x < 1000f)
             {
                 continue;
             }
@@ -165,11 +192,25 @@ internal static class HumanClub
                 continue;
             }
 
-            clubCount++;
-            if (rightClub == null || node.Bound.x > rightClub.Bound.x)
+            if (namedClub)
             {
-                rightClub = node;
+                clubCount++;
+                if (rightClub == null || node.Bound.x > rightClub.Bound.x)
+                {
+                    rightClub = node;
+                }
             }
+
+            if (node.Bound.x >= 1000f && MatchLeague(name, leagueClubs) != null &&
+                (leagueClub == null || node.Bound.x > leagueClub.Bound.x))
+            {
+                leagueClub = node;
+            }
+        }
+
+        if (leagueClub != null)
+        {
+            return StripSquadSize(leagueClub.Text);
         }
 
         if (rightClub == null)
@@ -183,6 +224,48 @@ internal static class HumanClub
         }
 
         return StripSquadSize(rightClub.Text);
+    }
+
+    private static string? ReadClubAboveBannerManager()
+    {
+        foreach (var manager in UiScan.CollectTextNodes())
+        {
+            if (!manager.OnScreen || manager.Bound.x < 1000f || manager.Bound.y < 160f || manager.Bound.y > 230f)
+            {
+                continue;
+            }
+
+            if (!manager.Text.Contains(' ') || !TextRules.IsLikelyScoutName(manager.Text))
+            {
+                continue;
+            }
+
+            foreach (var club in UiScan.CollectTextNodes())
+            {
+                if (!club.OnScreen || club.Bound.height < 16f)
+                {
+                    continue;
+                }
+
+                if (club.Bound.y + club.Bound.height < manager.Bound.y - 8f || club.Bound.y > manager.Bound.y)
+                {
+                    continue;
+                }
+
+                if (Math.Abs(club.Bound.x - manager.Bound.x) > 140f)
+                {
+                    continue;
+                }
+
+                var name = StripSquadSize(club.Text);
+                if (TextRules.IsUsableManagedClubName(name))
+                {
+                    return name;
+                }
+            }
+        }
+
+        return null;
     }
 
     private static string? ReadClubBesideManager()

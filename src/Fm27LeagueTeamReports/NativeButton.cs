@@ -313,10 +313,10 @@ internal static class NativeButton
 
             var gap = Math.Max(28, clubWidth + 6);
             buttonHeight = Math.Max(16, clubHeight);
-            buttonWidth = Math.Max(28, clubWidth);
-            _menuFontHeight = Math.Max(14, clubHeight - 5);
+            buttonWidth = Math.Max(42, clubWidth + 12);
+            _menuFontHeight = Math.Max(14, clubHeight);
             x = clubX + clubWidth + gap;
-            y = clubY + 3;
+            y = clubY;
             return true;
         }
         catch (Exception)
