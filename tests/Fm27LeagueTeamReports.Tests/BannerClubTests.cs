@@ -33,6 +33,20 @@ public class BannerClubTests
     }
 
     [Fact]
+    public void Dump28Replay_ReadsAfcTelfordFromTheOffScreenBanner()
+    {
+        var path = FindDump("fm27-team-reports-dump-28.txt");
+        var rows = DumpRows.ParseAll(File.ReadAllLines(path));
+
+        Assert.True(rows.Count > 100, "The dump should load every text row.");
+        Assert.Contains(rows, row => row.Name == "ClubName" && row.Text == "AFC Telford" && row.X < 0f && !row.OnScreen);
+        Assert.Contains(rows, row => row.Text == "Florentin Claudiu" && row.X < 0f && row.Y == 187f && !row.OnScreen);
+        Assert.Contains(rows, row => row.Name == "ClubName" && row.Text == "Ipswich" && row.X < 0f && !row.OnScreen);
+        Assert.Equal("AFC Telford", BannerClub.Read(rows));
+        Assert.Equal("AFC Telford", BannerClub.Read(rows, "Florentin Claudiu"));
+    }
+
+    [Fact]
     public void MenuFont_SizesFromCapitalHeightNotBoxHeight()
     {
         var size = MenuFont.SizeForCapitalHeight(15, fontSize => fontSize + 2);

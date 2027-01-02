@@ -42,6 +42,14 @@ internal static class NativeButton
     private static IntPtr _status;
     private static string _statusText = "";
     private static string _lastHidden = "";
+    private static int _placedX = int.MinValue;
+    private static int _placedY = int.MinValue;
+    private static int _placedWidth;
+    private static int _placedHeight;
+    private static int _placedCapitalHeight;
+    private static int _placedBackground;
+    private static bool _placedVisible;
+    private static int _missedPlace;
 
     public static void Sync(bool visible, bool running, string status)
     {
@@ -93,12 +101,38 @@ internal static class NativeButton
             var y = origin.Y + 12;
             if (!PlaceBesideClub(ref x, ref y, ref buttonWidth, ref buttonHeight))
             {
+                _missedPlace++;
+                if (_placedVisible && _missedPlace < 8)
+                {
+                    HandleClick(_placedX, _placedY, _placedWidth, _placedHeight);
+                    return;
+                }
+
                 Hide();
                 return;
             }
 
-            SetWindowPos(_button, new IntPtr(-1), x, y, buttonWidth, buttonHeight, SwpNoActivate | SwpShowWindow);
-            ShowWindow(_button, SwShowNoActivate);
+            _missedPlace = 0;
+            var moved = !_placedVisible || Math.Abs(x - _placedX) > 2 || Math.Abs(y - _placedY) > 2 || buttonWidth != _placedWidth || buttonHeight != _placedHeight;
+            var redraw = moved || _menuCapitalHeight != _placedCapitalHeight || _menuBackground != _placedBackground;
+            if (moved)
+            {
+                SetWindowPos(_button, new IntPtr(-1), x, y, buttonWidth, buttonHeight, SwpNoActivate | SwpShowWindow);
+                ShowWindow(_button, SwShowNoActivate);
+            }
+
+            if (redraw)
+            {
+                InvalidateRect(_button, IntPtr.Zero, false);
+            }
+
+            _placedX = x;
+            _placedY = y;
+            _placedWidth = buttonWidth;
+            _placedHeight = buttonHeight;
+            _placedCapitalHeight = _menuCapitalHeight;
+            _placedBackground = _menuBackground;
+            _placedVisible = true;
             HandleClick(x, y, buttonWidth, buttonHeight);
             SyncStatus(game, x, y, status, false);
 
@@ -124,6 +158,9 @@ internal static class NativeButton
         {
             ShowWindow(_button, SwHide);
         }
+
+        _placedVisible = false;
+        _missedPlace = 0;
 
         if (_status != IntPtr.Zero)
         {
@@ -286,9 +323,11 @@ internal static class NativeButton
             SetBkMode(hdc, 1);
             const int menuInk = 0x00CCC8C6;
             SetTextColor(hdc, menuInk);
-            var font = FmMenuFont.Loaded
-                ? FmMenuFont.ForCapitalHeight(_menuCapitalHeight)
-                : HeffemFonts.TopMenuForCapitalHeight(_menuCapitalHeight);
+            // Heffem remaps the top menu to Heffem Title when its font option is on.
+            // Match the letters actually drawn for CLUB, not only the stock FM Universe name.
+            var font = HeffemFonts.TitleLoaded
+                ? HeffemFonts.TopMenuForCapitalHeight(_menuCapitalHeight)
+                : FmMenuFont.ForCapitalHeight(_menuCapitalHeight);
             var oldFont = SelectObject(hdc, font);
             var textRect = rect;
             DrawText(hdc, "GTR", -1, ref textRect, 0x00000004 | 0x00000020);
@@ -318,19 +357,17 @@ internal static class NativeButton
             var gap = Math.Max(28, clubWidth + 6);
             buttonHeight = Math.Max(16, clubHeight);
             buttonWidth = Math.Max(42, clubWidth + 12);
-            _menuCapitalHeight = ReadClubCapitalHeight(club, clubX, clubY, clubWidth, clubHeight);
-            if (Win32.TryReadPixel(clubX - 4, clubY + Math.Max(1, clubHeight / 2), out var sampled))
+            if (!_placedVisible)
             {
-                _menuBackground = sampled;
+                _menuCapitalHeight = ReadClubCapitalHeight(club, clubX, clubY, clubWidth, clubHeight);
+                if (Win32.TryReadPixel(clubX - 4, clubY + Math.Max(1, clubHeight / 2), out var sampled))
+                {
+                    _menuBackground = sampled;
+                }
             }
 
             x = clubX + clubWidth + gap;
             y = clubY;
-            if (_button != IntPtr.Zero)
-            {
-                InvalidateRect(_button, IntPtr.Zero, true);
-            }
-
             return true;
         }
         catch (Exception)

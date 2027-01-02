@@ -20,5 +20,6 @@
   <ItemGroup>
     <None Include="fixtures\fm27-team-reports-dump-26.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="fixtures\fm27-team-reports-dump-27.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="fixtures\fm27-team-reports-dump-28.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

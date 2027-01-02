@@ -32,7 +32,7 @@ internal static class FmMenuFont
             var bytes = FindUniverseFont();
             if (bytes == null || bytes.Length < 12)
             {
-                Plugin.Log.LogWarning("FM Universe was not found in the Football Manager font files. GTR cannot match the top menu font.");
+                Plugin.Log.LogWarning("FM Universe was not found in the Football Manager font files.");
                 return;
             }
 
@@ -51,7 +51,7 @@ internal static class FmMenuFont
                 return;
             }
 
-            Plugin.Log.LogInfo("GTR top menu font: " + _face + ".");
+            Plugin.Log.LogInfo("Loaded FM Universe: " + _face + ".");
         }
         catch (Exception ex)
         {

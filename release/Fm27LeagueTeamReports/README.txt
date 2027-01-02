@@ -1,5 +1,5 @@
 FM27 League Team Reports
-This build is 0.9.3 beta.
+This build is 0.9.4 beta.
 
 This helper is for Football Manager 27 on Windows. It asks for a team report for every squad of every club in the league you have open.
 

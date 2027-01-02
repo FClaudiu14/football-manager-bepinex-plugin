@@ -22,6 +22,7 @@ internal static class BannerClub
             }
         }
 
+        string? offScreen = null;
         foreach (var manager in rows)
         {
             if (!IsBannerManager(manager))
@@ -35,18 +36,25 @@ internal static class BannerClub
             }
 
             var club = ClubNameAbove(rows, manager);
-            if (TextRules.IsUsableManagedClubName(club) && !IsNextOpponent(rows, club))
+            if (!TextRules.IsUsableManagedClubName(club) || IsNextOpponent(rows, club))
+            {
+                continue;
+            }
+
+            if (manager.OnScreen)
             {
                 return club;
             }
+
+            offScreen ??= club;
         }
 
-        return ClubOppositeOpponent(rows);
+        return offScreen ?? ClubOppositeOpponent(rows);
     }
 
     public static bool IsBannerManager(ScreenTextRow row)
     {
-        if (!row.OnScreen || row.Y < 160f || row.Y > 230f)
+        if (!IsBannerSlot(row) || row.Y < 160f || row.Y > 230f)
         {
             return false;
         }
@@ -54,11 +62,19 @@ internal static class BannerClub
         return TextRules.IsLikelyBannerManagerName(row.Text);
     }
 
+    private static bool IsBannerSlot(ScreenTextRow row)
+    {
+        // The match banner can sit off to the left of the visible page, with a
+        // negative X, and still name the two clubs and managers.
+        return row.Height > 1f && row.Width > 1f && row.Y > -20f;
+    }
+
     private static string? ClubBesideManager(IReadOnlyList<ScreenTextRow> rows, string managerName)
     {
+        string? offScreen = null;
         foreach (var manager in rows)
         {
-            if (!manager.OnScreen || !TextRules.SameName(manager.Text, managerName))
+            if (!IsBannerSlot(manager) || !TextRules.SameName(manager.Text, managerName))
             {
                 continue;
             }
@@ -69,20 +85,27 @@ internal static class BannerClub
             }
 
             var club = ClubNameAbove(rows, manager);
-            if (TextRules.IsUsableManagedClubName(club))
+            if (!TextRules.IsUsableManagedClubName(club))
+            {
+                continue;
+            }
+
+            if (manager.OnScreen)
             {
                 return club;
             }
+
+            offScreen ??= club;
         }
 
-        return null;
+        return offScreen;
     }
 
     private static string? ClubNameAbove(IReadOnlyList<ScreenTextRow> rows, ScreenTextRow manager)
     {
         foreach (var club in rows)
         {
-            if (!club.OnScreen || club.Height < 16f)
+            if (!IsBannerSlot(club) || club.Height < 16f)
             {
                 continue;
             }
@@ -118,7 +141,6 @@ internal static class BannerClub
     {
         var opponent = NextOpponent(rows);
         string? found = null;
-        var count = 0;
         foreach (var manager in rows)
         {
             if (!IsBannerManager(manager))
@@ -138,11 +160,15 @@ internal static class BannerClub
                 continue;
             }
 
-            count++;
+            if (found != null && !TextRules.SameName(found, club) && !TextRules.ClubNamesMatch(found, club))
+            {
+                return null;
+            }
+
             found = club;
         }
 
-        return count == 1 ? found : null;
+        return found;
     }
 
     private static bool IsNextOpponent(IReadOnlyList<ScreenTextRow> rows, string? club)

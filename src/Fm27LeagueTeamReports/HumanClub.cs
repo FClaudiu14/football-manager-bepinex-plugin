@@ -202,14 +202,14 @@ internal static class HumanClub
 
         foreach (var node in UiScan.CollectTextNodes())
         {
-            if (!node.OnScreen || !string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase) || node.Bound.height < 18f)
+            if (!IsBannerClub(node) || !string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase) || node.Bound.height < 18f)
             {
                 continue;
             }
 
             foreach (var other in UiScan.CollectTextNodes())
             {
-                if (!other.OnScreen || !TextRules.SameName(other.Text, manager))
+                if (!IsBannerClub(other) || !TextRules.SameName(other.Text, manager))
                 {
                     continue;
                 }
@@ -240,7 +240,7 @@ internal static class HumanClub
         var human = ReadHumanManagerName();
         foreach (var node in UiScan.CollectTextNodes())
         {
-            if (!node.OnScreen || !string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase) || node.Bound.height < 18f)
+            if (!IsBannerClub(node) || !string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase) || node.Bound.height < 18f)
             {
                 continue;
             }
@@ -252,7 +252,7 @@ internal static class HumanClub
 
             foreach (var other in UiScan.CollectTextNodes())
             {
-                if (!other.OnScreen || other.Bound.y < node.Bound.y || other.Bound.y > node.Bound.y + 56f)
+                if (!IsBannerClub(other) || other.Bound.y < node.Bound.y || other.Bound.y > node.Bound.y + 56f)
                 {
                     continue;
                 }
@@ -291,7 +291,7 @@ internal static class HumanClub
         var others = 0;
         foreach (var node in UiScan.CollectTextNodes())
         {
-            if (!node.OnScreen || !string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase) || node.Bound.height < 18f || node.Bound.y > 220f)
+            if (!IsBannerClub(node) || !string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase) || node.Bound.height < 18f || node.Bound.y > 220f)
             {
                 continue;
             }
@@ -472,6 +472,11 @@ internal static class HumanClub
 
         var member = ReadMember(value, names);
         return member as string ?? member?.ToString();
+    }
+
+    private static bool IsBannerClub(UiNode node)
+    {
+        return node.Bound.width > 1f && node.Bound.height > 1f && node.Bound.y > -20f;
     }
 
     private static string? ReadNextOpponent()

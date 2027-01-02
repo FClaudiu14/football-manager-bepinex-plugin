@@ -9,6 +9,7 @@ internal static class HeffemFonts
 {
     private const uint FrPrivate = 0x10;
     private static bool _loaded;
+    private static bool _titleLoaded;
     private static IntPtr _text;
     private static IntPtr _title;
     private static IntPtr _numbers;
@@ -19,6 +20,15 @@ internal static class HeffemFonts
     public static IntPtr List => Ensure(ref _list, 20, 500, "Heffem Text");
     public static IntPtr Button => Ensure(ref _button, 18, 700, "Heffem Text");
     public static IntPtr TopMenu => TopMenuForCapitalHeight(15);
+
+    public static bool TitleLoaded
+    {
+        get
+        {
+            Load();
+            return _titleLoaded;
+        }
+    }
 
     public static IntPtr TopMenuForCapitalHeight(int capitalHeight)
     {
@@ -194,6 +204,12 @@ internal static class HeffemFonts
         if (AddFontResourceEx(path, FrPrivate, IntPtr.Zero) == 0)
         {
             Plugin.Log.LogWarning("Could not load font " + Path.GetFileName(path));
+            return;
+        }
+
+        if (path.EndsWith("heffem-title.ttf", StringComparison.OrdinalIgnoreCase))
+        {
+            _titleLoaded = true;
         }
     }
 
