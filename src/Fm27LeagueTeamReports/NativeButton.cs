@@ -37,6 +37,7 @@ internal static class NativeButton
     private static bool _loggedFailure;
     private static bool _running;
     private static int _menuCapitalHeight = 15;
+    private static int _menuBackground = 0x001A1716;
     private static bool _classRegistered;
     private static IntPtr _status;
     private static string _statusText = "";
@@ -278,14 +279,17 @@ internal static class NativeButton
         try
         {
             GetClientRect(hwnd, out var rect);
-            var background = CreateSolidBrush(ColorKey);
+            var background = CreateSolidBrush(_menuBackground);
             FillRect(hdc, ref rect, background);
             DeleteObject(background);
 
             SetBkMode(hdc, 1);
             const int menuInk = 0x00CCC8C6;
             SetTextColor(hdc, menuInk);
-            var oldFont = SelectObject(hdc, HeffemFonts.TopMenuForCapitalHeight(_menuCapitalHeight));
+            var font = FmMenuFont.Loaded
+                ? FmMenuFont.ForCapitalHeight(_menuCapitalHeight)
+                : HeffemFonts.TopMenuForCapitalHeight(_menuCapitalHeight);
+            var oldFont = SelectObject(hdc, font);
             var textRect = rect;
             DrawText(hdc, "GTR", -1, ref textRect, 0x00000004 | 0x00000020);
             SelectObject(hdc, oldFont);
@@ -315,6 +319,11 @@ internal static class NativeButton
             buttonHeight = Math.Max(16, clubHeight);
             buttonWidth = Math.Max(42, clubWidth + 12);
             _menuCapitalHeight = ReadClubCapitalHeight(club, clubX, clubY, clubWidth, clubHeight);
+            if (Win32.TryReadPixel(clubX - 4, clubY + Math.Max(1, clubHeight / 2), out var sampled))
+            {
+                _menuBackground = sampled;
+            }
+
             x = clubX + clubWidth + gap;
             y = clubY;
             if (_button != IntPtr.Zero)

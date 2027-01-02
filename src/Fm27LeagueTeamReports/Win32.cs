@@ -256,11 +256,27 @@ internal static class Win32
                 background = GetPixel(memory, width - 1, height - 1);
             }
 
+            var strongest = 0;
+            for (var y = 0; y < height; y++)
+            {
+                for (var x = 0; x < width; x++)
+                {
+                    var pixel = GetPixel(memory, x, y);
+                    if (pixel < 0)
+                    {
+                        continue;
+                    }
+
+                    var contrast = MenuInk.Contrast(pixel, background);
+                    if (contrast > strongest)
+                    {
+                        strongest = contrast;
+                    }
+                }
+            }
+
             var first = -1;
             var last = -1;
-            var bgR = background & 0xFF;
-            var bgG = (background >> 8) & 0xFF;
-            var bgB = (background >> 16) & 0xFF;
             for (var y = 0; y < height; y++)
             {
                 var ink = false;
@@ -272,10 +288,7 @@ internal static class Win32
                         continue;
                     }
 
-                    var r = pixel & 0xFF;
-                    var g = (pixel >> 8) & 0xFF;
-                    var b = (pixel >> 16) & 0xFF;
-                    if (Math.Abs(r - bgR) + Math.Abs(g - bgG) + Math.Abs(b - bgB) > 40)
+                    if (MenuInk.IsSolid(MenuInk.Contrast(pixel, background), strongest))
                     {
                         ink = true;
                         break;
@@ -324,6 +337,32 @@ internal static class Win32
                 DeleteDC(memory);
             }
 
+            ReleaseDC(IntPtr.Zero, hdc);
+        }
+    }
+
+    public static bool TryReadPixel(int screenX, int screenY, out int color)
+    {
+        color = 0;
+        var hdc = GetDC(IntPtr.Zero);
+        if (hdc == IntPtr.Zero)
+        {
+            return false;
+        }
+
+        try
+        {
+            var pixel = GetPixel(hdc, screenX, screenY);
+            if (pixel < 0)
+            {
+                return false;
+            }
+
+            color = pixel;
+            return true;
+        }
+        finally
+        {
             ReleaseDC(IntPtr.Zero, hdc);
         }
     }

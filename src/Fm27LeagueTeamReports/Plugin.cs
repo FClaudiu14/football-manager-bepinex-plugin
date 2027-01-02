@@ -13,7 +13,7 @@ public sealed class Plugin : BasePlugin
 {
     public const string PluginGuid = "fm27.league.teamreports";
     public const string PluginName = "FM27 League Team Reports";
-    public const string PluginVersion = "0.9.2";
+    public const string PluginVersion = "0.9.3";
 
     internal static new ManualLogSource Log { get; private set; } = null!;
     internal static PluginConfig Settings { get; private set; } = null!;
@@ -33,6 +33,7 @@ public sealed class Plugin : BasePlugin
         Settings = PluginConfig.Bind(Config);
         Runner = new ReportRunner(Settings);
         HeffemFonts.Load();
+        FmMenuFont.Load();
 
         if (!Settings.Enabled.Value)
         {
@@ -69,7 +70,7 @@ public sealed class Plugin : BasePlugin
         }
 
         _loaded = true;
-        Log.LogInfo($"{PluginName} 0.9.2 beta loaded. Open a league screen and click GTR, or press {Settings.StartHotkey.Value}.");
+        Log.LogInfo($"{PluginName} 0.9.3 beta loaded. Open a league screen and click GTR, or press {Settings.StartHotkey.Value}.");
     }
 
     internal static void TogglePanel()

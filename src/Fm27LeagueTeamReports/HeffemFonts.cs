@@ -41,7 +41,7 @@ internal static class HeffemFonts
         }
 
         _topMenuHeight = size;
-        _topMenu = CreateFont(-size, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 3, 0, Face("Heffem Title"));
+        _topMenu = CreateFont(-size, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 4, 0, Face("Heffem Title"));
         return _topMenu;
     }
 
@@ -77,7 +77,7 @@ internal static class HeffemFonts
             }
 
             oldBitmap = SelectObject(memory, bitmap);
-            font = CreateFont(-size, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 3, 0, Face("Heffem Title"));
+            font = CreateFont(-size, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 4, 0, Face("Heffem Title"));
             oldFont = SelectObject(memory, font);
             var background = CreateSolidBrush(0x00201810);
             var rect = new Rect { Left = 0, Top = 0, Right = width, Bottom = height };
@@ -86,7 +86,7 @@ internal static class HeffemFonts
             SetBkMode(memory, 1);
             SetTextColor(memory, 0x00CCC8C6);
             DrawText(memory, "GTR", -1, ref rect, 0x00000004 | 0x00000020);
-            return MeasureInkHeight(memory, width, height, 0x00201810);
+            return FmMenuFont.MeasureSolidInkHeight(memory, width, height, 0x00201810);
         }
         catch (Exception)
         {
@@ -121,50 +121,6 @@ internal static class HeffemFonts
 
             ReleaseDC(IntPtr.Zero, hdc);
         }
-    }
-
-    private static int MeasureInkHeight(IntPtr hdc, int width, int height, int background)
-    {
-        var first = -1;
-        var last = -1;
-        var bgR = background & 0xFF;
-        var bgG = (background >> 8) & 0xFF;
-        var bgB = (background >> 16) & 0xFF;
-        for (var y = 0; y < height; y++)
-        {
-            var ink = false;
-            for (var x = 0; x < width; x++)
-            {
-                var pixel = GetPixel(hdc, x, y);
-                if (pixel < 0)
-                {
-                    continue;
-                }
-
-                var r = pixel & 0xFF;
-                var g = (pixel >> 8) & 0xFF;
-                var b = (pixel >> 16) & 0xFF;
-                if (Math.Abs(r - bgR) + Math.Abs(g - bgG) + Math.Abs(b - bgB) > 40)
-                {
-                    ink = true;
-                    break;
-                }
-            }
-
-            if (!ink)
-            {
-                continue;
-            }
-
-            if (first < 0)
-            {
-                first = y;
-            }
-
-            last = y;
-        }
-
-        return first < 0 ? 0 : last - first + 1;
     }
 
     public static IntPtr Heading => EnsureHeading();
@@ -276,9 +232,6 @@ internal static class HeffemFonts
 
     [DllImport("gdi32.dll")]
     private static extern uint SetTextColor(IntPtr hdc, int color);
-
-    [DllImport("gdi32.dll")]
-    private static extern int GetPixel(IntPtr hdc, int x, int y);
 
     [DllImport("user32.dll")]
     private static extern int FillRect(IntPtr hDC, ref Rect lprc, IntPtr hbr);

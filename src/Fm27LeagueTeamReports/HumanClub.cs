@@ -165,78 +165,13 @@ internal static class HumanClub
 
     private static string? ReadBannerClub(IReadOnlyList<string> leagueClubs)
     {
-        var besideManager = BannerClub.Read(CollectBannerRows());
+        var besideManager = BannerClub.Read(CollectBannerRows(), ReadHumanManagerName());
         if (TextRules.IsUsableManagedClubName(besideManager))
         {
             return MatchLeague(besideManager, leagueClubs) ?? besideManager;
         }
 
-        UiNode? rightClub = null;
-        UiNode? bannerClub = null;
-        UiNode? leagueClub = null;
-        var clubCount = 0;
-        foreach (var node in UiScan.CollectTextNodes())
-        {
-            if (!node.OnScreen || node.Bound.height < 16f || node.Bound.y < 90f || node.Bound.y > 220f)
-            {
-                continue;
-            }
-
-            var namedClub = string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase);
-            if (!namedClub && node.Bound.x < 1000f)
-            {
-                continue;
-            }
-
-            var name = StripSquadSize(node.Text);
-            if (!TextRules.IsUsableManagedClubName(name))
-            {
-                continue;
-            }
-
-            if (namedClub)
-            {
-                clubCount++;
-                if (rightClub == null || node.Bound.x > rightClub.Bound.x)
-                {
-                    rightClub = node;
-                }
-
-                if (node.Bound.x >= 1000f && (bannerClub == null || node.Bound.x > bannerClub.Bound.x))
-                {
-                    bannerClub = node;
-                }
-            }
-
-            if (node.Bound.x >= 1000f && MatchLeague(name, leagueClubs) != null &&
-                (leagueClub == null || node.Bound.x > leagueClub.Bound.x))
-            {
-                leagueClub = node;
-            }
-        }
-
-        if (bannerClub != null)
-        {
-            var bannerName = StripSquadSize(bannerClub.Text);
-            return MatchLeague(bannerName, leagueClubs) ?? bannerName;
-        }
-
-        if (leagueClub != null)
-        {
-            return StripSquadSize(leagueClub.Text);
-        }
-
-        if (rightClub == null)
-        {
-            return null;
-        }
-
-        if (clubCount == 1 && rightClub.Bound.x < 1000f && ReadClubBesideManager() == null)
-        {
-            return null;
-        }
-
-        return StripSquadSize(rightClub.Text);
+        return ReadClubBesideManager();
     }
 
     private static List<ScreenTextRow> CollectBannerRows()
@@ -302,6 +237,7 @@ internal static class HumanClub
 
     private static string? ReadManagerNameFromBanner()
     {
+        var human = ReadHumanManagerName();
         foreach (var node in UiScan.CollectTextNodes())
         {
             if (!node.OnScreen || !string.Equals(node.Name, "ClubName", StringComparison.OrdinalIgnoreCase) || node.Bound.height < 18f)
@@ -309,7 +245,7 @@ internal static class HumanClub
                 continue;
             }
 
-            if (node.Bound.y < 90f || node.Bound.y > 220f || node.Bound.x < 1000f)
+            if (node.Bound.y < 90f || node.Bound.y > 220f)
             {
                 continue;
             }
@@ -326,10 +262,17 @@ internal static class HumanClub
                     continue;
                 }
 
-                if (TextRules.IsLikelyBannerManagerName(other.Text))
+                if (!TextRules.IsLikelyBannerManagerName(other.Text))
                 {
-                    return other.Text;
+                    continue;
                 }
+
+                if (!string.IsNullOrWhiteSpace(human) && !TextRules.SameName(other.Text, human))
+                {
+                    continue;
+                }
+
+                return other.Text;
             }
         }
 
