@@ -606,7 +606,7 @@ internal static class UiScan
         var competition = CompetitionName(CollectTextNodes());
         var tabs = CountCompetitionTabs(OnScreenTextsNearTop());
         var clubs = CollectLeagueClubs();
-        if (!string.IsNullOrWhiteSpace(competition) && tabs >= 3 && clubs.Count >= 2)
+        if (TextRules.IsLeagueMenuPage(competition, tabs) && clubs.Count >= 2)
         {
             LogDetection(true, competition + ", tabs " + tabs + ", clubs " + clubs.Count);
             return true;
@@ -625,12 +625,13 @@ internal static class UiScan
 
         var competition = CompetitionName(CollectTextNodes());
         var tabs = CountCompetitionTabs(OnScreenTextsNearTop());
-        if (!string.IsNullOrWhiteSpace(competition) && tabs >= 3)
+        if (TextRules.IsLeagueMenuPage(competition, tabs))
         {
             LogDetection(true, competition + ", tabs " + tabs);
             return true;
         }
 
+        LogDetection(false, $"competition={competition ?? "none"} tabs={tabs}");
         return false;
     }
 

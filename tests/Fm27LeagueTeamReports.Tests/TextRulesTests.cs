@@ -39,7 +39,21 @@ public class TextRulesTests
         Assert.False(TextRules.IsUsableManagedClubName("FOR"));
         Assert.True(TextRules.IsUsableManagedClubName("AFC Telford"));
         Assert.False(TextRules.IsUsableManagedClubName("ManagerAppearanceModule(Clone)"));
+        Assert.True(TextRules.LooksLikeGameObjectName("ManagerAppearanceModule(Clone)"));
+        Assert.False(TextRules.LooksLikeGameObjectName("AFC Telford"));
         Assert.False(TextRules.ClubNamesMatch("AFC Telford", "Fortaleza F.C."));
+        Assert.True(TextRules.ClubNamesMatch("AFC Telford", "AFC Telford"));
+        Assert.False(TextRules.ClubNamesMatch("Spurs", "AFC Telford"));
+    }
+
+    [Fact]
+    public void LeagueMenu_ShowsWhenNameAndTabsArePresent()
+    {
+        Assert.True(TextRules.IsLeagueMenuPage("Premier Division", 8));
+        Assert.True(TextRules.IsLeagueMenuPage("Premier League", 8));
+        Assert.False(TextRules.IsLeagueMenuPage("Premier Division", 0));
+        Assert.False(TextRules.IsLeagueMenuPage(null, 8));
+        Assert.False(TextRules.IsLeagueMenuPage("", 8));
     }
 
     [Fact]

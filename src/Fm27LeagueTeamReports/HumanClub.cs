@@ -18,6 +18,7 @@ internal static class HumanClub
         }
 
         _cached = null;
+        _searchedGame = false;
 
         var fromUi = ReadFromUi(leagueClubs);
         if (TextRules.IsUsableManagedClubName(fromUi))
@@ -55,7 +56,7 @@ internal static class HumanClub
 
     public static void Remember(string clubName)
     {
-        if (TextRules.IsUsableManagedClubName(clubName) && clubName.IndexOf("Module", StringComparison.OrdinalIgnoreCase) < 0)
+        if (TextRules.IsUsableManagedClubName(clubName))
         {
             _cached = clubName;
         }
@@ -171,6 +172,7 @@ internal static class HumanClub
         }
 
         UiNode? rightClub = null;
+        UiNode? bannerClub = null;
         UiNode? leagueClub = null;
         var clubCount = 0;
         foreach (var node in UiScan.CollectTextNodes())
@@ -199,6 +201,11 @@ internal static class HumanClub
                 {
                     rightClub = node;
                 }
+
+                if (node.Bound.x >= 1000f && (bannerClub == null || node.Bound.x > bannerClub.Bound.x))
+                {
+                    bannerClub = node;
+                }
             }
 
             if (node.Bound.x >= 1000f && MatchLeague(name, leagueClubs) != null &&
@@ -206,6 +213,12 @@ internal static class HumanClub
             {
                 leagueClub = node;
             }
+        }
+
+        if (bannerClub != null)
+        {
+            var bannerName = StripSquadSize(bannerClub.Text);
+            return MatchLeague(bannerName, leagueClubs) ?? bannerName;
         }
 
         if (leagueClub != null)
@@ -240,6 +253,8 @@ internal static class HumanClub
                 continue;
             }
 
+            string? named = null;
+            string? fallback = null;
             foreach (var club in UiScan.CollectTextNodes())
             {
                 if (!club.OnScreen || club.Bound.height < 16f)
@@ -258,10 +273,31 @@ internal static class HumanClub
                 }
 
                 var name = StripSquadSize(club.Text);
-                if (TextRules.IsUsableManagedClubName(name))
+                if (!TextRules.IsUsableManagedClubName(name) || TextRules.SameName(name, manager.Text))
                 {
-                    return name;
+                    continue;
                 }
+
+                if (string.Equals(club.Name, "ClubName", StringComparison.OrdinalIgnoreCase))
+                {
+                    named = name;
+                    break;
+                }
+
+                if (club.Bound.x >= 1000f && fallback == null)
+                {
+                    fallback = name;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(named))
+            {
+                return named;
+            }
+
+            if (!string.IsNullOrWhiteSpace(fallback))
+            {
+                return fallback;
             }
         }
 

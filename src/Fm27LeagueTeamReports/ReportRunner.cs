@@ -642,7 +642,7 @@ internal sealed class ReportRunner
 
     private void LeaveStaff()
     {
-        if (UiScan.LooksLikeLeagueScreen())
+        if (OnLeaguePage())
         {
             FinishScoutRead(_scouts.Count == 0 ? "No scouts were found." : "Pick a scout, then press Start.");
             return;
@@ -670,7 +670,7 @@ internal sealed class ReportRunner
 
     private void OpenClubLeague()
     {
-        if (UiScan.LooksLikeLeagueScreen())
+        if (OnLeaguePage())
         {
             FinishScoutRead(_scouts.Count == 0 ? "No scouts were found." : "Pick a scout, then press Start.");
             return;
@@ -705,7 +705,7 @@ internal sealed class ReportRunner
 
     private void WaitForLeagueAfterStaff()
     {
-        if (UiScan.LooksLikeLeagueScreen())
+        if (OnLeaguePage())
         {
             FinishScoutRead(_scouts.Count == 0 ? "No scouts were found." : "Pick a scout, then press Start.");
             return;
@@ -763,7 +763,7 @@ internal sealed class ReportRunner
             }
         }
 
-        if (!UiScan.LooksLikeLeagueScreen() && !TimedOut())
+        if (!OnLeaguePage() && !TimedOut())
         {
             return;
         }
@@ -802,7 +802,7 @@ internal sealed class ReportRunner
 
     private void WaitForClub()
     {
-        if (!UiScan.LooksLikeLeagueScreen() &&
+        if (!OnLeaguePage() &&
             (UiScan.LooksLikeClubPage() || UiScan.FindClubTitle(_currentClub) != null))
         {
             SetStep(Step.OpenClubMenu, $"Opened {_currentClub}.");
@@ -1191,7 +1191,12 @@ internal sealed class ReportRunner
 
     private bool LeagueReady()
     {
-        return UiScan.LooksLikeLeagueScreen() && !MenuStillOpen();
+        return OnLeaguePage() && !MenuStillOpen();
+    }
+
+    private static bool OnLeaguePage()
+    {
+        return UiScan.LooksLikeLeagueScreen() || UiScan.LooksLikeLeagueMenu() || UiScan.StageTableReady();
     }
 
     private bool MenuStillOpen()

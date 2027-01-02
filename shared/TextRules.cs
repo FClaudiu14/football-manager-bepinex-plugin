@@ -142,14 +142,31 @@ internal static class TextRules
             return false;
         }
 
-        if (value.IndexOf("Module", StringComparison.OrdinalIgnoreCase) >= 0 ||
-            value.IndexOf("Clone", StringComparison.OrdinalIgnoreCase) >= 0 ||
-            value.IndexOf('(') >= 0)
+        if (LooksLikeGameObjectName(value))
         {
             return false;
         }
 
         return true;
+    }
+
+    public static bool LooksLikeGameObjectName(string? text)
+    {
+        var value = Normalize(text);
+        if (value.Length == 0)
+        {
+            return false;
+        }
+
+        return value.IndexOf("Module", StringComparison.OrdinalIgnoreCase) >= 0 ||
+               value.IndexOf("Clone", StringComparison.OrdinalIgnoreCase) >= 0 ||
+               value.IndexOf("GameObject", StringComparison.OrdinalIgnoreCase) >= 0 ||
+               value.IndexOf('(') >= 0;
+    }
+
+    public static bool IsLeagueMenuPage(string? competition, int tabs)
+    {
+        return !string.IsNullOrWhiteSpace(competition) && tabs >= 3;
     }
 
     public static string? PreferManagedClubName(string? bannerClub, string? otherClub)

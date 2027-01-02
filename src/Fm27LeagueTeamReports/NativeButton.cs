@@ -287,7 +287,7 @@ internal static class NativeButton
             SetTextColor(hdc, menuInk);
             var oldFont = SelectObject(hdc, HeffemFonts.TopMenuFor(_menuFontHeight));
             var textRect = rect;
-            DrawText(hdc, "GTR", -1, ref textRect, 0x00000000 | 0x00000004 | 0x00000020);
+            DrawText(hdc, "GTR", -1, ref textRect, 0x00000004 | 0x00000020);
             SelectObject(hdc, oldFont);
         }
         finally
@@ -317,6 +317,11 @@ internal static class NativeButton
             _menuFontHeight = Math.Max(14, clubHeight);
             x = clubX + clubWidth + gap;
             y = clubY;
+            if (_button != IntPtr.Zero)
+            {
+                InvalidateRect(_button, IntPtr.Zero, true);
+            }
+
             return true;
         }
         catch (Exception)

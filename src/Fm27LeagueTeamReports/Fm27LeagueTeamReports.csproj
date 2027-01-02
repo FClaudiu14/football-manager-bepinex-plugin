@@ -7,8 +7,8 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>Fm27LeagueTeamReports</RootNamespace>
     <AssemblyName>Fm27LeagueTeamReports</AssemblyName>
-    <Version>0.9.1</Version>
-    <InformationalVersion>0.9.1</InformationalVersion>
+    <Version>0.9.2</Version>
+    <InformationalVersion>0.9.2</InformationalVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <DebugType>portable</DebugType>
