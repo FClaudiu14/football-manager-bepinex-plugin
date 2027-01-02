@@ -216,6 +216,25 @@ internal static class TextRules
         return value.Any(char.IsLetter);
     }
 
+    public static bool IsLikelyBannerManagerName(string? text)
+    {
+        var value = Normalize(text);
+        if (!value.Contains(' ') || value.Any(char.IsDigit))
+        {
+            return false;
+        }
+
+        var folded = Fold(value);
+        if (folded.Contains(" in ", StringComparison.Ordinal) ||
+            folded.Contains("premier league", StringComparison.Ordinal) ||
+            folded.Contains("league", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        return IsLikelyScoutName(value);
+    }
+
     public static bool IsLikelyScoutName(string? text)
     {
         var value = Normalize(text);

@@ -16,4 +16,8 @@
   <ItemGroup>
     <Compile Include="..\..\shared\**\*.cs" Link="Shared\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Include="fixtures\fm27-team-reports-dump-26.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

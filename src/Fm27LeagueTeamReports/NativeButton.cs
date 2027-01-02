@@ -36,7 +36,7 @@ internal static class NativeButton
     private static bool _logged;
     private static bool _loggedFailure;
     private static bool _running;
-    private static int _menuFontHeight = 20;
+    private static int _menuCapitalHeight = 15;
     private static bool _classRegistered;
     private static IntPtr _status;
     private static string _statusText = "";
@@ -285,7 +285,7 @@ internal static class NativeButton
             SetBkMode(hdc, 1);
             const int menuInk = 0x00CCC8C6;
             SetTextColor(hdc, menuInk);
-            var oldFont = SelectObject(hdc, HeffemFonts.TopMenuFor(_menuFontHeight));
+            var oldFont = SelectObject(hdc, HeffemFonts.TopMenuForCapitalHeight(_menuCapitalHeight));
             var textRect = rect;
             DrawText(hdc, "GTR", -1, ref textRect, 0x00000004 | 0x00000020);
             SelectObject(hdc, oldFont);
@@ -314,7 +314,7 @@ internal static class NativeButton
             var gap = Math.Max(28, clubWidth + 6);
             buttonHeight = Math.Max(16, clubHeight);
             buttonWidth = Math.Max(42, clubWidth + 12);
-            _menuFontHeight = Math.Max(14, clubHeight);
+            _menuCapitalHeight = ReadClubCapitalHeight(club, clubX, clubY, clubWidth, clubHeight);
             x = clubX + clubWidth + gap;
             y = clubY;
             if (_button != IntPtr.Zero)
@@ -328,6 +328,51 @@ internal static class NativeButton
         {
             return false;
         }
+    }
+
+    private static int ReadClubCapitalHeight(UiNode club, int clubX, int clubY, int clubWidth, int clubHeight)
+    {
+        if (Win32.TryMeasureCapitalHeight(clubX, clubY, clubWidth, clubHeight, out var measured) &&
+            measured >= 8 && measured <= clubHeight)
+        {
+            return measured;
+        }
+
+        var fontSize = ReadClubFontSize(club);
+        if (fontSize >= 8)
+        {
+            var gdiCapitals = HeffemFonts.MeasureCapitalHeight(fontSize);
+            if (gdiCapitals >= 8 && gdiCapitals <= fontSize)
+            {
+                return gdiCapitals;
+            }
+        }
+
+        return Math.Max(8, _menuCapitalHeight);
+    }
+
+    private static int ReadClubFontSize(UiNode club)
+    {
+        try
+        {
+            var text = UiScan.TryCastElement<UnityEngine.UIElements.TextElement>(club.Element);
+            if (text == null)
+            {
+                return 0;
+            }
+
+            var size = text.resolvedStyle.fontSize;
+            if (size >= 8f && size < club.Bound.height + 8f)
+            {
+                return (int)Math.Round(size);
+            }
+        }
+        catch (Exception)
+        {
+            // The capital height from the screen is the preferred size.
+        }
+
+        return 0;
     }
 
     private static void HandleClick(int x, int y, int width, int height)

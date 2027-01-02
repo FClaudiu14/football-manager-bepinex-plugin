@@ -212,4 +212,146 @@ internal static class Win32
     {
         return (GetAsyncKeyState(virtualKey) & 0x8000) != 0;
     }
+
+    public static bool TryMeasureCapitalHeight(int screenX, int screenY, int width, int height, out int capitalHeight)
+    {
+        capitalHeight = 0;
+        if (width < 4 || height < 4 || width > 200 || height > 80)
+        {
+            return false;
+        }
+
+        var hdc = GetDC(IntPtr.Zero);
+        if (hdc == IntPtr.Zero)
+        {
+            return false;
+        }
+
+        var memory = IntPtr.Zero;
+        var bitmap = IntPtr.Zero;
+        var oldBitmap = IntPtr.Zero;
+        try
+        {
+            memory = CreateCompatibleDC(hdc);
+            if (memory == IntPtr.Zero)
+            {
+                return false;
+            }
+
+            bitmap = CreateCompatibleBitmap(hdc, width, height);
+            if (bitmap == IntPtr.Zero)
+            {
+                return false;
+            }
+
+            oldBitmap = SelectObject(memory, bitmap);
+            if (!BitBlt(memory, 0, 0, width, height, hdc, screenX, screenY, 0x00CC0020))
+            {
+                return false;
+            }
+
+            var background = GetPixel(memory, 0, 0);
+            if (background < 0)
+            {
+                background = GetPixel(memory, width - 1, height - 1);
+            }
+
+            var first = -1;
+            var last = -1;
+            var bgR = background & 0xFF;
+            var bgG = (background >> 8) & 0xFF;
+            var bgB = (background >> 16) & 0xFF;
+            for (var y = 0; y < height; y++)
+            {
+                var ink = false;
+                for (var x = 0; x < width; x++)
+                {
+                    var pixel = GetPixel(memory, x, y);
+                    if (pixel < 0)
+                    {
+                        continue;
+                    }
+
+                    var r = pixel & 0xFF;
+                    var g = (pixel >> 8) & 0xFF;
+                    var b = (pixel >> 16) & 0xFF;
+                    if (Math.Abs(r - bgR) + Math.Abs(g - bgG) + Math.Abs(b - bgB) > 40)
+                    {
+                        ink = true;
+                        break;
+                    }
+                }
+
+                if (!ink)
+                {
+                    continue;
+                }
+
+                if (first < 0)
+                {
+                    first = y;
+                }
+
+                last = y;
+            }
+
+            if (first < 0)
+            {
+                return false;
+            }
+
+            capitalHeight = last - first + 1;
+            return capitalHeight >= 8;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+        finally
+        {
+            if (oldBitmap != IntPtr.Zero)
+            {
+                SelectObject(memory, oldBitmap);
+            }
+
+            if (bitmap != IntPtr.Zero)
+            {
+                DeleteObject(bitmap);
+            }
+
+            if (memory != IntPtr.Zero)
+            {
+                DeleteDC(memory);
+            }
+
+            ReleaseDC(IntPtr.Zero, hdc);
+        }
+    }
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetDC(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern int ReleaseDC(IntPtr hWnd, IntPtr hDC);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateCompatibleDC(IntPtr hdc);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool DeleteDC(IntPtr hdc);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateCompatibleBitmap(IntPtr hdc, int width, int height);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr SelectObject(IntPtr hdc, IntPtr hgdiobj);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool DeleteObject(IntPtr ho);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool BitBlt(IntPtr hdcDest, int xDest, int yDest, int width, int height, IntPtr hdcSrc, int xSrc, int ySrc, int rop);
+
+    [DllImport("gdi32.dll")]
+    private static extern int GetPixel(IntPtr hdc, int x, int y);
 }

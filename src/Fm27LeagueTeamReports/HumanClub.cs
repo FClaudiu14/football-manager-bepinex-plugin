@@ -165,7 +165,7 @@ internal static class HumanClub
 
     private static string? ReadBannerClub(IReadOnlyList<string> leagueClubs)
     {
-        var besideManager = ReadClubAboveBannerManager();
+        var besideManager = BannerClub.Read(CollectBannerRows());
         if (TextRules.IsUsableManagedClubName(besideManager))
         {
             return MatchLeague(besideManager, leagueClubs) ?? besideManager;
@@ -239,69 +239,22 @@ internal static class HumanClub
         return StripSquadSize(rightClub.Text);
     }
 
-    private static string? ReadClubAboveBannerManager()
+    private static List<ScreenTextRow> CollectBannerRows()
     {
-        foreach (var manager in UiScan.CollectTextNodes())
+        var rows = new List<ScreenTextRow>();
+        foreach (var node in UiScan.CollectTextNodes())
         {
-            if (!manager.OnScreen || manager.Bound.x < 1000f || manager.Bound.y < 160f || manager.Bound.y > 230f)
-            {
-                continue;
-            }
-
-            if (!manager.Text.Contains(' ') || !TextRules.IsLikelyScoutName(manager.Text))
-            {
-                continue;
-            }
-
-            string? named = null;
-            string? fallback = null;
-            foreach (var club in UiScan.CollectTextNodes())
-            {
-                if (!club.OnScreen || club.Bound.height < 16f)
-                {
-                    continue;
-                }
-
-                if (club.Bound.y + club.Bound.height < manager.Bound.y - 8f || club.Bound.y > manager.Bound.y)
-                {
-                    continue;
-                }
-
-                if (Math.Abs(club.Bound.x - manager.Bound.x) > 140f)
-                {
-                    continue;
-                }
-
-                var name = StripSquadSize(club.Text);
-                if (!TextRules.IsUsableManagedClubName(name) || TextRules.SameName(name, manager.Text))
-                {
-                    continue;
-                }
-
-                if (string.Equals(club.Name, "ClubName", StringComparison.OrdinalIgnoreCase))
-                {
-                    named = name;
-                    break;
-                }
-
-                if (club.Bound.x >= 1000f && fallback == null)
-                {
-                    fallback = name;
-                }
-            }
-
-            if (!string.IsNullOrWhiteSpace(named))
-            {
-                return named;
-            }
-
-            if (!string.IsNullOrWhiteSpace(fallback))
-            {
-                return fallback;
-            }
+            rows.Add(new ScreenTextRow(
+                node.Bound.x,
+                node.Bound.y,
+                node.Bound.width,
+                node.Bound.height,
+                node.Name,
+                node.Text,
+                node.OnScreen));
         }
 
-        return null;
+        return rows;
     }
 
     private static string? ReadClubBesideManager()
@@ -373,7 +326,7 @@ internal static class HumanClub
                     continue;
                 }
 
-                if (other.Text.Contains(' ') && TextRules.IsLikelyScoutName(other.Text))
+                if (TextRules.IsLikelyBannerManagerName(other.Text))
                 {
                     return other.Text;
                 }

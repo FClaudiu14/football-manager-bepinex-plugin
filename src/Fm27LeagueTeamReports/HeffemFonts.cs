@@ -18,11 +18,17 @@ internal static class HeffemFonts
     public static IntPtr Numbers => Ensure(ref _numbers, 20, 600, "Heffem Numbers");
     public static IntPtr List => Ensure(ref _list, 20, 500, "Heffem Text");
     public static IntPtr Button => Ensure(ref _button, 18, 700, "Heffem Text");
-    public static IntPtr TopMenu => TopMenuFor(20);
+    public static IntPtr TopMenu => TopMenuForCapitalHeight(15);
+
+    public static IntPtr TopMenuForCapitalHeight(int capitalHeight)
+    {
+        var size = MenuFont.SizeForCapitalHeight(Math.Max(8, capitalHeight), MeasureCapitalHeight);
+        return TopMenuFor(size);
+    }
 
     public static IntPtr TopMenuFor(int height)
     {
-        var size = Math.Max(12, height);
+        var size = Math.Max(8, height);
         if (_topMenu != IntPtr.Zero && _topMenuHeight == size)
         {
             return _topMenu;
@@ -37,6 +43,128 @@ internal static class HeffemFonts
         _topMenuHeight = size;
         _topMenu = CreateFont(-size, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 3, 0, Face("Heffem Title"));
         return _topMenu;
+    }
+
+    public static int MeasureCapitalHeight(int fontSize)
+    {
+        var size = Math.Max(8, fontSize);
+        Load();
+        var hdc = GetDC(IntPtr.Zero);
+        if (hdc == IntPtr.Zero)
+        {
+            return 0;
+        }
+
+        var memory = IntPtr.Zero;
+        var bitmap = IntPtr.Zero;
+        var font = IntPtr.Zero;
+        var oldBitmap = IntPtr.Zero;
+        var oldFont = IntPtr.Zero;
+        try
+        {
+            memory = CreateCompatibleDC(hdc);
+            if (memory == IntPtr.Zero)
+            {
+                return 0;
+            }
+
+            const int width = 64;
+            const int height = 48;
+            bitmap = CreateCompatibleBitmap(hdc, width, height);
+            if (bitmap == IntPtr.Zero)
+            {
+                return 0;
+            }
+
+            oldBitmap = SelectObject(memory, bitmap);
+            font = CreateFont(-size, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 3, 0, Face("Heffem Title"));
+            oldFont = SelectObject(memory, font);
+            var background = CreateSolidBrush(0x00201810);
+            var rect = new Rect { Left = 0, Top = 0, Right = width, Bottom = height };
+            FillRect(memory, ref rect, background);
+            DeleteObject(background);
+            SetBkMode(memory, 1);
+            SetTextColor(memory, 0x00CCC8C6);
+            DrawText(memory, "GTR", -1, ref rect, 0x00000004 | 0x00000020);
+            return MeasureInkHeight(memory, width, height, 0x00201810);
+        }
+        catch (Exception)
+        {
+            return 0;
+        }
+        finally
+        {
+            if (oldFont != IntPtr.Zero)
+            {
+                SelectObject(memory, oldFont);
+            }
+
+            if (font != IntPtr.Zero)
+            {
+                DeleteObject(font);
+            }
+
+            if (oldBitmap != IntPtr.Zero)
+            {
+                SelectObject(memory, oldBitmap);
+            }
+
+            if (bitmap != IntPtr.Zero)
+            {
+                DeleteObject(bitmap);
+            }
+
+            if (memory != IntPtr.Zero)
+            {
+                DeleteDC(memory);
+            }
+
+            ReleaseDC(IntPtr.Zero, hdc);
+        }
+    }
+
+    private static int MeasureInkHeight(IntPtr hdc, int width, int height, int background)
+    {
+        var first = -1;
+        var last = -1;
+        var bgR = background & 0xFF;
+        var bgG = (background >> 8) & 0xFF;
+        var bgB = (background >> 16) & 0xFF;
+        for (var y = 0; y < height; y++)
+        {
+            var ink = false;
+            for (var x = 0; x < width; x++)
+            {
+                var pixel = GetPixel(hdc, x, y);
+                if (pixel < 0)
+                {
+                    continue;
+                }
+
+                var r = pixel & 0xFF;
+                var g = (pixel >> 8) & 0xFF;
+                var b = (pixel >> 16) & 0xFF;
+                if (Math.Abs(r - bgR) + Math.Abs(g - bgG) + Math.Abs(b - bgB) > 40)
+                {
+                    ink = true;
+                    break;
+                }
+            }
+
+            if (!ink)
+            {
+                continue;
+            }
+
+            if (first < 0)
+            {
+                first = y;
+            }
+
+            last = y;
+        }
+
+        return first < 0 ? 0 : last - first + 1;
     }
 
     public static IntPtr Heading => EnsureHeading();
@@ -121,4 +249,49 @@ internal static class HeffemFonts
 
     [DllImport("gdi32.dll")]
     private static extern bool DeleteObject(IntPtr ho);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetDC(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern int ReleaseDC(IntPtr hWnd, IntPtr hDC);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateCompatibleDC(IntPtr hdc);
+
+    [DllImport("gdi32.dll")]
+    private static extern bool DeleteDC(IntPtr hdc);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateCompatibleBitmap(IntPtr hdc, int width, int height);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr SelectObject(IntPtr hdc, IntPtr hgdiobj);
+
+    [DllImport("gdi32.dll")]
+    private static extern IntPtr CreateSolidBrush(int color);
+
+    [DllImport("gdi32.dll")]
+    private static extern int SetBkMode(IntPtr hdc, int mode);
+
+    [DllImport("gdi32.dll")]
+    private static extern uint SetTextColor(IntPtr hdc, int color);
+
+    [DllImport("gdi32.dll")]
+    private static extern int GetPixel(IntPtr hdc, int x, int y);
+
+    [DllImport("user32.dll")]
+    private static extern int FillRect(IntPtr hDC, ref Rect lprc, IntPtr hbr);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int DrawText(IntPtr hdc, string text, int count, ref Rect rect, uint format);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Rect
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
 }

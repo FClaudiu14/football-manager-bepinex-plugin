@@ -1,0 +1,1998 @@
+FM27 team reports UI dump 2027-01-02 04:55:56
+League screen: True
+Club page: False
+Documents: 7
+Walked elements: 20082
+Text nodes: 1962
+Roots:
+  MainUIDocument-container children=24 visible=yes
+  VirtualMouseSubsystem-container children=1 visible=yes
+  UIPostProcessing-container children=1 visible=yes
+  NavigationManager-container children=0 visible=yes
+  FocusSubsystem-container children=1 visible=yes
+  ShortcutData-container children=1 visible=yes
+  UIHighlighting-container children=2 visible=yes
+Clubs:
+  Spurs
+  Sunderland
+  AFC Telford
+  Chelsea
+  Liverpool
+  Man Utd
+  Bournemouth
+  Wolves
+  Arsenal
+  Norwich
+  QPR
+  Man City
+  Brighton
+  West Ham
+  Aston Villa
+  Newcastle
+  Southampton
+  Everton
+  Coventry
+  Ipswich
+Visible text:
+131,17 38x20 [text] PORTAL
+202,17 35x20 [text] SQUAD
+269,17 41x20 [text] TACTICS
+342,17 72x20 [text] RECRUITMENT
+446,17 49x20 [text] TRAINING
+527,17 27x20 [text] CLUB
+1523,20 34x16 [] Search
+1711,12 15x16 [WeekDay] TUE
+1730,12 47x16 [Month] 2/12/2036
+1711,28 37x15 [text] Ipswich
+1752,28 42x15 [] In 4 days
+1811,18 25x18 [Time] 21:45
+1870,20 42x16 [text] Continue
+44,60 71x16 [CompName] Premier League
+151,56 49x20 [] Overview
+211,57 35x18 [] Stages
+274,56 42x20 [] Fixtures
+328,56 29x20 [] News
+369,57 27x18 [] Stats
+424,57 68x18 [] Ins And Outs
+518,57 32x18 [] About
+578,56 34x20 [] Teams
+618,56 0x0 [MoreText] More
+1541,60 48x16 [] Messages
+1634,60 51x16 [] First Team
+1726,60 81x16 [] Transfer Activity
+1851,60 65x16 [] Competitions
+1957,60 88x16 [] Competitions Hub
+44,113 47x25 [] MESSAGES
+53,148 14x16 [text] All
+87,148 24x16 [text] New
+130,148 47x16 [text] Tasks (1)
+196,148 55x16 [text] Unread (0)
+83,193 332x16 [] Agenda
+416,194 62x15 [] Nothing to do
+56,241 68x15 [PersonSenderName] Chloe Duxbury
+432,243 43x15 [] Transfers
+56,265 264x20 [MessageHeadline] Blu-neri Milano set to make move for Diego
+452,267 28x15 [TimeSent] 21:42
+56,310 68x15 [PersonSenderName] Chloe Duxbury
+447,313 29x15 [] Match
+56,334 173x20 [MessageHeadline] Diego on fire for AFC Telford
+452,336 28x15 [TimeSent] 21:41
+56,380 87x15 [PersonSenderName] James Bell-Walker
+434,382 41x15 [] Scouting
+56,403 206x20 [MessageHeadline] Burnley's Eryk Szymański update
+452,406 28x15 [TimeSent] 21:37
+56,449 61x15 [PersonSenderName] Mikkel Søbye
+430,451 45x15 [] Contracts
+56,473 180x20 [MessageHeadline] Zedníček set for pay increase
+452,475 28x15 [TimeSent] 21:35
+52,514 54x12 [text] Tue 2nd Dec
+56,548 68x15 [PersonSenderName] Chloe Duxbury
+447,550 29x15 [] Media
+56,571 263x20 [MessageHeadline] Guardiola disappointed at humbling defeat
+452,574 28x15 [TimeSent] 21:32
+56,617 76x15 [PersonSenderName] Andy MacKenzie
+439,620 36x15 [] Injuries
+56,641 84x20 [MessageHeadline] Diego injured
+452,643 28x15 [TimeSent] 21:32
+56,687 68x15 [PersonSenderName] Chloe Duxbury
+447,689 29x15 [] Match
+56,710 136x20 [MessageHeadline] Injury worry for Diego
+452,713 28x15 [TimeSent] 21:31
+56,756 61x15 [PersonSenderName] Mikkel Søbye
+432,758 43x15 [] Transfers
+56,780 297x20 [MessageHeadline] AFC Telford receive €6K from Johal transfer deal
+452,782 28x15 [TimeSent] 21:20
+56,825 76x15 [PersonSenderName] Andy MacKenzie
+439,828 36x15 [] Injuries
+56,849 81x20 [MessageHeadline] Fitness tests
+452,852 28x15 [TimeSent] 16:59
+56,895 71x15 [PersonSenderName] Chris Maddison
+419,897 56x15 [] Interactions
+56,918 229x20 [MessageHeadline] Player Targets and Promises Updates
+452,921 28x15 [TimeSent] 13:46
+56,964 61x15 [PersonSenderName] Mikkel Søbye
+432,967 43x15 [] Transfers
+56,988 220x20 [MessageHeadline] Diego work permit decision date set
+452,990 28x15 [TimeSent] 10:47
+56,1034 56x15 [PersonSenderName] Kirk Phillips
+439,1036 36x15 [] Injuries
+56,1057 183x20 [MessageHeadline] AFC Telford injury risk update
+452,1060 28x15 [TimeSent] 09:47
+56,1103 76x15 [PersonSenderName] Andy MacKenzie
+439,1105 36x15 [] Injuries
+56,1127 164x20 [MessageHeadline] AFC Telford fitness update
+452,1129 28x15 [TimeSent] 09:46
+56,1172 61x15 [PersonSenderName] Mikkel Søbye
+420,1175 56x15 [] Staff Advice
+56,1196 123x20 [MessageHeadline] Recruitment Advice
+452,1198 28x15 [TimeSent] 09:00
+1812,144 56x20 [] Ipswich
+1872,144 20x20 [] (A)
+1910,144 48x20 [] In 4 days
+1812,163 238x16 [] 20th in Premier League
+1763,202 24x15 [] Form
+1841,202 98x15 [] Most Used Formation
+1861,218 78x24 [] 4-3-3 DM Wide
+1896,308 141x16 [Label] Performing much better than average
+1860,336 187x29 [text] We are performing well above average statistically, which is great to see.
+1782,468 103x16 [AvailableText] Available Budget
+1763,484 79x24 [AvailableValueText] €48.59M
+1763,513 287x16 [SpendingText] Spent This Season
+1763,529 287x20 [SpendingValueText] €437M
+1782,631 103x16 [AvailableText] Available Budget
+1763,647 104x24 [AvailableValueText] €6.22M p/a
+1763,676 287x16 [SpendingText] Spending Salary
+1763,692 287x20 [SpendingValueText] €191M p/a
+1082,125 110x20 [ClubText] Premier League
+658,153 91x33 [ClubName] Ipswich
+658,153 0x0 [ClubName] IPS
+658,187 82x15 [] Sam Peart-Dawes
+1012,145 229x66 [IsMatch] -1 - -1
+1468,153 128x33 [ClubName] AFC Telford
+1468,153 0x0 [ClubName] TEL
+1517,187 79x15 [] Florentin Claudiu
+965,211 144x16 [] Saturday 6th December 2036
+1154,211 66x15 [Stadium] Portman Road
+1265,211 24x16 [text] Calm
+1067,162 69x26 [HeffemNextDay] In 4 days
+1145,162 41x26 [HeffemNextTime] 12:30
+547,254 194x16 [text] League Table
+547,270 28x22 [text] 20th
+762,254 193x16 [text] Most Used Formation
+762,270 91x22 [text] 4-3-3 DM Wide
+976,254 194x16 [text] Top Goalscorer
+976,270 99x22 [text] Samu Aghehowa
+1083,270 7x22 [text] 8
+1190,254 193x16 [text] Highest Average Rating
+1190,270 99x22 [text] Samu Aghehowa
+1306,273 24x16 [text] 7.43
+1404,254 194x16 [text] Form
+1621,257 91x32 [GoOnHolidayButton] Go On Vacation
+588,320 12x16 [HeffemGameComp] PL
+606,320 7x16 [HeffemGameVenue] A
+571,372 22x20 [HeffemResultLetter1] W
+603,372 28x20 [FixtureResultScore] 1 - 2
+578,393 46x16 [FixtureDate] Sat 22/11
+730,320 19x16 [HeffemGameComp] UEL
+754,320 7x16 [HeffemGameVenue] H
+716,372 22x20 [HeffemResultLetter1] W
+748,372 28x20 [FixtureResultScore] 3 - 2
+722,393 48x16 [FixtureDate] Thu 27/11
+878,320 12x16 [HeffemGameComp] PL
+896,320 7x16 [HeffemGameVenue] A
+861,372 22x20 [HeffemResultLetter1] W
+893,372 28x20 [FixtureResultScore] 0 - 2
+870,393 42x16 [FixtureDate] Tue 2/12
+1023,320 12x16 [HeffemGameComp] PL
+1041,320 7x16 [HeffemGameVenue] A
+1018,372 35x20 [FixtureTime] 12:30
+1016,393 40x16 [FixtureDate] Sat 6/12
+1165,320 19x16 [HeffemGameComp] UEL
+1190,320 7x16 [HeffemGameVenue] A
+1163,372 35x20 [FixtureTime] 20:00
+1157,393 48x16 [FixtureDate] Thu 11/12
+1313,320 12x16 [HeffemGameComp] PL
+1331,320 7x16 [HeffemGameVenue] H
+1308,372 35x20 [FixtureTime] 16:30
+1301,393 49x16 [FixtureDate] Sun 14/12
+1457,320 13x16 [HeffemGameComp] CC
+1476,320 7x16 [HeffemGameVenue] H
+1453,372 35x20 [FixtureTime] 20:00
+1445,393 51x16 [FixtureDate] Wed 17/12
+1603,320 12x16 [HeffemGameComp] PL
+1621,320 7x16 [HeffemGameVenue] A
+1599,372 35x20 [FixtureTime] 20:00
+1593,393 46x16 [FixtureDate] Sat 20/12
+1748,320 12x16 [HeffemGameComp] PL
+1766,320 7x16 [HeffemGameVenue] H
+1743,372 35x20 [FixtureTime] 15:00
+1739,393 43x16 [FixtureDate] Fri 26/12
+532,443 30x20 [primary-text] News
+545,619 526x20 [newsHeadlineText] Yarmoliuk edging towards Liverpool exit
+545,643 526x67 [newsBodyText] Yehor Yarmoliuk's future at Liverpool has become a major talking point, with 7 months left on his Anfield deal and a new contract still to be signed. The timing only adds to it, with Yarmoliuk not far off the stage where he could begin to weigh up his options, leaving the club an ever-smaller window in which to find a resolution first. The 32 year-old central midfielder is held in high regard right across the continent, making the uncertainty over his future all the more interesting and a story that will continue to grow. Unsurprisingly, Casciavit and Bergamo are among the clubs said to be monitoring his situation closely and he would have another tough decision to make in deciding which, if any, of those to continue his career with. The Reds may still weigh up the transfer market though, should nobody within the squad emerge as an obvious long-term successor. It would certainly be a surprise were Liverpool to allow one of their best players to leave without a fight but, as of right now, there have been no discussions.
+565,714 31x16 [SIText_newsitemagestring] 1d ago
+633,714 43x16 [SIText_category] Transfers
+694,714 42x16 [SIText_headlinesubtitle] Liverpool
+612,754 454x38 [newsHeadlineText] Chelsea spotted watching Shabani
+633,793 31x16 [SIText_newsitemagestring] 2d ago
+681,793 37x16 [SIText_headlinesubtitle] Chelsea
+612,843 454x38 [newsHeadlineText] Chelsea take on Man Utd
+633,881 37x16 [SIText_newsitemagestring] 13h ago
+687,881 72x16 [SIText_headlinesubtitle] Premier League
+612,930 454x38 [newsHeadlineText] Giggs pin-points Musiala threat
+633,968 37x16 [SIText_newsitemagestring] 13h ago
+687,968 38x16 [SIText_headlinesubtitle] Man Utd
+540,1038 64x40 [static_text] 3 - 4
+612,1018 454x38 [newsHeadlineText] 'Outstanding' Tribulietx captures the imagination
+633,1056 31x16 [SIText_newsitemagestring] 3d ago
+681,1056 72x16 [SIText_headlinesubtitle] Premier League
+612,1106 454x38 [newsHeadlineText] Terry warns Chelsea about Moore
+633,1145 37x16 [SIText_newsitemagestring] 13h ago
+687,1145 37x16 [SIText_headlinesubtitle] Chelsea
+1116,443 72x20 [primary-text] League Table
+1158,482 81x16 [label] Premier League
+1688,518 14x15 [text] Pts
+1656,518 11x15 [text] GD
+1624,518 11x15 [text] Ag
+1590,518 14x15 [text] For
+1563,518 4x15 [text] L
+1530,518 6x15 [text] D
+1497,518 8x15 [text] W
+1460,518 14x15 [text] Pld
+1183,516 266x15 [text] Team
+1128,516 51x15 [text] Pos
+1124,534 28x20 [Position] 1
+1199,536 30x16 [primary-text] Spurs
+1453,536 28x17 [] 13
+1489,536 24x17 [] 8
+1521,536 24x17 [] 3
+1553,536 24x17 [] 2
+1585,536 24x17 [] 28
+1617,536 24x17 [] 14
+1649,536 24x17 [] 14
+1681,536 28x17 [] 27
+1124,554 28x20 [Position] 2
+1199,556 60x16 [primary-text] Sunderland
+1453,556 28x16 [] 12
+1489,556 24x16 [] 8
+1521,556 24x16 [] 1
+1553,556 24x16 [] 3
+1585,556 24x16 [] 33
+1617,556 24x16 [] 19
+1649,556 24x16 [] 14
+1681,556 28x16 [] 25
+1124,574 28x20 [Position] 3
+1199,576 60x16 [primary-text] AFC Telford
+1453,576 28x17 [] 13
+1489,576 24x17 [] 7
+1521,576 24x17 [] 4
+1553,576 24x17 [] 2
+1585,576 24x17 [] 24
+1617,576 24x17 [] 11
+1649,576 24x17 [] 13
+1681,576 28x17 [] 25
+1124,594 28x20 [Position] 4
+1199,596 42x16 [primary-text] Chelsea
+1453,596 28x16 [] 13
+1489,596 24x16 [] 7
+1521,596 24x16 [] 4
+1553,596 24x16 [] 2
+1585,596 24x16 [] 21
+1617,596 24x16 [] 13
+1649,596 24x16 [] 8
+1681,596 28x16 [] 25
+1124,614 28x20 [Position] 5
+1199,616 48x16 [primary-text] Liverpool
+1453,616 28x17 [] 14
+1489,616 24x17 [] 7
+1521,616 24x17 [] 4
+1553,616 24x17 [] 3
+1585,616 24x17 [] 28
+1617,616 24x17 [] 25
+1649,616 24x17 [] 3
+1681,616 28x17 [] 25
+1124,634 28x20 [Position] 6
+1199,636 43x16 [primary-text] Man Utd
+1453,636 28x16 [] 13
+1489,636 24x16 [] 7
+1521,636 24x16 [] 2
+1553,636 24x16 [] 4
+1585,636 24x16 [] 30
+1617,636 24x16 [] 28
+1649,636 24x16 [] 2
+1681,636 28x16 [] 23
+1124,654 28x20 [Position] 7
+1199,656 71x16 [primary-text] Bournemouth
+1453,656 28x17 [] 14
+1489,656 24x17 [] 6
+1521,656 24x17 [] 4
+1553,656 24x17 [] 4
+1585,656 24x17 [] 36
+1617,656 24x17 [] 23
+1649,656 24x17 [] 13
+1681,656 28x17 [] 22
+1124,674 28x20 [Position] 8
+1199,676 38x16 [primary-text] Wolves
+1453,676 28x16 [] 13
+1489,676 24x16 [] 7
+1521,676 24x16 [] 1
+1553,676 24x16 [] 5
+1585,676 24x16 [] 26
+1617,676 24x16 [] 17
+1649,676 24x16 [] 9
+1681,676 28x16 [] 22
+1124,694 28x20 [Position] 9
+1199,696 40x16 [primary-text] Arsenal
+1453,696 28x17 [] 13
+1489,696 24x17 [] 6
+1521,696 24x17 [] 4
+1553,696 24x17 [] 3
+1585,696 24x17 [] 19
+1617,696 24x17 [] 20
+1649,696 24x17 [] -1
+1681,696 28x17 [] 22
+1124,714 28x20 [Position] 10
+1199,716 43x16 [primary-text] Norwich
+1453,716 28x16 [] 14
+1489,716 24x16 [] 7
+1521,716 24x16 [] 0
+1553,716 24x16 [] 7
+1585,716 24x16 [] 24
+1617,716 24x16 [] 29
+1649,716 24x16 [] -5
+1681,716 28x16 [] 21
+1124,734 28x20 [Position] 11
+1199,736 23x16 [primary-text] QPR
+1453,736 28x17 [] 13
+1489,736 24x17 [] 6
+1521,736 24x17 [] 2
+1553,736 24x17 [] 5
+1585,736 24x17 [] 20
+1617,736 24x17 [] 16
+1649,736 24x17 [] 4
+1681,736 28x17 [] 20
+1124,754 28x20 [Position] 12
+1199,756 45x16 [primary-text] Man City
+1453,756 28x16 [] 12
+1489,756 24x16 [] 6
+1521,756 24x16 [] 1
+1553,756 24x16 [] 5
+1585,756 24x16 [] 25
+1617,756 24x16 [] 21
+1649,756 24x16 [] 4
+1681,756 28x16 [] 19
+1124,774 28x20 [Position] 13
+1199,776 45x16 [primary-text] Brighton
+1453,776 28x17 [] 14
+1489,776 24x17 [] 5
+1521,776 24x17 [] 4
+1553,776 24x17 [] 5
+1585,776 24x17 [] 19
+1617,776 24x17 [] 20
+1649,776 24x17 [] -1
+1681,776 28x17 [] 19
+1124,794 28x20 [Position] 14
+1199,796 53x16 [primary-text] West Ham
+1453,796 28x16 [] 13
+1489,796 24x16 [] 4
+1521,796 24x16 [] 3
+1553,796 24x16 [] 6
+1585,796 24x16 [] 20
+1617,796 24x16 [] 22
+1649,796 24x16 [] -2
+1681,796 28x16 [] 15
+1124,814 28x20 [Position] 15
+1199,816 56x16 [primary-text] Aston Villa
+1453,816 28x17 [] 13
+1489,816 24x17 [] 2
+1521,816 24x17 [] 7
+1553,816 24x17 [] 4
+1585,816 24x17 [] 15
+1617,816 24x17 [] 21
+1649,816 24x17 [] -6
+1681,816 28x17 [] 13
+1124,834 28x20 [Position] 16
+1199,836 55x16 [primary-text] Newcastle
+1453,836 28x16 [] 13
+1489,836 24x16 [] 2
+1521,836 24x16 [] 5
+1553,836 24x16 [] 6
+1585,836 24x16 [] 24
+1617,836 24x16 [] 26
+1649,836 24x16 [] -2
+1681,836 28x16 [] 11
+1124,854 28x20 [Position] 17
+1199,856 70x16 [primary-text] Southampton
+1453,856 28x17 [] 14
+1489,856 24x17 [] 2
+1521,856 24x17 [] 5
+1553,856 24x17 [] 7
+1585,856 24x17 [] 18
+1617,856 24x17 [] 31
+1649,856 24x17 [] -13
+1681,856 28x17 [] 11
+1124,874 28x20 [Position] 18
+1199,876 41x16 [primary-text] Everton
+1453,876 28x16 [] 13
+1489,876 24x16 [] 1
+1521,876 24x16 [] 4
+1553,876 24x16 [] 8
+1585,876 24x16 [] 16
+1617,876 24x16 [] 29
+1649,876 24x16 [] -13
+1681,876 28x16 [] 7
+1124,894 28x20 [Position] 19
+1199,896 47x16 [primary-text] Coventry
+1453,896 28x17 [] 14
+1489,896 24x17 [] 2
+1521,896 24x17 [] 1
+1553,896 24x17 [] 11
+1585,896 24x17 [] 12
+1617,896 24x17 [] 31
+1649,896 24x17 [] -19
+1681,896 28x17 [] 7
+1124,914 28x20 [Position] 20
+1199,916 42x16 [primary-text] Ipswich
+1453,916 28x16 [] 13
+1489,916 24x16 [] 1
+1521,916 24x16 [] 3
+1553,916 24x16 [] 9
+1585,916 24x16 [] 15
+1617,916 24x16 [] 37
+1649,916 24x16 [] -22
+1681,916 28x16 [] 6
+1134,942 19x15 [text] UCL
+1172,942 19x15 [text] UEL
+1208,942 18x15 [text] Rel.
+1116,977 67x20 [primary-text] Player Stats
+1120,1013 550x16 [Subtitle] Highest Average Rating
+1166,1035 67x16 [primary-text] Ben Ettienne
+1683,1027 27x16 [StatValue] 8.22
+1120,1066 563x16 [Subtitle] Most Goals
+1166,1088 85x16 [primary-text] Stefanos Tzimas
+1695,1080 15x16 [StatValue] 16
+1120,1118 570x16 [Subtitle] Most Assists
+1166,1141 124x16 [primary-text] Ryan Kavuma-McQueen
+1702,1132 7x16 [StatValue] 8
+1120,1171 570x16 [Subtitle] Most Player of the Match
+1166,1194 85x16 [primary-text] Stefanos Tzimas
+1702,1185 7x16 [StatValue] 4
+1774,800 18x12 [text] Mon
+1817,800 16x12 [text] Tue
+1857,800 19x12 [text] Wed
+1900,800 16x12 [text] Thu
+1945,800 11x12 [text] Fri
+1985,800 14x12 [text] Sat
+2026,800 16x12 [text] Sun
+1782,959 41x20 [text] World
+1763,981 80x16 [text] Scouting Range
+1763,1015 35x20 [text] 5239
+1763,1036 84x20 [text] Players Scouted
+-8889,117 162x36 [text] Premier League
+-8717,125 40x16 [text] (ID: 11)
+-8864,161 42x16 [primary-text] England
+-7389,131 84x15 [text] Current Champion
+-7370,150 42x16 [primary-text] Chelsea
+-7275,127 139x15 [league-text] Competition Ranking (League)
+-7255,150 69x16 [] 1st in Europe
+-7106,131 61x15 [] No. Of Teams
+-7077,150 14x16 [NumberOfTeamsLabel] 20
+-7059,150 29x16 [text] Clubs
+-7001,127 51x15 [text] Reputation
+-6980,150 38x16 [reputation-score-text] Superb
+-8927,199 45x15 [] 29/11/36
+-8838,199 42x15 [] Full Time
+-8907,218 23x16 [primary-text] QPR
+-8802,219 7x15 [] 3
+-8907,238 55x16 [primary-text] Newcastle
+-8802,238 7x16 [] 1
+-8771,199 45x15 [] 29/11/36
+-8682,199 42x15 [] Full Time
+-8751,218 53x16 [primary-text] West Ham
+-8646,219 7x15 [] 2
+-8751,238 56x16 [primary-text] Aston Villa
+-8646,238 7x16 [] 0
+-8615,199 45x15 [] 29/11/36
+-8526,199 42x15 [] Full Time
+-8595,218 47x16 [primary-text] Coventry
+-8491,219 7x15 [] 0
+-8595,238 71x16 [primary-text] Bournemouth
+-8491,238 7x16 [] 1
+-8460,199 45x15 [] 29/11/36
+-8370,199 42x15 [] Full Time
+-8439,218 43x16 [primary-text] Norwich
+-8334,219 7x15 [] 3
+-8439,238 48x16 [primary-text] Liverpool
+-8334,238 7x16 [] 4
+-8303,199 45x15 [] 29/11/36
+-8214,199 42x15 [] Full Time
+-8283,218 41x16 [primary-text] Everton
+-8178,219 7x15 [] 0
+-8283,238 42x16 [primary-text] Chelsea
+-8178,238 7x16 [] 2
+-8147,199 45x15 [] 29/11/36
+-8058,199 42x15 [] Full Time
+-8127,218 70x16 [primary-text] Southampton
+-8022,219 7x15 [] 0
+-8127,238 45x16 [primary-text] Brighton
+-8022,238 7x16 [] 1
+-7991,199 45x15 [] 30/11/36
+-7902,199 42x15 [] Full Time
+-7971,218 43x16 [primary-text] Man Utd
+-7866,219 7x15 [] 1
+-7971,238 42x16 [primary-text] Ipswich
+-7866,238 7x16 [] 1
+-7835,199 45x15 [] 30/11/36
+-7746,199 42x15 [] Full Time
+-7815,218 40x16 [primary-text] Arsenal
+-7710,219 7x15 [] 3
+-7815,238 38x16 [primary-text] Wolves
+-7710,238 7x16 [] 2
+-7679,199 39x15 [] 2/12/36
+-7590,199 42x15 [] Full Time
+-7659,218 30x16 [primary-text] Spurs
+-7554,219 7x15 [] 0
+-7659,238 60x16 [primary-text] AFC Telford
+-7554,238 7x16 [] 2
+-7523,199 39x15 [] 2/12/36
+-7434,199 42x15 [] Full Time
+-7503,218 48x16 [primary-text] Liverpool
+-7398,219 7x15 [] 3
+-7503,238 47x16 [primary-text] Coventry
+-7398,238 7x16 [] 2
+-7367,199 39x15 [] 2/12/36
+-7278,199 42x15 [] Full Time
+-7347,218 45x16 [primary-text] Brighton
+-7242,219 7x15 [] 0
+-7347,238 43x16 [primary-text] Norwich
+-7242,238 7x16 [] 2
+-7211,199 39x15 [] 2/12/36
+-7122,199 42x15 [] Full Time
+-7191,218 71x16 [primary-text] Bournemouth
+-7086,219 7x15 [] 6
+-7191,238 70x16 [primary-text] Southampton
+-7086,238 7x16 [] 0
+-7055,199 39x15 [] 3/12/36
+-6952,199 28x15 [] 20:00
+-7035,218 56x16 [primary-text] Aston Villa
+-7035,238 60x16 [primary-text] Sunderland
+-6899,199 39x15 [] 3/12/36
+-6796,199 28x15 [] 20:00
+-6879,218 45x16 [primary-text] Man City
+-6879,238 41x16 [primary-text] Everton
+-6743,199 39x15 [] 3/12/36
+-6640,199 28x15 [] 20:00
+-6723,218 38x16 [primary-text] Wolves
+-6723,238 53x16 [primary-text] West Ham
+-6588,199 39x15 [] 3/12/36
+-6484,199 28x15 [] 20:00
+-6567,218 55x16 [primary-text] Newcastle
+-6567,238 40x16 [primary-text] Arsenal
+-6432,199 39x15 [] 3/12/36
+-6327,199 28x15 [] 20:00
+-6411,218 42x16 [primary-text] Chelsea
+-6411,238 43x16 [primary-text] Man Utd
+-6275,199 39x15 [] 3/12/36
+-6171,199 28x15 [] 20:00
+-6255,218 42x16 [primary-text] Ipswich
+-6255,238 23x16 [primary-text] QPR
+-6119,199 39x15 [] 6/12/36
+-6015,199 28x15 [] 15:00
+-6099,218 70x16 [primary-text] Southampton
+-6099,238 45x16 [primary-text] Man City
+-8958,333 87x20 [primary-text] Premier League
+-8573,398 14x15 [text] Pts
+-8604,398 11x15 [text] GD
+-8632,398 4x15 [text] L
+-8664,398 6x15 [text] D
+-8698,398 8x15 [text] W
+-8733,398 14x15 [text] Pld
+-8890,396 148x15 [text] Team
+-8946,396 52x15 [text] Pos
+-8950,414 29x20 [Position] 1
+-8874,416 30x16 [primary-text] Spurs
+-8738,416 24x16 [] 13
+-8706,416 24x16 [] 8
+-8674,416 24x16 [] 3
+-8642,416 24x16 [] 2
+-8610,416 24x16 [] 14
+-8578,416 24x16 [] 27
+-8950,434 29x20 [Position] 2
+-8874,436 60x16 [primary-text] Sunderland
+-8738,435 24x17 [] 12
+-8706,435 24x17 [] 8
+-8674,435 24x17 [] 1
+-8642,435 24x17 [] 3
+-8610,435 24x17 [] 14
+-8578,435 24x17 [] 25
+-8950,454 29x20 [Position] 3
+-8874,456 60x16 [primary-text] AFC Telford
+-8738,456 24x16 [] 13
+-8706,456 24x16 [] 7
+-8674,456 24x16 [] 4
+-8642,456 24x16 [] 2
+-8610,456 24x16 [] 13
+-8578,456 24x16 [] 25
+-8950,474 29x20 [Position] 4
+-8874,476 42x16 [primary-text] Chelsea
+-8738,475 24x17 [] 13
+-8706,475 24x17 [] 7
+-8674,475 24x17 [] 4
+-8642,475 24x17 [] 2
+-8610,475 24x17 [] 8
+-8578,475 24x17 [] 25
+-8950,494 29x20 [Position] 5
+-8874,496 48x16 [primary-text] Liverpool
+-8738,496 24x16 [] 14
+-8706,496 24x16 [] 7
+-8674,496 24x16 [] 4
+-8642,496 24x16 [] 3
+-8610,496 24x16 [] 3
+-8578,496 24x16 [] 25
+-8950,514 29x20 [Position] 6
+-8874,516 43x16 [primary-text] Man Utd
+-8738,515 24x17 [] 13
+-8706,515 24x17 [] 7
+-8674,515 24x17 [] 2
+-8642,515 24x17 [] 4
+-8610,515 24x17 [] 2
+-8578,515 24x17 [] 23
+-8950,534 29x20 [Position] 7
+-8874,536 71x16 [primary-text] Bournemouth
+-8738,536 24x16 [] 14
+-8706,536 24x16 [] 6
+-8674,536 24x16 [] 4
+-8642,536 24x16 [] 4
+-8610,536 24x16 [] 13
+-8578,536 24x16 [] 22
+-8950,554 29x20 [Position] 8
+-8874,556 38x16 [primary-text] Wolves
+-8738,555 24x17 [] 13
+-8706,555 24x17 [] 7
+-8674,555 24x17 [] 1
+-8642,555 24x17 [] 5
+-8610,555 24x17 [] 9
+-8578,555 24x17 [] 22
+-8950,574 29x20 [Position] 9
+-8874,576 40x16 [primary-text] Arsenal
+-8738,576 24x16 [] 13
+-8706,576 24x16 [] 6
+-8674,576 24x16 [] 4
+-8642,576 24x16 [] 3
+-8610,576 24x16 [] -1
+-8578,576 24x16 [] 22
+-8950,594 29x20 [Position] 10
+-8874,596 43x16 [primary-text] Norwich
+-8738,595 24x17 [] 14
+-8706,595 24x17 [] 7
+-8674,595 24x17 [] 0
+-8642,595 24x17 [] 7
+-8610,595 24x17 [] -5
+-8578,595 24x17 [] 21
+-8950,614 29x20 [Position] 11
+-8874,616 23x16 [primary-text] QPR
+-8738,616 24x16 [] 13
+-8706,616 24x16 [] 6
+-8674,616 24x16 [] 2
+-8642,616 24x16 [] 5
+-8610,616 24x16 [] 4
+-8578,616 24x16 [] 20
+-8950,634 29x20 [Position] 12
+-8874,636 45x16 [primary-text] Man City
+-8738,635 24x17 [] 12
+-8706,635 24x17 [] 6
+-8674,635 24x17 [] 1
+-8642,635 24x17 [] 5
+-8610,635 24x17 [] 4
+-8578,635 24x17 [] 19
+-8950,654 29x20 [Position] 13
+-8874,656 45x16 [primary-text] Brighton
+-8738,656 24x16 [] 14
+-8706,656 24x16 [] 5
+-8674,656 24x16 [] 4
+-8642,656 24x16 [] 5
+-8610,656 24x16 [] -1
+-8578,656 24x16 [] 19
+-8950,674 29x20 [Position] 14
+-8874,676 53x16 [primary-text] West Ham
+-8738,675 24x17 [] 13
+-8706,675 24x17 [] 4
+-8674,675 24x17 [] 3
+-8642,675 24x17 [] 6
+-8610,675 24x17 [] -2
+-8578,675 24x17 [] 15
+-8950,694 29x20 [Position] 15
+-8874,696 56x16 [primary-text] Aston Villa
+-8738,696 24x16 [] 13
+-8706,696 24x16 [] 2
+-8674,696 24x16 [] 7
+-8642,696 24x16 [] 4
+-8610,696 24x16 [] -6
+-8578,696 24x16 [] 13
+-8950,714 29x20 [Position] 16
+-8874,716 55x16 [primary-text] Newcastle
+-8738,715 24x17 [] 13
+-8706,715 24x17 [] 2
+-8674,715 24x17 [] 5
+-8642,715 24x17 [] 6
+-8610,715 24x17 [] -2
+-8578,715 24x17 [] 11
+-8950,734 29x20 [Position] 17
+-8874,736 70x16 [primary-text] Southampton
+-8738,736 24x16 [] 14
+-8706,736 24x16 [] 2
+-8674,736 24x16 [] 5
+-8642,736 24x16 [] 7
+-8610,736 24x16 [] -13
+-8578,736 24x16 [] 11
+-8950,754 29x20 [Position] 18
+-8874,756 41x16 [primary-text] Everton
+-8738,755 24x17 [] 13
+-8706,755 24x17 [] 1
+-8674,755 24x17 [] 4
+-8642,755 24x17 [] 8
+-8610,755 24x17 [] -13
+-8578,755 24x17 [] 7
+-8950,774 29x20 [Position] 19
+-8874,776 47x16 [primary-text] Coventry
+-8738,776 24x16 [] 14
+-8706,776 24x16 [] 2
+-8674,776 24x16 [] 1
+-8642,776 24x16 [] 11
+-8610,776 24x16 [] -19
+-8578,776 24x16 [] 7
+-8950,794 29x20 [Position] 20
+-8874,796 42x16 [primary-text] Ipswich
+-8738,795 24x17 [] 13
+-8706,795 24x17 [] 1
+-8674,795 24x17 [] 3
+-8642,795 24x17 [] 9
+-8610,795 24x17 [] -22
+-8578,795 24x17 [] 6
+-8940,822 19x15 [text] UCL
+-8903,822 19x15 [text] UEL
+-8865,822 18x15 [text] Rel.
+-8958,857 424x22 [HeffemCompAwardsTitle] Awards
+-8877,891 291x14 [AwardName] Premier League Player of the Month
+-8859,905 69x20 [primary-text] Declan Daly
+-8855,929 64x15 [HeffemAwardClubName] Bournemouth
+-8578,906 22x24 [ValueFromStatText] 8.7
+-8877,958 291x14 [AwardName] Premier League Young Player of the Month
+-8859,973 69x20 [primary-text] Declan Daly
+-8855,997 64x15 [HeffemAwardClubName] Bournemouth
+-8578,974 22x24 [ValueFromStatText] 8.7
+-8877,1026 285x14 [AwardName] English Premier Division Head Coach of the Month
+-8859,1041 98x20 [primary-text] Gennaro Gattuso
+-8855,1065 36x15 [HeffemAwardClubName] Arsenal
+-8584,1042 28x24 [ValueFromStatText] 300
+-8877,1094 313x14 [AwardName] Premier League Goal of the Month
+-8859,1109 69x20 [primary-text] Declan Daly
+-8855,1132 64x15 [HeffemAwardClubName] Bournemouth
+-8495,333 98x20 [primary-text] Team Of The Week
+-8244,702 31x13 [] 6.97
+-8286,718 64x16 [] Stanković
+-8064,627 28x13 [] 7.19
+-8107,643 64x16 [] Athekame
+-8183,627 31x13 [] 6.66
+-8230,643 70x16 [] Marianucci
+-8303,627 29x13 [] 7.02
+-8337,643 44x16 [] Baleba
+-8423,627 31x13 [] 6.97
+-8451,643 33x16 [] Soler
+-8182,553 31x13 [] 6.88
+-8212,569 40x16 [] Soldić
+-8306,553 28x13 [] 7.14
+-8333,569 33x16 [] Badu
+-8064,479 27x13 [] 7.17
+-8109,494 69x16 [] Fedorenko
+-8244,479 29x13 [] 7.52
+-8274,494 39x16 [] Inácio
+-8423,479 28x13 [] 7.01
+-8453,494 36x16 [] Cisse
+-8244,405 28x12 [] 7.19
+-8278,420 47x16 [] Phillips
+-8495,755 0x0 [fm-tactics-shirt-number] 1
+-8495,755 0x0 [text] Stanković
+-8495,755 0x0 [fm-tactics-shirt-number] 2
+-8495,755 0x0 [text] Athekame
+-8495,755 0x0 [fm-tactics-shirt-number] 17
+-8495,755 0x0 [text] Marianucci
+-8495,755 0x0 [fm-tactics-shirt-number] 32
+-8495,755 0x0 [text] Baleba
+-8495,755 0x0 [fm-tactics-shirt-number] 12
+-8495,755 0x0 [text] Soler
+-8495,755 0x0 [fm-tactics-shirt-number] 7
+-8495,755 0x0 [text] Soldić
+-8495,755 0x0 [fm-tactics-shirt-number] 12
+-8495,755 0x0 [text] Badu
+-8495,755 0x0 [fm-tactics-shirt-number] 12
+-8495,755 0x0 [text] Fedorenko
+-8495,755 0x0 [fm-tactics-shirt-number] 25
+-8495,755 0x0 [text] Inácio
+-8495,755 0x0 [fm-tactics-shirt-number] 8
+-8495,755 0x0 [text] Cisse
+-8495,755 0x0 [fm-tactics-shirt-number] 14
+-8495,755 0x0 [text] Phillips
+-8495,767 480x22 [HeffemCompTeamStatsTitle] Team Stats
+-8495,798 215x15 [] Goals
+-8462,815 71x24 [text] Bournemouth
+-8306,819 26x16 [StatValue] 36
+-8462,838 60x24 [text] Sunderland
+-8306,843 26x16 [StatValue] 33
+-8462,863 43x24 [text] Man Utd
+-8306,867 26x16 [StatValue] 30
+-8462,887 48x24 [text] Liverpool
+-8306,891 26x16 [StatValue] 28
+-8462,911 30x24 [text] Spurs
+-8306,914 26x16 [StatValue] 28
+-8255,798 214x15 [] Allowed
+-8222,815 60x24 [text] AFC Telford
+-8066,819 25x16 [StatValue] 11
+-8222,838 42x24 [text] Chelsea
+-8066,843 25x16 [StatValue] 13
+-8222,863 30x24 [text] Spurs
+-8066,867 25x16 [StatValue] 14
+-8222,887 23x24 [text] QPR
+-8066,891 25x16 [StatValue] 16
+-8222,911 38x24 [text] Wolves
+-8066,914 25x16 [StatValue] 17
+-8495,955 215x15 [] Average Possession
+-8462,972 43x24 [text] Man Utd
+-8307,976 27x16 [StatValue] 64%
+-8462,997 30x24 [text] Spurs
+-8307,1000 27x16 [StatValue] 60%
+-8462,1021 42x24 [text] Chelsea
+-8307,1025 27x16 [StatValue] 60%
+-8462,1044 41x24 [text] Everton
+-8307,1048 27x16 [StatValue] 59%
+-8462,1069 48x24 [text] Liverpool
+-8307,1073 27x16 [StatValue] 58%
+-8255,955 214x15 [] Shutouts
+-8222,972 60x24 [text] AFC Telford
+-8066,976 25x16 [StatValue] 6
+-8222,997 40x24 [text] Arsenal
+-8066,1000 25x16 [StatValue] 5
+-8222,1021 42x24 [text] Chelsea
+-8066,1025 25x16 [StatValue] 5
+-8222,1044 43x24 [text] Norwich
+-8066,1048 25x16 [StatValue] 5
+-8222,1069 30x24 [text] Spurs
+-8066,1073 25x16 [StatValue] 4
+-8495,1113 215x15 [] Expected Goals For
+-8462,1130 43x24 [text] Man Utd
+-8315,1134 35x16 [StatValue] 29.36
+-8462,1154 43x24 [text] Norwich
+-8315,1158 35x16 [StatValue] 27.36
+-8462,1178 60x24 [text] AFC Telford
+-8315,1182 35x16 [StatValue] 26.36
+-8462,1203 30x24 [text] Spurs
+-8315,1206 35x16 [StatValue] 26.33
+-8462,1226 48x24 [text] Liverpool
+-8315,1230 35x16 [StatValue] 26.30
+-8255,1113 214x15 [] Expected Goals Against
+-8222,1130 70x24 [text] Southampton
+-8076,1134 35x16 [StatValue] 29.13
+-8222,1154 42x24 [text] Ipswich
+-8076,1158 35x16 [StatValue] 28.46
+-8222,1178 53x24 [text] West Ham
+-8076,1182 35x16 [StatValue] 25.99
+-8222,1203 48x24 [text] Liverpool
+-8076,1206 35x16 [StatValue] 25.77
+-8222,1226 71x24 [text] Bournemouth
+-8076,1230 35x16 [StatValue] 25.50
+-8495,1271 215x15 [] Penalties Taken
+-8462,1288 43x24 [text] Man Utd
+-8306,1292 26x16 [StatValue] 3
+-8462,1312 42x24 [text] Chelsea
+-8306,1316 26x16 [StatValue] 1
+-8462,1336 41x24 [text] Everton
+-8306,1340 26x16 [StatValue] 1
+-8462,1360 42x24 [text] Ipswich
+-8306,1364 26x16 [StatValue] 1
+-8462,1384 45x24 [text] Man City
+-8306,1388 26x16 [StatValue] 1
+-8255,1271 214x15 [] Tackles Won
+-8222,1288 71x24 [text] Bournemouth
+-8066,1292 25x16 [StatValue] 184
+-8222,1312 60x24 [text] AFC Telford
+-8066,1316 25x16 [StatValue] 178
+-8222,1336 47x24 [text] Coventry
+-8066,1340 25x16 [StatValue] 176
+-8222,1360 53x24 [text] West Ham
+-8066,1364 25x16 [StatValue] 157
+-8222,1384 45x24 [text] Brighton
+-8066,1388 25x16 [StatValue] 155
+-8495,1429 215x15 [] Fouls Made
+-8462,1446 71x24 [text] Bournemouth
+-8306,1450 26x16 [StatValue] 165
+-8462,1470 47x24 [text] Coventry
+-8306,1474 26x16 [StatValue] 142
+-8462,1494 70x24 [text] Southampton
+-8306,1497 26x16 [StatValue] 135
+-8462,1518 60x24 [text] AFC Telford
+-8306,1522 26x16 [StatValue] 135
+-8462,1541 43x24 [text] Man Utd
+-8306,1545 26x16 [StatValue] 131
+-8255,1429 214x15 [] Goals from Corners
+-8222,1446 53x24 [text] West Ham
+-8066,1450 25x16 [StatValue] 3
+-8222,1470 71x24 [text] Bournemouth
+-8066,1474 25x16 [StatValue] 2
+-8222,1494 56x24 [text] Aston Villa
+-8066,1497 25x16 [StatValue] 2
+-8222,1518 45x24 [text] Brighton
+-8066,1522 25x16 [StatValue] 2
+-8222,1541 42x24 [text] Chelsea
+-8066,1545 25x16 [StatValue] 2
+-7966,333 500x22 [HeffemCompPlayerStatsBlockTitle] Player Stats
+-7966,363 224x15 [] Average Rating
+-7917,386 67x16 [primary-text] Ben Ettienne
+-7775,386 24x16 [text] 8.22
+-7917,414 33x16 [primary-text] Rayan
+-7775,414 24x16 [text] 8.08
+-7917,442 85x16 [primary-text] Stefanos Tzimas
+-7775,442 24x16 [text] 8.01
+-7917,470 66x16 [primary-text] Paul Wanner
+-7775,470 24x16 [text] 7.99
+-7917,498 87x16 [primary-text] Davide Dal Molin
+-7775,498 24x16 [text] 7.87
+-7717,363 224x15 [] Goals
+-7667,386 85x16 [primary-text] Stefanos Tzimas
+-7518,386 25x16 [StatValue] 16
+-7667,414 83x16 [primary-text] Benjamin Šeško
+-7518,414 25x16 [StatValue] 11
+-7667,442 70x16 [primary-text] Xavier Parker
+-7518,442 25x16 [StatValue] 10
+-7667,470 67x16 [primary-text] Ben Ettienne
+-7518,470 25x16 [StatValue] 10
+-7667,498 75x16 [primary-text] Hrvoje Kuzmić
+-7518,498 25x16 [StatValue] 9
+-7966,541 224x15 [] Assists
+-7917,564 124x16 [primary-text] Ryan Kavuma-McQueen
+-7769,564 26x16 [StatValue] 8
+-7917,592 62x16 [primary-text] Jon Hudson
+-7769,592 26x16 [StatValue] 7
+-7917,620 63x16 [primary-text] Désiré Doué
+-7769,620 26x16 [StatValue] 6
+-7917,648 65x16 [primary-text] Eoin O'Reilly
+-7769,648 26x16 [StatValue] 6
+-7917,676 94x16 [primary-text] Kerim Alajbegović
+-7769,676 26x16 [StatValue] 6
+-7717,541 224x15 [] Key Passes
+-7667,564 69x16 [primary-text] Rayan Cherki
+-7518,564 25x16 [StatValue] 45
+-7667,592 60x16 [primary-text] Tim Ireland
+-7518,592 25x16 [StatValue] 45
+-7667,620 50x16 [primary-text] Endre Flø
+-7518,620 25x16 [StatValue] 45
+-7667,648 101x16 [primary-text] Gianluca Prestianni
+-7518,648 25x16 [StatValue] 42
+-7667,676 51x16 [primary-text] Jan Virgili
+-7518,676 25x16 [StatValue] 42
+-7966,718 224x15 [] Dribbles Made
+-7917,742 83x16 [primary-text] Yankuba Minteh
+-7769,742 26x16 [StatValue] 121
+-7917,770 87x16 [primary-text] Davide Dal Molin
+-7769,770 26x16 [StatValue] 83
+-7917,798 124x16 [primary-text] Ryan Kavuma-McQueen
+-7769,798 26x16 [StatValue] 67
+-7917,825 50x16 [primary-text] Endre Flø
+-7769,825 26x16 [StatValue] 62
+-7917,854 83x16 [primary-text] Ryunosuke Sato
+-7769,854 26x16 [StatValue] 56
+-7717,718 224x15 [] Tackles Won
+-7667,742 64x16 [primary-text] Louis Lemke
+-7518,742 25x16 [StatValue] 33
+-7667,770 64x16 [primary-text] Toib Heatley
+-7518,770 25x16 [StatValue] 32
+-7667,798 66x16 [primary-text] Miloš Kerkez
+-7518,798 25x16 [StatValue] 30
+-7667,825 95x16 [primary-text] Jozhua Vertrouwd
+-7518,825 25x16 [StatValue] 27
+-7667,854 64x16 [primary-text] Harry Banks
+-7518,854 25x16 [StatValue] 26
+-7966,896 224x15 [] Player of Match
+-7917,919 85x16 [primary-text] Stefanos Tzimas
+-7769,919 26x16 [StatValue] 4
+-7917,948 75x16 [primary-text] Hrvoje Kuzmić
+-7769,948 26x16 [StatValue] 3
+-7917,976 81x16 [primary-text] Samuele Inácio
+-7769,976 26x16 [StatValue] 3
+-7917,1003 87x16 [primary-text] Davide Dal Molin
+-7769,1003 26x16 [StatValue] 3
+-7917,1031 74x16 [primary-text] Jamal Musiala
+-7769,1031 26x16 [StatValue] 3
+-7717,896 224x15 [] Shutouts
+-7667,919 87x16 [primary-text] Florian Hellstern
+-7518,919 25x16 [StatValue] 5
+-7667,948 98x16 [primary-text] Marco Carnesecchi
+-7518,948 25x16 [StatValue] 5
+-7667,976 56x16 [primary-text] Beau Reus
+-7518,976 25x16 [StatValue] 5
+-7667,1003 69x16 [primary-text] Jan Zedníček
+-7518,1003 25x16 [StatValue] 4
+-7667,1031 124x16 [primary-text] Alex Kouto Horio Pisano
+-7518,1031 25x16 [StatValue] 4
+-7418,333 100x20 [primary-text] Transfer Overview
+-7409,380 75x16 [navigation-tab-title-text] Transfer News
+-7314,380 125x16 [navigation-tab-title-text] Head Coach Movements
+-7386,429 172x18 [] Transfer Window Closed
+-7206,430 54x15 [] 30 days left
+-7377,476 26x20 [TotalNumberText] 144
+-7377,496 52x15 [DealText] Done Deals
+-7225,476 51x20 [TotalSpentText] €2.23B
+-7225,496 52x15 [SpentText] Total Spent
+-7072,476 47x20 [NetSpentText] €568M
+-7072,496 48x15 [NetText] Net Spend
+-7096,542 122x15 [text] Net
+-7145,542 45x15 [text] Out
+-7193,542 43x15 [text] In
+-7401,541 23x16 [text] Team
+-7385,574 71x16 [primary-text] Bournemouth
+-7189,574 7x16 [count-text] 8
+-7141,574 7x16 [count-text] 8
+-7078,573 30x16 [cash-text] €29M
+-7385,614 60x16 [primary-text] Sunderland
+-7189,614 7x16 [count-text] 9
+-7141,614 14x16 [count-text] 15
+-7081,613 38x16 [cash-text] (€14M)
+-7385,654 43x16 [primary-text] Man Utd
+-7189,654 7x16 [count-text] 4
+-7141,654 14x16 [count-text] 17
+-7075,653 24x16 [cash-text] €1M
+-7385,694 48x16 [primary-text] Liverpool
+-7189,694 7x16 [count-text] 8
+-7141,694 14x16 [count-text] 11
+-7086,693 47x16 [cash-text] (€8.25M)
+-7385,734 30x16 [primary-text] Spurs
+-7189,734 7x16 [count-text] 8
+-7141,734 14x16 [count-text] 14
+-7081,733 38x16 [cash-text] (€68M)
+-7385,774 38x16 [primary-text] Wolves
+-7189,774 7x16 [count-text] 8
+-7141,774 14x16 [count-text] 16
+-7078,773 30x16 [cash-text] €49M
+-7385,814 45x16 [primary-text] Man City
+-7189,814 7x16 [count-text] 4
+-7141,814 14x16 [count-text] 15
+-7078,813 30x16 [cash-text] €69M
+-7385,854 55x16 [primary-text] Newcastle
+-7189,854 7x16 [count-text] 6
+-7141,854 7x16 [count-text] 9
+-7078,853 30x16 [cash-text] €88M
+-7385,894 43x16 [primary-text] Norwich
+-7189,894 7x16 [count-text] 6
+-7141,894 7x16 [count-text] 6
+-7083,893 40x16 [cash-text] €13.5M
+-7385,934 60x16 [primary-text] AFC Telford
+-7189,934 14x16 [count-text] 15
+-7141,934 14x16 [count-text] 40
+-7081,933 37x16 [cash-text] €147M
+-7385,974 42x16 [primary-text] Chelsea
+-7189,974 7x16 [count-text] 2
+-7141,974 14x16 [count-text] 15
+-7081,973 38x16 [cash-text] (€24M)
+-7385,1014 23x16 [primary-text] QPR
+-7189,1014 7x16 [count-text] 6
+-7141,1014 14x16 [count-text] 12
+-7078,1013 30x16 [cash-text] €60M
+-7385,1054 53x16 [primary-text] West Ham
+-7189,1054 7x16 [count-text] 9
+-7141,1054 14x16 [count-text] 11
+-7078,1053 30x16 [cash-text] €79M
+-7385,1094 40x16 [primary-text] Arsenal
+-7189,1094 7x16 [count-text] 2
+-7141,1094 14x16 [count-text] 14
+-7081,1093 38x16 [cash-text] (€55M)
+-7385,1134 45x16 [primary-text] Brighton
+-7189,1134 7x16 [count-text] 6
+-7141,1134 7x16 [count-text] 9
+-7078,1134 30x16 [cash-text] €72M
+-7385,1174 70x16 [primary-text] Southampton
+-7189,1174 14x16 [count-text] 14
+-7141,1174 7x16 [count-text] 8
+-7078,1174 30x16 [cash-text] €30M
+-7385,1214 41x16 [primary-text] Everton
+-7189,1214 7x16 [count-text] 7
+-7141,1214 14x16 [count-text] 16
+-7083,1214 40x16 [cash-text] €47.5M
+-7385,1254 56x16 [primary-text] Aston Villa
+-7189,1254 7x16 [count-text] 5
+-7141,1254 14x16 [count-text] 15
+-7083,1254 40x16 [cash-text] €38.5M
+-7385,1294 42x16 [primary-text] Ipswich
+-7189,1294 7x16 [count-text] 7
+-7141,1294 14x16 [count-text] 12
+-7078,1294 30x16 [cash-text] €34M
+-7385,1334 47x16 [primary-text] Coventry
+-7189,1334 14x16 [count-text] 10
+-7141,1334 14x16 [count-text] 13
+-7086,1334 47x16 [cash-text] (€21.5M)
+-9000,85 0x0 [navigation-tab-title-text] Matches & Results
+-8926,117 68x16 [label] First Division
+-8772,117 29x16 [Basic] Basic
+-8073,117 80x16 [label] Current Season
+-7920,117 131x16 [label] Wed 3rd Dec
+-7664,118 63x15 [text] Next Matches
+-7593,118 65x15 [text] Latest Results
+-8960,166 142x20 [NameText] Semi Final Group A
+-8948,202 28x15 [KickoffTime] 19:30
+-8500,203 30x16 [HomeTeamLeaguePosition] 2nd
+-8469,202 91x19 [primary-text] América de Cali
+-8264,204 11x15 [text] vs
+-8139,202 82x19 [primary-text] Deportivo Cali
+-8057,203 30x16 [AwayHasLeaguePosition] 1st
+-8948,252 28x15 [KickoffTime] 19:30
+-8534,253 30x16 [HomeTeamLeaguePosition] 3rd
+-8504,252 125x19 [primary-text] Internacional Palmira
+-8264,254 11x15 [text] vs
+-8139,252 87x19 [primary-text] Millonarios F.C.
+-8051,253 30x16 [AwayHasLeaguePosition] 4th
+-7632,302 67x20 [text] View Stage
+-8960,344 142x20 [NameText] Semi Final Group B
+-8948,380 28x15 [KickoffTime] 19:30
+-8507,381 30x16 [HomeTeamLeaguePosition] 1st
+-8477,380 98x19 [primary-text] Atlético Nacional
+-8264,382 11x15 [text] vs
+-8139,380 139x19 [primary-text] Internacional de Bogotá
+-8000,381 30x16 [AwayHasLeaguePosition] 2nd
+-8948,430 28x15 [KickoffTime] 19:30
+-8507,432 30x16 [HomeTeamLeaguePosition] 4th
+-8477,430 98x19 [primary-text] Once Caldas DAF
+-8264,433 11x15 [text] vs
+-8139,430 37x19 [primary-text] Junior
+-8102,432 30x16 [AwayHasLeaguePosition] 3rd
+-7632,480 67x20 [text] View Stage
+-7468,131 64x16 [] Semi Final
+-7488,148 530x16 [GroupNameLabel] Colombian First Division Second Phase Semi Final Group A
+-6986,172 14x15 [text] Pts
+-7017,172 11x15 [text] GD
+-7048,172 11x15 [text] Ag
+-7081,172 14x15 [text] For
+-7109,172 4x15 [text] L
+-7142,172 6x15 [text] D
+-7175,172 8x15 [text] W
+-7210,172 14x15 [text] Pld
+-7384,170 165x15 [text] Team
+-7428,170 40x15 [text] Inf
+-7484,170 52x15 [text] Pos
+-7488,188 29x28 [Position] 1
+-7428,194 7x15 [LeagueFateShortText] Q
+-7368,193 73x16 [primary-text] Deportivo Cali
+-7215,189 24x24 [] 5
+-7183,189 24x24 [] 4
+-7151,189 24x24 [] 1
+-7119,189 24x24 [] 0
+-7087,189 24x24 [] 9
+-7055,189 24x24 [] 3
+-7023,189 24x24 [] 6
+-6991,189 24x24 [] 13
+-7488,216 29x29 [Position] 2
+-7368,222 82x16 [primary-text] América de Cali
+-7215,217 24x25 [] 5
+-7183,217 24x25 [] 1
+-7151,217 24x25 [] 2
+-7119,217 24x25 [] 2
+-7087,217 24x25 [] 6
+-7055,217 24x25 [] 7
+-7023,217 24x25 [] -1
+-6991,217 24x25 [] 5
+-7488,244 29x28 [Position] 3
+-7368,250 113x16 [primary-text] Internacional Palmira
+-7215,246 24x24 [] 5
+-7183,246 24x24 [] 1
+-7151,246 24x24 [] 2
+-7119,246 24x24 [] 2
+-7087,246 24x24 [] 6
+-7055,246 24x24 [] 9
+-7023,246 24x24 [] -3
+-6991,246 24x24 [] 5
+-7488,272 29x28 [Position] 4
+-7368,278 78x16 [primary-text] Millonarios F.C.
+-7215,273 24x24 [] 5
+-7183,273 24x24 [] 0
+-7151,273 24x24 [] 3
+-7119,273 24x24 [] 2
+-7087,273 24x24 [] 5
+-7055,273 24x24 [] 7
+-7023,273 24x24 [] -2
+-6991,273 24x24 [] 3
+-7488,304 530x16 [GroupNameLabel] Colombian First Division Second Phase Semi Final Group B
+-6986,328 14x15 [text] Pts
+-7017,328 11x15 [text] GD
+-7048,328 11x15 [text] Ag
+-7081,328 14x15 [text] For
+-7109,328 4x15 [text] L
+-7142,328 6x15 [text] D
+-7175,328 8x15 [text] W
+-7210,328 14x15 [text] Pld
+-7428,327 209x15 [text] Team
+-7484,327 52x15 [text] Pos
+-7488,345 29x18 [Position] 1
+-7412,345 88x16 [primary-text] Atlético Nacional
+-7215,346 24x15 [] 5
+-7183,346 24x15 [] 4
+-7151,346 24x15 [] 0
+-7119,346 24x15 [] 1
+-7087,346 24x15 [] 9
+-7055,346 24x15 [] 5
+-7023,346 24x15 [] 4
+-6991,346 24x15 [] 12
+-7488,362 29x18 [Position] 2
+-7412,363 125x16 [primary-text] Internacional de Bogotá
+-7215,364 24x15 [] 5
+-7183,364 24x15 [] 4
+-7151,364 24x15 [] 0
+-7119,364 24x15 [] 1
+-7087,364 24x15 [] 7
+-7055,364 24x15 [] 3
+-7023,364 24x15 [] 4
+-6991,364 24x15 [] 12
+-7488,380 29x18 [Position] 3
+-7412,381 33x16 [primary-text] Junior
+-7215,382 24x15 [] 5
+-7183,382 24x15 [] 2
+-7151,382 24x15 [] 0
+-7119,382 24x15 [] 3
+-7087,382 24x15 [] 6
+-7055,382 24x15 [] 8
+-7023,382 24x15 [] -2
+-6991,382 24x15 [] 6
+-7488,398 29x18 [Position] 4
+-7412,399 88x16 [primary-text] Once Caldas DAF
+-7215,400 24x15 [] 5
+-7183,400 24x15 [] 0
+-7151,400 24x15 [] 0
+-7119,400 24x15 [] 5
+-7087,400 24x15 [] 3
+-7055,400 24x15 [] 9
+-7023,400 24x15 [] -6
+-6991,400 24x15 [] 0
+-7477,1132 24x15 [text] Qual.
+1845,140 110x20 [text] Premier League
+1963,140 28x20 [text] ( 6 )
+1823,161 167x16 [text] Wednesday 3rd December 2036
+1794,195 56x16 [primary-text] Aston Villa
+1891,195 31x16 [text] 20:00
+1962,195 60x16 [primary-text] Sunderland
+1808,230 42x16 [primary-text] Chelsea
+1891,230 31x16 [text] 20:00
+1962,230 43x16 [primary-text] Man Utd
+1808,265 42x16 [primary-text] Ipswich
+1891,265 31x16 [text] 20:00
+1962,265 23x16 [primary-text] QPR
+1805,300 45x16 [primary-text] Man City
+1891,300 31x16 [text] 20:00
+1962,300 41x16 [primary-text] Everton
+1795,335 55x16 [primary-text] Newcastle
+1891,335 31x16 [text] 20:00
+1962,335 40x16 [primary-text] Arsenal
+1812,370 38x16 [primary-text] Wolves
+1891,370 31x16 [text] 20:00
+1962,370 53x16 [primary-text] West Ham
+1845,468 110x20 [text] Premier League
+1963,468 28x20 [text] ( 4 )
+1830,489 151x16 [text] Tuesday 2nd December 2036
+1779,523 71x16 [primary-text] Bournemouth
+1892,523 28x16 [text] 6 - 0
+1962,523 70x16 [primary-text] Southampton
+1805,558 45x16 [primary-text] Brighton
+1892,558 28x16 [text] 0 - 2
+1962,558 43x16 [primary-text] Norwich
+1802,593 48x16 [primary-text] Liverpool
+1892,593 28x16 [text] 3 - 2
+1962,593 47x16 [primary-text] Coventry
+1820,628 30x16 [primary-text] Spurs
+1892,628 28x16 [text] 0 - 2
+1962,628 60x16 [primary-text] AFC Telford
+1763,795 287x24 [SubTitle] Predicted League Table
+1810,825 231x15 [text] Team
+1767,825 39x15 [text] Pos.
+1767,850 7x16 [] 1
+1826,850 45x16 [] Man City
+1767,878 7x16 [] 2
+1826,878 30x16 [] Spurs
+1767,906 7x16 [] 3
+1826,906 43x16 [] Man Utd
+1767,934 7x16 [] 4
+1826,934 45x16 [] Brighton
+1767,962 7x16 [] 5
+1826,962 42x16 [] Chelsea
+1767,989 7x16 [] 6
+1826,989 48x16 [] Liverpool
+1767,1018 7x16 [] 7
+1826,1018 56x16 [] Aston Villa
+1767,1046 7x16 [] 8
+1826,1046 41x16 [] Everton
+1767,1074 7x16 [] 9
+1826,1074 60x16 [] AFC Telford
+1767,1102 14x16 [] 10
+1826,1102 40x16 [] Arsenal
+1767,1130 14x16 [] 11
+1826,1130 55x16 [] Newcastle
+1767,1158 14x16 [] 12
+1826,1158 43x16 [] Norwich
+1767,1185 14x16 [] 13
+1826,1185 60x16 [] Sunderland
+1767,1214 14x16 [] 14
+1826,1214 38x16 [] Wolves
+1767,1242 14x16 [] 15
+1826,1242 42x16 [] Ipswich
+1767,1270 14x16 [] 16
+1826,1270 53x16 [] West Ham
+70,122 81x16 [label] Premier League
+237,122 69x16 [label] League Table
+362,122 38x16 [label] Overall
+1491,122 130x16 [label] Current Season
+1666,163 22x15 [text] Form
+1614,163 14x15 [text] Pts
+1584,163 11x15 [text] GD
+1552,163 11x15 [text] Ag
+1519,163 14x15 [text] For
+1487,163 12x15 [text] Lst
+1453,163 16x15 [text] Drn
+1420,163 19x15 [text] Won
+1390,163 14x15 [text] Pld
+140,163 1241x15 [text] Team
+96,163 41x15 [text] Inf
+40,163 51x15 [text] Pos
+36,184 29x24 [Position] 1
+156,187 30x16 [primary-text] Spurs
+1385,185 24x20 [] 13
+1417,185 24x20 [] 8
+1449,185 24x20 [] 3
+1481,185 24x20 [] 2
+1514,185 24x20 [] 28
+1545,185 24x20 [] 14
+1577,185 24x20 [] 14
+1609,185 24x20 [] 27
+36,207 29x24 [Position] 2
+156,211 60x16 [primary-text] Sunderland
+1385,209 24x20 [] 12
+1417,209 24x20 [] 8
+1449,209 24x20 [] 1
+1481,209 24x20 [] 3
+1514,209 24x20 [] 33
+1545,209 24x20 [] 19
+1577,209 24x20 [] 14
+1609,209 24x20 [] 25
+36,231 29x24 [Position] 3
+156,235 60x16 [primary-text] AFC Telford
+1385,233 24x21 [] 13
+1417,233 24x21 [] 7
+1449,233 24x21 [] 4
+1481,233 24x21 [] 2
+1514,233 24x21 [] 24
+1545,233 24x21 [] 11
+1577,233 24x21 [] 13
+1609,233 24x21 [] 25
+36,256 29x24 [Position] 4
+156,259 42x16 [primary-text] Chelsea
+1385,257 24x20 [] 13
+1417,257 24x20 [] 7
+1449,257 24x20 [] 4
+1481,257 24x20 [] 2
+1514,257 24x20 [] 21
+1545,257 24x20 [] 13
+1577,257 24x20 [] 8
+1609,257 24x20 [] 25
+36,279 29x24 [Position] 5
+156,283 48x16 [primary-text] Liverpool
+1385,281 24x21 [] 14
+1417,281 24x21 [] 7
+1449,281 24x21 [] 4
+1481,281 24x21 [] 3
+1514,281 24x21 [] 28
+1545,281 24x21 [] 25
+1577,281 24x21 [] 3
+1609,281 24x21 [] 25
+36,304 29x24 [Position] 6
+156,307 43x16 [primary-text] Man Utd
+1385,305 24x20 [] 13
+1417,305 24x20 [] 7
+1449,305 24x20 [] 2
+1481,305 24x20 [] 4
+1514,305 24x20 [] 30
+1545,305 24x20 [] 28
+1577,305 24x20 [] 2
+1609,305 24x20 [] 23
+36,327 29x24 [Position] 7
+156,331 71x16 [primary-text] Bournemouth
+1385,329 24x20 [] 14
+1417,329 24x20 [] 6
+1449,329 24x20 [] 4
+1481,329 24x20 [] 4
+1514,329 24x20 [] 36
+1545,329 24x20 [] 23
+1577,329 24x20 [] 13
+1609,329 24x20 [] 22
+36,351 29x24 [Position] 8
+156,355 38x16 [primary-text] Wolves
+1385,353 24x21 [] 13
+1417,353 24x21 [] 7
+1449,353 24x21 [] 1
+1481,353 24x21 [] 5
+1514,353 24x21 [] 26
+1545,353 24x21 [] 17
+1577,353 24x21 [] 9
+1609,353 24x21 [] 22
+36,376 29x24 [Position] 9
+156,379 40x16 [primary-text] Arsenal
+1385,377 24x20 [] 13
+1417,377 24x20 [] 6
+1449,377 24x20 [] 4
+1481,377 24x20 [] 3
+1514,377 24x20 [] 19
+1545,377 24x20 [] 20
+1577,377 24x20 [] -1
+1609,377 24x20 [] 22
+36,399 29x24 [Position] 10
+156,403 43x16 [primary-text] Norwich
+1385,401 24x21 [] 14
+1417,401 24x21 [] 7
+1449,401 24x21 [] 0
+1481,401 24x21 [] 7
+1514,401 24x21 [] 24
+1545,401 24x21 [] 29
+1577,401 24x21 [] -5
+1609,401 24x21 [] 21
+36,424 29x24 [Position] 11
+156,427 23x16 [primary-text] QPR
+1385,425 24x20 [] 13
+1417,425 24x20 [] 6
+1449,425 24x20 [] 2
+1481,425 24x20 [] 5
+1514,425 24x20 [] 20
+1545,425 24x20 [] 16
+1577,425 24x20 [] 4
+1609,425 24x20 [] 20
+36,447 29x24 [Position] 12
+156,451 45x16 [primary-text] Man City
+1385,449 24x20 [] 12
+1417,449 24x20 [] 6
+1449,449 24x20 [] 1
+1481,449 24x20 [] 5
+1514,449 24x20 [] 25
+1545,449 24x20 [] 21
+1577,449 24x20 [] 4
+1609,449 24x20 [] 19
+36,471 29x24 [Position] 13
+156,475 45x16 [primary-text] Brighton
+1385,473 24x21 [] 14
+1417,473 24x21 [] 5
+1449,473 24x21 [] 4
+1481,473 24x21 [] 5
+1514,473 24x21 [] 19
+1545,473 24x21 [] 20
+1577,473 24x21 [] -1
+1609,473 24x21 [] 19
+36,496 29x24 [Position] 14
+156,499 53x16 [primary-text] West Ham
+1385,497 24x20 [] 13
+1417,497 24x20 [] 4
+1449,497 24x20 [] 3
+1481,497 24x20 [] 6
+1514,497 24x20 [] 20
+1545,497 24x20 [] 22
+1577,497 24x20 [] -2
+1609,497 24x20 [] 15
+36,519 29x24 [Position] 15
+156,523 56x16 [primary-text] Aston Villa
+1385,521 24x21 [] 13
+1417,521 24x21 [] 2
+1449,521 24x21 [] 7
+1481,521 24x21 [] 4
+1514,521 24x21 [] 15
+1545,521 24x21 [] 21
+1577,521 24x21 [] -6
+1609,521 24x21 [] 13
+36,544 29x24 [Position] 16
+156,547 55x16 [primary-text] Newcastle
+1385,545 24x20 [] 13
+1417,545 24x20 [] 2
+1449,545 24x20 [] 5
+1481,545 24x20 [] 6
+1514,545 24x20 [] 24
+1545,545 24x20 [] 26
+1577,545 24x20 [] -2
+1609,545 24x20 [] 11
+36,567 29x24 [Position] 17
+156,571 70x16 [primary-text] Southampton
+1385,569 24x20 [] 14
+1417,569 24x20 [] 2
+1449,569 24x20 [] 5
+1481,569 24x20 [] 7
+1514,569 24x20 [] 18
+1545,569 24x20 [] 31
+1577,569 24x20 [] -13
+1609,569 24x20 [] 11
+36,591 29x24 [Position] 18
+156,595 41x16 [primary-text] Everton
+1385,593 24x21 [] 13
+1417,593 24x21 [] 1
+1449,593 24x21 [] 4
+1481,593 24x21 [] 8
+1514,593 24x21 [] 16
+1545,593 24x21 [] 29
+1577,593 24x21 [] -13
+1609,593 24x21 [] 7
+36,616 29x24 [Position] 19
+156,619 47x16 [primary-text] Coventry
+1385,617 24x20 [] 14
+1417,617 24x20 [] 2
+1449,617 24x20 [] 1
+1481,617 24x20 [] 11
+1514,617 24x20 [] 12
+1545,617 24x20 [] 31
+1577,617 24x20 [] -19
+1609,617 24x20 [] 7
+36,639 29x24 [Position] 20
+156,643 42x16 [primary-text] Ipswich
+1385,641 24x21 [] 13
+1417,641 24x21 [] 1
+1449,641 24x21 [] 3
+1481,641 24x21 [] 9
+1514,641 24x21 [] 15
+1545,641 24x21 [] 37
+1577,641 24x21 [] -22
+1609,641 24x21 [] 6
+47,1132 19x15 [text] UCL
+83,1132 19x15 [text] UEL
+121,1132 18x15 [text] Rel.
+-8850,127 185x36 [] AFC Telford United
+-8660,136 73x16 [text] (ID: 8604272)
+-8830,166 42x16 [] England
+-8782,166 4x16 [] ·
+-8772,166 81x16 [] Premier League
+-8850,190 30x24 [HeffemClubFactKey0] Status
+-8811,194 72x16 [] Professional
+-8718,190 51x24 [HeffemClubFactKey1] Reputation
+-8626,194 48x16 [] National
+-8850,214 34x24 [HeffemClubSquadKey0] Players
+-8807,219 14x16 [HeffemClubSquadText0] 27
+-8771,214 57x24 [HeffemClubSquadKey1] Average Age
+-8706,219 14x16 [HeffemClubSquadText1] 23
+-8670,214 75x24 [HeffemClubSquadKey2] Estimated Value
+-8587,219 80x16 [HeffemClubValueText] €1.4B - €1.7B
+-7918,131 109x18 [HeffemClubCardTitle0] SEASON
+-7918,149 109x63 [HeffemClubPosition] 3rd
+-7918,211 109x16 [HeffemClubDivision] Premier League
+-7785,139 149x15 [HeffemClubLastKey] LAST RESULT
+-7786,157 118x17 [HeffemClubLastOpponent] Spurs
+-7786,134 0x0 [HeffemClubLastHome] Spurs
+-7612,145 33x24 [] 0 - 2
+-7785,190 149x16 [HeffemClubNextKey] NEXT MATCH
+-7786,209 118x17 [] Premier League
+-7627,198 105x21 [] Ipswich
+-7627,198 0x0 [] IPS
+-7357,100 38x106 [HeffemClubTopNumber] 6
+-7410,142 0x0 [HeffemClubTopStat] 6 Goals
+-7410,148 84x42 [HeffemClubTopBig] 6
+-7410,190 84x15 [HeffemClubTopUnit] Goals
+-7463,217 95x21 [primary-text] Pedro Henrique
+-7478,127 152x15 [HeffemClubTopKey0] TOP GOALSCORER
+-7201,100 68x106 [HeffemClubTopNumber] 10
+-7226,142 0x0 [HeffemClubTopStat] 8 Assists
+-7226,148 84x42 [HeffemClubTopBig] 8
+-7226,190 84x15 [HeffemClubTopUnit] Assists
+-7279,217 35x21 [primary-text] Diego
+-7294,127 152x15 [HeffemClubTopKey1] MOST ASSISTS
+-7018,100 68x106 [HeffemClubTopNumber] 10
+-7042,142 0x0 [HeffemClubTopStat] 7.85
+-7042,155 84x42 [HeffemClubTopBig] 7.85
+-7095,217 35x21 [primary-text] Diego
+-7110,127 152x15 [HeffemClubTopKey2] AVG. RATING
+-8946,291 51x22 [HeffemClubFacilitiesTitle] FACILITIES
+-8946,498 463x32 [HeffemClubStadiumName] AFC Telford Stadium
+-8946,533 41x15 [HeffemClubStadiumCapacityKey] Capacity
+-8900,532 106x16 [HeffemClubStadiumCapacity] 29,500 all-seater
+-8938,564 38x28 [HeffemFacilityKey0] Training
+-8700,564 27x28 [HeffemFacilityKey1] Youth
+-8938,596 87x29 [HeffemFacilityKey2] Youth Recruitment
+-8784,603 51x14 [description] Exceptional
+-8700,596 72x29 [HeffemFacilityKey3] Youth Coaching
+-8545,603 51x14 [description] Exceptional
+-8938,628 90x28 [HeffemFacilityKey4] Corporate Facilities
+-8773,634 40x14 [description] Excellent
+-8700,628 70x28 [HeffemFacilityKey5] Field Condition
+-8526,634 32x14 [description] Perfect
+-8946,693 411x22 [HeffemClubMatchesTitle] MATCHES
+-8936,735 70x15 [FixtureDate] Thu 6/11
+-8856,734 0x0 [primary-text] UEFA Europa League
+-8811,734 51x16 [primary-text] Shakhtar
+-8579,731 16x22 [FixtureVenueShort] A
+-8563,732 24x20 [HeffemResultLetter1] W
+-8531,734 28x16 [FixtureResultScore] 1 - 2
+-8936,772 70x15 [FixtureDate] Sun 9/11
+-8856,772 0x0 [primary-text] Premier League
+-8811,772 62x16 [primary-text] Aston Villa
+-8579,769 16x22 [FixtureVenueShort] H
+-8563,770 24x20 [HeffemResultLetter9] D
+-8531,772 28x16 [FixtureResultScore] 0 - 0
+-8936,811 70x15 [FixtureDate] Sat 22/11
+-8856,810 0x0 [primary-text] Premier League
+-8811,811 45x16 [primary-text] Chelsea
+-8579,807 16x21 [FixtureVenueShort] A
+-8563,808 24x20 [HeffemResultLetter1] W
+-8531,810 28x16 [FixtureResultScore] 1 - 2
+-8936,849 70x15 [FixtureDate] Thu 27/11
+-8856,848 0x0 [primary-text] UEFA Europa League
+-8811,848 29x16 [primary-text] LOSC
+-8579,845 16x22 [FixtureVenueShort] H
+-8563,846 24x20 [HeffemResultLetter1] W
+-8531,848 28x16 [FixtureResultScore] 3 - 2
+-8936,887 70x15 [FixtureDate] Tue 2/12
+-8856,886 0x0 [primary-text] Premier League
+-8811,887 33x16 [primary-text] Spurs
+-8579,883 16x22 [FixtureVenueShort] A
+-8563,884 24x20 [HeffemResultLetter1] W
+-8531,886 28x16 [FixtureResultScore] 0 - 2
+-8936,925 70x15 [FixtureDate] Sat 6/12
+-8856,924 0x0 [primary-text] Premier League
+-8810,925 39x16 [primary-text] Ipswich
+-8579,922 16x22 [FixtureVenueShort] A
+-8543,922 40x22 [FixtureTime] 12:30
+-8936,963 70x15 [FixtureDate] Thu 11/12
+-8856,962 0x0 [primary-text] UEFA Europa League
+-8810,963 42x16 [primary-text] Beşiktaş
+-8579,959 16x22 [FixtureVenueShort] A
+-8543,959 40x22 [FixtureTime] 20:00
+-8936,1001 70x15 [FixtureDate] Sun 14/12
+-8856,1000 0x0 [primary-text] Premier League
+-8810,1000 66x16 [primary-text] Southampton
+-8579,997 16x22 [FixtureVenueShort] H
+-8543,997 40x22 [FixtureTime] 16:30
+-8936,1038 70x15 [FixtureDate] Wed 17/12
+-8856,1038 0x0 [primary-text] Carabao Cup
+-8810,1038 53x16 [primary-text] Aston Villa
+-8579,1035 16x22 [FixtureVenueShort] H
+-8543,1035 40x22 [FixtureTime] 20:00
+-8936,1077 70x15 [FixtureDate] Sat 20/12
+-8856,1076 0x0 [primary-text] Premier League
+-8810,1076 36x16 [primary-text] Wolves
+-8579,1073 16x22 [FixtureVenueShort] A
+-8543,1073 40x22 [FixtureTime] 20:00
+-8443,292 463x22 [HeffemClubLineupTitle] LINEUP
+-8198,733 18x16 [] 1
+-8241,751 60x16 [] Zedníček
+-8241,767 24x13 [] GK
+-8213,767 32x13 [] 7.04
+-8025,653 18x16 [] 3
+-8060,639 7x13 [] 4
+-8058,655 6x13 [] 1
+-8058,671 40x16 [] Júnior
+-8067,687 24x13 [] DR
+-8040,687 31x13 [] 7.59
+-8141,653 18x16 [] 4
+-8173,639 6x13 [] 1
+-8175,655 7x13 [] 3
+-8179,671 51x16 [] Juninho
+-8184,687 24x13 [] DC
+-8156,687 33x13 [] 6.98
+-8287,644 46x14 [] 14
+-8293,653 7x13 [] 3
+-8297,670 57x16 [] Lemaitre
+-8300,687 24x13 [] DC
+-8272,687 33x13 [] 6.93
+-8372,653 18x16 [] 2
+-8406,639 6x13 [] 1
+-8406,655 6x13 [] 1
+-8411,671 50x16 [] Heatley
+-8415,687 23x13 [] DL
+-8389,687 32x13 [] 7.06
+-8138,587 18x16 [] 6
+-8173,574 7x13 [] 6
+-8172,588 7x13 [] 2
+-8181,605 59x16 [] Henrique
+-8182,622 26x13 [] DM
+-8152,622 32x13 [] 7.36
+-8259,587 18x16 [] 8
+-8293,574 7x13 [] 2
+-8293,588 7x13 [] 2
+-8291,605 39x16 [] Banks
+-8303,622 26x13 [] DM
+-8273,622 32x13 [] 7.39
+-8044,442 18x16 [] 27
+-8079,428 7x13 [] 4
+-8079,443 7x13 [] 6
+-8078,460 42x16 [] Sharifi
+-8091,476 33x13 [] AMR
+-8054,476 31x13 [] 7.69
+-8198,442 18x16 [] 10
+-8233,428 7x13 [] 6
+-8233,443 7x13 [] 8
+-8230,460 38x16 [] Diego
+-8245,476 34x13 [] AMC
+-8208,476 31x13 [] 7.85
+-8352,442 18x16 [] 17
+-8387,428 7x13 [] 3
+-8386,443 7x13 [] 2
+-8391,460 52x16 [] Derouet
+-8400,476 33x13 [] AML
+-8364,476 32x13 [] 7.29
+-8198,362 18x16 [] 29
+-8233,349 7x13 [] 4
+-8232,363 7x13 [] 2
+-8226,380 31x16 [] Neto
+-8241,396 23x13 [] ST
+-8215,396 33x13 [] 6.84
+-8443,829 90x18 [primary-text] First Team Squad
+-8042,867 48x15 [text] Rating
+-8046,863 0x0 [] Average Rating
+-8137,867 75x15 [text] Position
+-8141,863 0x0 [] Position
+-8289,867 142x15 [text] Name
+-8346,867 47x15 [text] Inf
+-8350,863 0x0 [] Player Status Information
+-8439,867 68x15 [text] Picked
+-8443,863 0x0 [] Position Selected
+-8413,892 16x20 [RoleName] GK
+-8337,895 15x15 [] Slt
+-8275,894 60x16 [primary-text] J. Zedníček
+-8137,894 16x16 [text] GK
+-8033,894 24x16 [text] 7.03
+-8413,922 26x20 [RoleName] D (R)
+-8340,925 21x15 [] Wnt
+-8275,924 78x16 [primary-text] Gilberto Júnior
+-8137,924 26x16 [text] D (R)
+-8033,924 24x16 [text] 7.59
+-8413,952 25x20 [RoleName] D (C)
+-8340,954 21x15 [] Wnt
+-8275,954 42x16 [primary-text] Juninho
+-8137,954 25x16 [text] D (C)
+-8033,954 24x16 [text] 6.98
+-8413,982 25x20 [RoleName] D (C)
+-8337,985 14x15 [] PR
+-8275,984 58x16 [primary-text] L. Lemaitre
+-8137,984 25x16 [text] D (C)
+-8033,984 24x16 [text] 6.92
+-8413,1012 24x20 [RoleName] D (L)
+-8340,1015 21x15 [] Wnt
+-8275,1014 51x16 [primary-text] T. Heatley
+-8137,1014 60x16 [text] D/WB/M (L)
+-8033,1014 24x16 [text] 7.05
+-8413,1042 17x20 [RoleName] DM
+-8340,1045 21x15 [] Wnt
+-8275,1044 82x16 [primary-text] Pedro Henrique
+-8137,1044 50x16 [text] DM, M (C)
+-8033,1044 24x16 [text] 7.36
+-8413,1072 17x20 [RoleName] DM
+-8275,1074 47x16 [primary-text] H. Banks
+-8137,1074 50x16 [text] DM, M (C)
+-8033,1074 24x16 [text] 7.38
+-8413,1102 34x20 [RoleName] AM (R)
+-8340,1105 21x15 [] Wnt
+-8275,1104 47x16 [primary-text] S. Sharifi
+-8137,1104 34x16 [text] AM (R)
+-8033,1104 24x16 [text] 7.69
+-8413,1132 34x20 [RoleName] AM (C)
+-8337,1135 15x15 [] Inj
+-8275,1134 29x16 [primary-text] Diego
+-8137,1134 47x16 [text] M/AM (C)
+-8033,1134 24x16 [text] 7.84
+-7940,292 435x22 [HeffemClubPeopleTitle] KEY PEOPLE
+-7874,325 310x15 [HeffemCoachRole] HEAD COACH
+-7874,341 120x24 [primary-text] Florentin Claudiu
+-7852,369 41x15 [primary-text] Romania
+-7800,369 48x15 [HeffemCoachValue5] 2654 days
+-7556,330 51x36 [HeffemCoachValue4] 48%
+-7527,366 22x15 [HeffemCoachKey4] Wins
+-7940,409 21x16 [HeffemCoachValue0] 354
+-7915,410 39x15 [HeffemCoachKey0] Matches
+-7700,409 21x16 [HeffemCoachValue1] 170
+-7675,410 23x15 [HeffemCoachKey1] Wins
+-7631,409 14x16 [HeffemCoachValue2] 73
+-7613,410 29x15 [HeffemCoachKey2] Draws
+-7561,409 21x16 [HeffemCoachValue3] 111
+-7536,410 31x15 [HeffemCoachKey3] Losses
+-7931,445 170x14 [HeffemKeyRole] KEY PLAYER
+-7845,415 90x141 [HeffemKeyNumber] 10
+-7913,572 35x21 [primary-text] Diego
+-7931,596 0x0 [primary-text] Spain
+-7908,597 31x15 [HeffemKeyPosition] AM (C)
+-7913,616 7x15 [HeffemKeyGoals] 6
+-7884,616 7x15 [HeffemKeyAssists] 8
+-7793,615 24x16 [text] 7.85
+-7683,442 127x13 [HeffemPersonRole0] CAPTAIN
+-7665,456 33x18 [primary-text] Banks
+-7683,477 0x0 [primary-text] Germany
+-7661,478 44x15 [HeffemPersonPosition0] DM, M (C)
+-7547,460 24x16 [text] 7.39
+-7683,512 127x13 [HeffemPersonRole1] VICE-CAPTAIN
+-7665,527 30x18 [primary-text] Diego
+-7683,547 0x0 [primary-text] Spain
+-7661,548 31x15 [HeffemPersonPosition1] AM (C)
+-7547,530 24x16 [text] 7.85
+-7683,582 127x13 [HeffemPersonRole2] BEST PROSPECT
+-7665,597 60x18 [primary-text] Blenkinsop
+-7683,617 0x0 [primary-text] England
+-7661,617 23x15 [HeffemPersonPosition2] D (R)
+-7539,604 7x8 [] -
+-7940,676 435x22 [HeffemClubKitsTitle] UNIFORMS
+-7881,912 26x16 [HeffemClubKitCaption0] Home
+-7735,912 24x16 [HeffemClubKitCaption1] Away
+-7589,912 23x16 [HeffemClubKitCaption2] Third
+-7954,280 0x0 [HeffemClubLegendsTitle] LEGENDS
+-7465,292 501x22 [HeffemClubFinancesTitle] FINANCES
+-7465,317 38x15 [HeffemFinanceKey0] Balance
+-7016,317 52x15 [HeffemFinanceKey1] Projections
+-7465,332 113x34 [HeffemFinanceValue0] €130,471,204
+-7014,332 50x16 [HeffemFinanceValue1] €86.99M
+-7465,429 50x16 [HeffemFinanceValue2] €66.54M
+-7411,429 35x15 [HeffemFinanceKey2] Income
+-7067,429 42x16 [HeffemFinanceValue3] €4.48M
+-7020,429 56x15 [HeffemFinanceKey3] Expenditure
+-7465,470 125x15 [HeffemFinanceKey5] Transfer Budget Remaining
+-7014,465 50x25 [HeffemFinanceValue5] €48.59M
+-7465,498 74x15 [HeffemFinanceKey4] Transfer Budget
+-6997,498 33x15 [HeffemFinanceValue4] €135M
+-7465,528 67x15 [HeffemFinanceKey7] Current Salary
+-7025,523 61x25 [HeffemFinanceValue7] €191M p/a
+-7465,556 68x15 [HeffemFinanceKey6] Payroll Budget
+-7015,556 51x15 [HeffemFinanceValue6] €198M p/a
+-7465,612 501x22 [HeffemClubTransfersTitle] TRANSFERS
+-7465,646 41x27 [] €517M
+-7419,650 11x23 [] In
+-7008,646 44x27 [] €370M
+-7037,650 23x23 [] Out
+-7457,687 130x0 [label] Season 2036/37
+-7457,687 0x0 [label] All Transfers
+-7330,692 96x14 [text] Fee
+-7374,692 34x14 [text] From
+-7461,692 78x14 [text] Player
+-7447,723 39x14 [primary-text] C. Gaona
+-7378,723 0x0 [primary-text] CEN
+-7334,723 33x14 [text] €32.5M
+-7292,723 32x14 [text] (€43M)
+-7447,758 44x14 [primary-text] S. Klemen
+-7378,758 0x0 [primary-text] RUD
+-7334,758 20x14 [text] €3M
+-7447,794 24x14 [primary-text] R. Zie
+-7378,794 0x0 [primary-text] CFC
+-7334,794 20x14 [text] €5M
+-7447,830 56x14 [primary-text] B. San Julián
+-7378,829 0x0 [primary-text] DEP
+-7334,830 25x14 [text] €73M
+-7300,830 32x14 [text] (€79M)
+-7447,866 49x14 [primary-text] L. Lemaitre
+-7378,865 0x0 [primary-text] CRY
+-7334,866 25x14 [text] €44M
+-7300,866 32x14 [text] (€52M)
+-7447,903 50x14 [primary-text] Kuzey Aksu
+-7378,903 16x14 [text] N/A
+-7334,903 12x14 [text] €0
+-7447,939 38x14 [primary-text] V. Tamás
+-7378,937 0x0 [primary-text] TSC
+-7334,939 29x14 [text] €500K
+-7447,975 38x14 [primary-text] H. Banks
+-7378,974 0x0 [primary-text] VFB
+-7334,975 31x14 [text] €147M
+-7075,692 96x14 [text] Fee
+-7119,692 34x14 [text] To
+-7206,692 77x14 [text] Player
+-7192,723 52x14 [primary-text] M. Nyirenda
+-7123,723 0x0 [primary-text] AVL
+-7079,717 25x14 [text] €75M
+-7079,736 51x14 [secondary-text] €20M profit
+-7192,758 57x14 [primary-text] E. Szymański
+-7123,758 0x0 [primary-text] BUR
+-7079,758 33x14 [text] On loan
+-7192,794 40x14 [primary-text] M. Hadaš
+-7123,794 0x0 [primary-text] HUD
+-7079,794 33x14 [text] On loan
+-7192,830 36x14 [primary-text] A. Fevre
+-7123,829 0x0 [primary-text] GNK
+-7079,830 12x14 [text] €0
+-7192,866 42x14 [primary-text] F. Moreira
+-7123,865 0x0 [primary-text] MFC
+-7079,866 33x14 [text] On loan
+-7192,903 60x14 [primary-text] E. Siņeļņikovs
+-7123,901 0x0 [primary-text] CAR
+-7079,903 33x14 [text] On loan
+-7192,939 69x14 [primary-text] Gönenç Mentese
+-7123,937 0x0 [primary-text] CAR
+-7079,939 33x14 [text] On loan
+-7192,975 44x14 [primary-text] J. Thomas
+-7123,974 0x0 [primary-text] LUT
+-7079,975 33x14 [text] On loan
+-7465,687 0x0 [InCash] €517M
+-7465,687 0x0 [OutCash] €370M
+-7940,1006 437x22 [HeffemClubHonoursTitle] TROPHIES
+-7940,1036 0x0 [HeffemCompId] 11
+-7940,1036 0x0 [] 1
+-7940,1036 0x0 [] Premier League Runner-Up
+-7901,1040 1x1 [HeffemCompId] 13
+-7914,1119 13x20 [] 1
+-7901,1123 86x14 [] Sky Bet League One
+-7772,1036 0x0 [HeffemCompId] 109201
+-7772,1036 0x0 [] 2
+-7772,1036 0x0 [] Enterprise National League Third Placed
+-7733,1040 1x1 [HeffemCompId] 5123054
+-7739,1119 13x20 [] 1
+-7726,1123 72x14 [] Enterprise North
+-7565,1040 1x1 [HeffemCompId] 109202
+-7557,1119 13x20 [] 3
+-7544,1123 43x14 [] FA Trophy
+-7436,1036 0x0 [HeffemCompId] 5103716
+-7436,1036 0x0 [] 1
+-7436,1036 0x0 [] English Northern Premier League Premier Division Third Placed
+-7436,1036 0x0 [HeffemCompId] 94048275
+-7436,1036 0x0 [] 1
+-7436,1036 0x0 [] English Southern League Premier Central Runner-Up
+-7397,1040 2x1 [HeffemCompId] 109203
+-7419,1119 13x20 [] 1
+-7406,1123 102x14 [] Conference League Cup
+-7268,1036 0x0 [HeffemCompId] 5103715
+-7268,1036 0x0 [] 1
+-7268,1036 0x0 [] English Southern League Premier Division Third Placed
+-7268,1036 0x0 [HeffemCompId] 5111906
+-7268,1036 0x0 [] 1
+-7268,1036 0x0 [] English Northern Premier League First Division Third Placed
+-7229,1040 1x1 [HeffemCompId] 94029475
+-7246,1119 13x20 [] 1
+-7232,1123 92x14 [] Southern League Cup
+-7464,1006 500x22 [HeffemClubRivalsTitle] RIVALRIES
+-7455,1041 108x14 [] Fierce · Local
+-7455,1126 108x18 [] Shrewsbury
+-7323,1041 108x14 [] Fierce · Local
+-7323,1126 108x18 [] Kidderminster
+-7191,1041 108x14 [] Fierce · Local
+-7191,1126 108x18 [] Wolves
+-7059,1041 108x14 [] Other · Local
+-7059,1126 108x18 [] Wrexham
+-6926,1041 108x14 [] Other · Local
+-6926,1126 108x18 [] Hednesford
+-6794,1041 108x14 [] Other · Local
+-6794,1126 108x18 [] Stafford
+-6662,1041 108x14 [] Other · Local
+-6662,1126 108x18 [] Tamworth
+-6530,1041 107x14 [] Other · Competitive
+-6530,1126 107x18 [] Fleetwood
+-6398,1041 108x14 [] Other · Local
+-6398,1126 108x18 [] Chester
+-6266,1041 108x14 [] Other · Local
+-6266,1126 108x18 [] Solihull Moors
+0,0 0x0 [] PORTAL
+0,0 0x0 [] Portal
+0,0 0x0 [] Messages
+0,0 0x0 [] Calendar
+0,0 0x0 [] Calendar
+0,0 0x0 [] Competitions
+0,0 0x0 [] Competitions Hub
+0,0 0x0 [] News
+0,0 0x0 [] Agenda
+0,0 0x0 [] CAREER
+0,0 0x0 [] Career
+0,0 0x0 [] Head Coach Vacancies
+0,0 0x0 [] SQUAD
+0,0 0x0 [] Squad
+0,0 0x0 [] Dynamics
+0,0 0x0 [] Tactics
+0,0 0x0 [] Data Hub
+0,0 0x0 [] Training
+0,0 0x0 [] Medical Center
+0,0 0x0 [] RECRUITMENT
+0,0 0x0 [] Recruitment
+0,0 0x0 [] Recruitment
+0,0 0x0 [] Players
+0,0 0x0 [] Player Database
+0,0 0x0 [] Planner
+0,0 0x0 [] Planner
+0,0 0x0 [] Registration
+0,0 0x0 [] National Shortlist
+0,0 0x0 [] Shortlists
+0,0 0x0 [] Transfers
+0,0 0x0 [] Staff Recruitment
+0,0 0x0 [] CLUB
+0,0 0x0 [] Club
+0,0 0x0 [] Staff
+0,0 0x0 [] Club Vision
+0,0 0x0 [] Finances
+0,0 0x0 [] Youth Setup
+0,0 0x0 [] NATIONAL TEAM
+0,0 0x0 [] Overview
+0,0 0x0 [] Nation Staff
+0,0 0x0 [] Youth Setup
+0,0 0x0 [] History
+0,0 0x0 [] Skin options
+0,0 0x0 [] Collapse
