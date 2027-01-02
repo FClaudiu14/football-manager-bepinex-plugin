@@ -1,0 +1,1862 @@
+FM27 team reports UI dump 2027-01-02 05:07:47
+League screen: True
+Club page: False
+Documents: 7
+Walked elements: 19649
+Text nodes: 1816
+Roots:
+  MainUIDocument-container children=24 visible=yes
+  VirtualMouseSubsystem-container children=1 visible=yes
+  UIPostProcessing-container children=1 visible=yes
+  NavigationManager-container children=0 visible=yes
+  FocusSubsystem-container children=1 visible=yes
+  ShortcutData-container children=1 visible=yes
+  UIHighlighting-container children=2 visible=yes
+Clubs:
+  River Plate
+  Independiente
+  Vélez
+  San Lorenzo
+  Argentinos Jrs.
+  Gimnasia (LP)
+  Talleres
+  Estudiantes (LP)
+  Belgrano
+  Boca
+  Colón
+  Newell's
+  Atl. Tucumán
+  Racing Club
+  Godoy Cruz
+  Tigre
+  Mitre (SdE)
+  Quilmes
+  Rosario Central
+  Lanús
+  Unión (SF)
+  Instituto
+  Independiente Rivadavia
+  Banfield
+  Alte. Brown
+  Estudiantes (BA)
+  Platense
+  San Martín (Tucumán)
+  All Boys
+  Arsenal (Sarandí)
+Visible text:
+131,17 38x20 [text] PORTAL
+202,17 35x20 [text] SQUAD
+269,17 41x20 [text] TACTICS
+342,17 72x20 [text] RECRUITMENT
+446,17 49x20 [text] TRAINING
+527,17 27x20 [text] CLUB
+1523,20 34x16 [] Search
+1711,12 15x16 [WeekDay] TUE
+1730,12 47x16 [Month] 2/12/2036
+1711,28 37x15 [text] Ipswich
+1752,28 42x15 [] In 4 days
+1811,18 25x18 [Time] 21:45
+1870,20 42x16 [text] Continue
+40,60 75x16 [CompName] Premier Division
+151,56 49x20 [] Overview
+211,57 35x18 [] Stages
+274,56 42x20 [] Fixtures
+328,56 29x20 [] News
+369,57 27x18 [] Stats
+424,57 68x18 [] Ins And Outs
+518,57 32x18 [] About
+578,56 34x20 [] Teams
+618,56 0x0 [MoreText] More
+1541,60 48x16 [] Messages
+1634,60 51x16 [] First Team
+1726,60 81x16 [] Transfer Activity
+1851,60 65x16 [] Competitions
+1957,60 88x16 [] Competitions Hub
+44,113 47x25 [] MESSAGES
+53,148 14x16 [text] All
+87,148 24x16 [text] New
+130,148 47x16 [text] Tasks (1)
+196,148 55x16 [text] Unread (0)
+83,193 332x16 [] Agenda
+416,194 62x15 [] Nothing to do
+56,241 68x15 [PersonSenderName] Chloe Duxbury
+432,243 43x15 [] Transfers
+56,265 264x20 [MessageHeadline] Blu-neri Milano set to make move for Diego
+452,267 28x15 [TimeSent] 21:42
+56,310 68x15 [PersonSenderName] Chloe Duxbury
+447,313 29x15 [] Match
+56,334 173x20 [MessageHeadline] Diego on fire for AFC Telford
+452,336 28x15 [TimeSent] 21:41
+56,380 87x15 [PersonSenderName] James Bell-Walker
+434,382 41x15 [] Scouting
+56,403 206x20 [MessageHeadline] Burnley's Eryk Szymański update
+452,406 28x15 [TimeSent] 21:37
+56,449 61x15 [PersonSenderName] Mikkel Søbye
+430,451 45x15 [] Contracts
+56,473 180x20 [MessageHeadline] Zedníček set for pay increase
+452,475 28x15 [TimeSent] 21:35
+52,514 54x12 [text] Tue 2nd Dec
+56,548 68x15 [PersonSenderName] Chloe Duxbury
+447,550 29x15 [] Media
+56,571 263x20 [MessageHeadline] Guardiola disappointed at humbling defeat
+452,574 28x15 [TimeSent] 21:32
+56,617 76x15 [PersonSenderName] Andy MacKenzie
+439,620 36x15 [] Injuries
+56,641 84x20 [MessageHeadline] Diego injured
+452,643 28x15 [TimeSent] 21:32
+56,687 68x15 [PersonSenderName] Chloe Duxbury
+447,689 29x15 [] Match
+56,710 136x20 [MessageHeadline] Injury worry for Diego
+452,713 28x15 [TimeSent] 21:31
+56,756 61x15 [PersonSenderName] Mikkel Søbye
+432,758 43x15 [] Transfers
+56,780 297x20 [MessageHeadline] AFC Telford receive €6K from Johal transfer deal
+452,782 28x15 [TimeSent] 21:20
+56,825 76x15 [PersonSenderName] Andy MacKenzie
+439,828 36x15 [] Injuries
+56,849 81x20 [MessageHeadline] Fitness tests
+452,852 28x15 [TimeSent] 16:59
+56,895 71x15 [PersonSenderName] Chris Maddison
+419,897 56x15 [] Interactions
+56,918 229x20 [MessageHeadline] Player Targets and Promises Updates
+452,921 28x15 [TimeSent] 13:46
+56,964 61x15 [PersonSenderName] Mikkel Søbye
+432,967 43x15 [] Transfers
+56,988 220x20 [MessageHeadline] Diego work permit decision date set
+452,990 28x15 [TimeSent] 10:47
+56,1034 56x15 [PersonSenderName] Kirk Phillips
+439,1036 36x15 [] Injuries
+56,1057 183x20 [MessageHeadline] AFC Telford injury risk update
+452,1060 28x15 [TimeSent] 09:47
+56,1103 76x15 [PersonSenderName] Andy MacKenzie
+439,1105 36x15 [] Injuries
+56,1127 164x20 [MessageHeadline] AFC Telford fitness update
+452,1129 28x15 [TimeSent] 09:46
+56,1172 61x15 [PersonSenderName] Mikkel Søbye
+420,1175 56x15 [] Staff Advice
+56,1196 123x20 [MessageHeadline] Recruitment Advice
+452,1198 28x15 [TimeSent] 09:00
+1812,144 56x20 [] Ipswich
+1872,144 20x20 [] (A)
+1910,144 48x20 [] In 4 days
+1812,163 238x16 [] 20th in Premier League
+1763,202 24x15 [] Form
+1841,202 98x15 [] Most Used Formation
+1861,218 78x24 [] 4-3-3 DM Wide
+1896,308 141x16 [Label] Performing much better than average
+1860,336 187x29 [text] We are performing well above average statistically, which is great to see.
+1782,468 103x16 [AvailableText] Available Budget
+1763,484 79x24 [AvailableValueText] €48.59M
+1763,513 287x16 [SpendingText] Spent This Season
+1763,529 287x20 [SpendingValueText] €437M
+1782,631 103x16 [AvailableText] Available Budget
+1763,647 104x24 [AvailableValueText] €6.22M p/a
+1763,676 287x16 [SpendingText] Spending Salary
+1763,692 287x20 [SpendingValueText] €191M p/a
+1082,125 110x20 [ClubText] Premier League
+658,153 91x33 [ClubName] Ipswich
+658,153 0x0 [ClubName] IPS
+658,187 82x15 [] Sam Peart-Dawes
+1012,145 229x66 [IsMatch] -1 - -1
+1468,153 128x33 [ClubName] AFC Telford
+1468,153 0x0 [ClubName] TEL
+1517,187 79x15 [] Florentin Claudiu
+965,211 144x16 [] Saturday 6th December 2036
+1154,211 66x15 [Stadium] Portman Road
+1265,211 24x16 [text] Calm
+1067,162 69x26 [HeffemNextDay] In 4 days
+1145,162 41x26 [HeffemNextTime] 12:30
+547,254 194x16 [text] League Table
+547,270 28x22 [text] 20th
+762,254 193x16 [text] Most Used Formation
+762,270 91x22 [text] 4-3-3 DM Wide
+976,254 194x16 [text] Top Goalscorer
+976,270 99x22 [text] Samu Aghehowa
+1083,270 7x22 [text] 8
+1190,254 193x16 [text] Highest Average Rating
+1190,270 99x22 [text] Samu Aghehowa
+1306,273 24x16 [text] 7.43
+1404,254 194x16 [text] Form
+1621,257 91x32 [GoOnHolidayButton] Go On Vacation
+588,320 12x16 [HeffemGameComp] PL
+606,320 7x16 [HeffemGameVenue] A
+571,372 22x20 [HeffemResultLetter1] W
+603,372 28x20 [FixtureResultScore] 1 - 2
+578,393 46x16 [FixtureDate] Sat 22/11
+730,320 19x16 [HeffemGameComp] UEL
+754,320 7x16 [HeffemGameVenue] H
+716,372 22x20 [HeffemResultLetter1] W
+748,372 28x20 [FixtureResultScore] 3 - 2
+722,393 48x16 [FixtureDate] Thu 27/11
+878,320 12x16 [HeffemGameComp] PL
+896,320 7x16 [HeffemGameVenue] A
+861,372 22x20 [HeffemResultLetter1] W
+893,372 28x20 [FixtureResultScore] 0 - 2
+870,393 42x16 [FixtureDate] Tue 2/12
+1023,320 12x16 [HeffemGameComp] PL
+1041,320 7x16 [HeffemGameVenue] A
+1018,372 35x20 [FixtureTime] 12:30
+1016,393 40x16 [FixtureDate] Sat 6/12
+1165,320 19x16 [HeffemGameComp] UEL
+1190,320 7x16 [HeffemGameVenue] A
+1163,372 35x20 [FixtureTime] 20:00
+1157,393 48x16 [FixtureDate] Thu 11/12
+1313,320 12x16 [HeffemGameComp] PL
+1331,320 7x16 [HeffemGameVenue] H
+1308,372 35x20 [FixtureTime] 16:30
+1301,393 49x16 [FixtureDate] Sun 14/12
+1457,320 13x16 [HeffemGameComp] CC
+1476,320 7x16 [HeffemGameVenue] H
+1453,372 35x20 [FixtureTime] 20:00
+1445,393 51x16 [FixtureDate] Wed 17/12
+1603,320 12x16 [HeffemGameComp] PL
+1621,320 7x16 [HeffemGameVenue] A
+1599,372 35x20 [FixtureTime] 20:00
+1593,393 46x16 [FixtureDate] Sat 20/12
+1748,320 12x16 [HeffemGameComp] PL
+1766,320 7x16 [HeffemGameVenue] H
+1743,372 35x20 [FixtureTime] 15:00
+1739,393 43x16 [FixtureDate] Fri 26/12
+1893,320 12x16 [HeffemGameComp] PL
+1911,320 7x16 [HeffemGameVenue] A
+1888,372 35x20 [FixtureTime] 19:45
+1880,393 51x16 [FixtureDate] Mon 29/12
+2038,320 12x16 [HeffemGameComp] PL
+2056,320 7x16 [HeffemGameVenue] A
+2033,372 35x20 [FixtureTime] 15:00
+2032,393 37x16 [FixtureDate] Thu 1/1
+2183,320 12x16 [HeffemGameComp] PL
+2201,320 7x16 [HeffemGameVenue] H
+2178,372 35x20 [FixtureTime] 16:30
+2177,393 37x16 [FixtureDate] Sun 4/1
+532,443 30x20 [primary-text] News
+545,619 526x20 [newsHeadlineText] Yarmoliuk edging towards Liverpool exit
+545,643 526x67 [newsBodyText] Yehor Yarmoliuk's future at Liverpool has become a major talking point, with 7 months left on his Anfield deal and a new contract still to be signed. The timing only adds to it, with Yarmoliuk not far off the stage where he could begin to weigh up his options, leaving the club an ever-smaller window in which to find a resolution first. The 32 year-old central midfielder is held in high regard right across the continent, making the uncertainty over his future all the more interesting and a story that will continue to grow. Unsurprisingly, Casciavit and Bergamo are among the clubs said to be monitoring his situation closely and he would have another tough decision to make in deciding which, if any, of those to continue his career with. The Reds may still weigh up the transfer market though, should nobody within the squad emerge as an obvious long-term successor. It would certainly be a surprise were Liverpool to allow one of their best players to leave without a fight but, as of right now, there have been no discussions.
+565,714 31x16 [SIText_newsitemagestring] 1d ago
+633,714 43x16 [SIText_category] Transfers
+694,714 42x16 [SIText_headlinesubtitle] Liverpool
+612,754 454x38 [newsHeadlineText] Chelsea spotted watching Shabani
+633,793 31x16 [SIText_newsitemagestring] 2d ago
+681,793 37x16 [SIText_headlinesubtitle] Chelsea
+612,843 454x38 [newsHeadlineText] Chelsea take on Man Utd
+633,881 37x16 [SIText_newsitemagestring] 13h ago
+687,881 72x16 [SIText_headlinesubtitle] Premier League
+612,930 454x38 [newsHeadlineText] Giggs pin-points Musiala threat
+633,968 37x16 [SIText_newsitemagestring] 13h ago
+687,968 38x16 [SIText_headlinesubtitle] Man Utd
+540,1038 64x40 [static_text] 3 - 4
+612,1018 454x38 [newsHeadlineText] 'Outstanding' Tribulietx captures the imagination
+633,1056 31x16 [SIText_newsitemagestring] 3d ago
+681,1056 72x16 [SIText_headlinesubtitle] Premier League
+612,1106 454x38 [newsHeadlineText] Terry warns Chelsea about Moore
+633,1145 37x16 [SIText_newsitemagestring] 13h ago
+687,1145 37x16 [SIText_headlinesubtitle] Chelsea
+1116,443 72x20 [primary-text] League Table
+1158,482 81x16 [label] Premier League
+1688,518 14x15 [text] Pts
+1656,518 11x15 [text] GD
+1624,518 11x15 [text] Ag
+1590,518 14x15 [text] For
+1563,518 4x15 [text] L
+1530,518 6x15 [text] D
+1497,518 8x15 [text] W
+1460,518 14x15 [text] Pld
+1183,516 266x15 [text] Team
+1128,516 51x15 [text] Pos
+1124,534 28x20 [Position] 1
+1199,536 30x16 [primary-text] Spurs
+1453,536 28x17 [] 13
+1489,536 24x17 [] 8
+1521,536 24x17 [] 3
+1553,536 24x17 [] 2
+1585,536 24x17 [] 28
+1617,536 24x17 [] 14
+1649,536 24x17 [] 14
+1681,536 28x17 [] 27
+1124,554 28x20 [Position] 2
+1199,556 60x16 [primary-text] Sunderland
+1453,556 28x16 [] 12
+1489,556 24x16 [] 8
+1521,556 24x16 [] 1
+1553,556 24x16 [] 3
+1585,556 24x16 [] 33
+1617,556 24x16 [] 19
+1649,556 24x16 [] 14
+1681,556 28x16 [] 25
+1124,574 28x20 [Position] 3
+1199,576 60x16 [primary-text] AFC Telford
+1453,576 28x17 [] 13
+1489,576 24x17 [] 7
+1521,576 24x17 [] 4
+1553,576 24x17 [] 2
+1585,576 24x17 [] 24
+1617,576 24x17 [] 11
+1649,576 24x17 [] 13
+1681,576 28x17 [] 25
+1124,594 28x20 [Position] 4
+1199,596 42x16 [primary-text] Chelsea
+1453,596 28x16 [] 13
+1489,596 24x16 [] 7
+1521,596 24x16 [] 4
+1553,596 24x16 [] 2
+1585,596 24x16 [] 21
+1617,596 24x16 [] 13
+1649,596 24x16 [] 8
+1681,596 28x16 [] 25
+1124,614 28x20 [Position] 5
+1199,616 48x16 [primary-text] Liverpool
+1453,616 28x17 [] 14
+1489,616 24x17 [] 7
+1521,616 24x17 [] 4
+1553,616 24x17 [] 3
+1585,616 24x17 [] 28
+1617,616 24x17 [] 25
+1649,616 24x17 [] 3
+1681,616 28x17 [] 25
+1124,634 28x20 [Position] 6
+1199,636 43x16 [primary-text] Man Utd
+1453,636 28x16 [] 13
+1489,636 24x16 [] 7
+1521,636 24x16 [] 2
+1553,636 24x16 [] 4
+1585,636 24x16 [] 30
+1617,636 24x16 [] 28
+1649,636 24x16 [] 2
+1681,636 28x16 [] 23
+1124,654 28x20 [Position] 7
+1199,656 71x16 [primary-text] Bournemouth
+1453,656 28x17 [] 14
+1489,656 24x17 [] 6
+1521,656 24x17 [] 4
+1553,656 24x17 [] 4
+1585,656 24x17 [] 36
+1617,656 24x17 [] 23
+1649,656 24x17 [] 13
+1681,656 28x17 [] 22
+1124,674 28x20 [Position] 8
+1199,676 38x16 [primary-text] Wolves
+1453,676 28x16 [] 13
+1489,676 24x16 [] 7
+1521,676 24x16 [] 1
+1553,676 24x16 [] 5
+1585,676 24x16 [] 26
+1617,676 24x16 [] 17
+1649,676 24x16 [] 9
+1681,676 28x16 [] 22
+1124,694 28x20 [Position] 9
+1199,696 40x16 [primary-text] Arsenal
+1453,696 28x17 [] 13
+1489,696 24x17 [] 6
+1521,696 24x17 [] 4
+1553,696 24x17 [] 3
+1585,696 24x17 [] 19
+1617,696 24x17 [] 20
+1649,696 24x17 [] -1
+1681,696 28x17 [] 22
+1124,714 28x20 [Position] 10
+1199,716 43x16 [primary-text] Norwich
+1453,716 28x16 [] 14
+1489,716 24x16 [] 7
+1521,716 24x16 [] 0
+1553,716 24x16 [] 7
+1585,716 24x16 [] 24
+1617,716 24x16 [] 29
+1649,716 24x16 [] -5
+1681,716 28x16 [] 21
+1124,734 28x20 [Position] 11
+1199,736 23x16 [primary-text] QPR
+1453,736 28x17 [] 13
+1489,736 24x17 [] 6
+1521,736 24x17 [] 2
+1553,736 24x17 [] 5
+1585,736 24x17 [] 20
+1617,736 24x17 [] 16
+1649,736 24x17 [] 4
+1681,736 28x17 [] 20
+1124,754 28x20 [Position] 12
+1199,756 45x16 [primary-text] Man City
+1453,756 28x16 [] 12
+1489,756 24x16 [] 6
+1521,756 24x16 [] 1
+1553,756 24x16 [] 5
+1585,756 24x16 [] 25
+1617,756 24x16 [] 21
+1649,756 24x16 [] 4
+1681,756 28x16 [] 19
+1124,774 28x20 [Position] 13
+1199,776 45x16 [primary-text] Brighton
+1453,776 28x17 [] 14
+1489,776 24x17 [] 5
+1521,776 24x17 [] 4
+1553,776 24x17 [] 5
+1585,776 24x17 [] 19
+1617,776 24x17 [] 20
+1649,776 24x17 [] -1
+1681,776 28x17 [] 19
+1124,794 28x20 [Position] 14
+1199,796 53x16 [primary-text] West Ham
+1453,796 28x16 [] 13
+1489,796 24x16 [] 4
+1521,796 24x16 [] 3
+1553,796 24x16 [] 6
+1585,796 24x16 [] 20
+1617,796 24x16 [] 22
+1649,796 24x16 [] -2
+1681,796 28x16 [] 15
+1124,814 28x20 [Position] 15
+1199,816 56x16 [primary-text] Aston Villa
+1453,816 28x17 [] 13
+1489,816 24x17 [] 2
+1521,816 24x17 [] 7
+1553,816 24x17 [] 4
+1585,816 24x17 [] 15
+1617,816 24x17 [] 21
+1649,816 24x17 [] -6
+1681,816 28x17 [] 13
+1124,834 28x20 [Position] 16
+1199,836 55x16 [primary-text] Newcastle
+1453,836 28x16 [] 13
+1489,836 24x16 [] 2
+1521,836 24x16 [] 5
+1553,836 24x16 [] 6
+1585,836 24x16 [] 24
+1617,836 24x16 [] 26
+1649,836 24x16 [] -2
+1681,836 28x16 [] 11
+1124,854 28x20 [Position] 17
+1199,856 70x16 [primary-text] Southampton
+1453,856 28x17 [] 14
+1489,856 24x17 [] 2
+1521,856 24x17 [] 5
+1553,856 24x17 [] 7
+1585,856 24x17 [] 18
+1617,856 24x17 [] 31
+1649,856 24x17 [] -13
+1681,856 28x17 [] 11
+1124,874 28x20 [Position] 18
+1199,876 41x16 [primary-text] Everton
+1453,876 28x16 [] 13
+1489,876 24x16 [] 1
+1521,876 24x16 [] 4
+1553,876 24x16 [] 8
+1585,876 24x16 [] 16
+1617,876 24x16 [] 29
+1649,876 24x16 [] -13
+1681,876 28x16 [] 7
+1124,894 28x20 [Position] 19
+1199,896 47x16 [primary-text] Coventry
+1453,896 28x17 [] 14
+1489,896 24x17 [] 2
+1521,896 24x17 [] 1
+1553,896 24x17 [] 11
+1585,896 24x17 [] 12
+1617,896 24x17 [] 31
+1649,896 24x17 [] -19
+1681,896 28x17 [] 7
+1124,914 28x20 [Position] 20
+1199,916 42x16 [primary-text] Ipswich
+1453,916 28x16 [] 13
+1489,916 24x16 [] 1
+1521,916 24x16 [] 3
+1553,916 24x16 [] 9
+1585,916 24x16 [] 15
+1617,916 24x16 [] 37
+1649,916 24x16 [] -22
+1681,916 28x16 [] 6
+1134,942 19x15 [text] UCL
+1172,942 19x15 [text] UEL
+1208,942 18x15 [text] Rel.
+1116,977 67x20 [primary-text] Player Stats
+1120,1013 550x16 [Subtitle] Highest Average Rating
+1166,1035 67x16 [primary-text] Ben Ettienne
+1683,1027 27x16 [StatValue] 8.22
+1120,1066 563x16 [Subtitle] Most Goals
+1166,1088 85x16 [primary-text] Stefanos Tzimas
+1695,1080 15x16 [StatValue] 16
+1120,1118 570x16 [Subtitle] Most Assists
+1166,1141 124x16 [primary-text] Ryan Kavuma-McQueen
+1702,1132 7x16 [StatValue] 8
+1120,1171 570x16 [Subtitle] Most Player of the Match
+1166,1193 85x16 [primary-text] Stefanos Tzimas
+1702,1185 7x16 [StatValue] 4
+1774,800 18x12 [text] Mon
+1817,800 16x12 [text] Tue
+1857,800 19x12 [text] Wed
+1900,800 16x12 [text] Thu
+1945,800 11x12 [text] Fri
+1985,800 14x12 [text] Sat
+2026,800 16x12 [text] Sun
+1782,959 41x20 [text] World
+1763,981 80x16 [text] Scouting Range
+1763,1015 35x20 [text] 5239
+1763,1036 84x20 [text] Players Scouted
+-8889,117 171x36 [text] Premier Division
+-8708,125 67x16 [text] (ID: 102421)
+-8864,161 51x16 [primary-text] Argentina
+-7410,131 84x15 [text] Current Champion
+-7390,150 56x16 [primary-text] River Plate
+-7295,127 139x15 [league-text] Competition Ranking (League)
+-7276,150 111x16 [] 2nd in South America
+-7126,131 61x15 [] No. Of Teams
+-7099,150 14x16 [NumberOfTeamsLabel] 30
+-7081,150 29x16 [text] Clubs
+-7021,127 51x15 [text] Reputation
+-7001,150 58x16 [reputation-score-text] Impressive
+-8927,199 45x15 [] 23/11/36
+-8838,199 42x15 [] Full Time
+-8907,218 56x16 [primary-text] River Plate
+-8802,219 7x15 [] 2
+-8907,238 54x16 [primary-text] Unión (SF)
+-8802,238 7x16 [] 2
+-8771,199 45x15 [] 23/11/36
+-8682,199 42x15 [] Full Time
+-8751,218 77x16 [primary-text] Independiente
+-8646,219 7x15 [] 2
+-8751,238 27x16 [primary-text] Tigre
+-8646,238 7x16 [] 1
+-8615,199 45x15 [] 23/11/36
+-8526,199 42x15 [] Full Time
+-8595,218 47x16 [primary-text] Belgrano
+-8491,219 7x15 [] 0
+-8595,238 60x16 [primary-text] Godoy Cruz
+-8491,238 7x16 [] 1
+-8460,199 45x15 [] 23/11/36
+-8370,199 42x15 [] Full Time
+-8439,218 64x16 [primary-text] San Lorenzo
+-8334,219 7x15 [] 1
+-8439,238 78x16 [primary-text] Argentinos Jrs.
+-8334,238 7x16 [] 2
+-8303,199 45x15 [] 23/11/36
+-8214,199 42x15 [] Full Time
+-8283,218 30x16 [primary-text] Colón
+-8178,219 7x15 [] 1
+-8283,238 45x16 [primary-text] Newell's
+-8178,238 7x16 [] 0
+-8147,199 45x15 [] 23/11/36
+-8058,199 42x15 [] Full Time
+-8127,218 31x16 [primary-text] Lanús
+-8022,219 7x15 [] 3
+-8127,238 61x16 [primary-text] Racing Club
+-8022,238 7x16 [] 0
+-7991,199 45x15 [] 23/11/36
+-7902,199 42x15 [] Full Time
+-7971,218 72x16 [primary-text] Gimnasia (LP)
+-7866,219 7x15 [] 1
+-7971,238 29x16 [primary-text] Vélez
+-7866,238 7x16 [] 0
+-7835,199 45x15 [] 25/11/36
+-7746,199 42x15 [] Full Time
+-7815,218 85x16 [primary-text] Estudiantes (LP)
+-7710,219 7x15 [] 2
+-7817,238 108x16 [primary-text] Independiente Rivadavia
+-7709,238 6x16 [] 2
+-7679,199 45x15 [] 30/11/36
+-7590,199 42x15 [] Full Time
+-7661,218 108x16 [primary-text] Independiente Rivadavia
+-7553,219 6x15 [] 1
+-7659,238 72x16 [primary-text] Gimnasia (LP)
+-7554,238 7x16 [] 1
+-7523,199 45x15 [] 30/11/36
+-7434,199 42x15 [] Full Time
+-7503,218 54x16 [primary-text] Unión (SF)
+-7398,219 7x15 [] 1
+-7503,238 31x16 [primary-text] Lanús
+-7398,238 7x16 [] 2
+-7367,199 45x15 [] 30/11/36
+-7278,199 42x15 [] Full Time
+-7347,218 77x16 [primary-text] Independiente
+-7242,219 7x15 [] 1
+-7347,238 60x16 [primary-text] Godoy Cruz
+-7242,238 7x16 [] 2
+-7211,199 45x15 [] 30/11/36
+-7122,199 42x15 [] Full Time
+-7191,218 30x16 [primary-text] Colón
+-7086,219 7x15 [] 2
+-7191,238 78x16 [primary-text] Argentinos Jrs.
+-7086,238 7x16 [] 1
+-7055,199 39x15 [] 7/12/36
+-6952,199 28x15 [] 15:30
+-7035,218 60x16 [primary-text] Godoy Cruz
+-7035,238 30x16 [primary-text] Colón
+-6899,199 39x15 [] 7/12/36
+-6796,199 28x15 [] 15:30
+-6879,218 31x16 [primary-text] Lanús
+-6881,238 113x16 [primary-text] Independiente Rivadavia
+-8958,333 92x20 [primary-text] Premier Division
+-8850,408 31x16 [primary-text] Lanús
+-8755,400 9x24 [] V
+-8682,408 124x16 [primary-text] Independiente Rivadavia
+-8878,452 60x16 [primary-text] Godoy Cruz
+-8755,444 9x24 [] V
+-8682,452 30x16 [primary-text] Colón
+-8950,491 407x15 [text] Argentine Premier Division Closing Stage Semi Final, showing 2 of 2 ties
+-8958,527 424x22 [HeffemCompAwardsTitle] Awards
+-8877,560 291x14 [AwardName] Argentine Premier Division Player of the Month
+-8859,576 78x20 [primary-text] Leandro Casa
+-8855,598 23x15 [HeffemAwardClubName] Boca
+-8577,576 21x24 [ValueFromStatText] 7.8
+-8877,628 285x14 [AwardName] Argentinian Premier Division Head Coach of the Month
+-8859,643 106x20 [primary-text] Emiliano Martínez
+-8855,666 71x15 [HeffemAwardClubName] Rosario Central
+-8584,643 28x24 [ValueFromStatText] 300
+-8495,333 98x20 [primary-text] Team Of The Week
+-8244,702 31x13 [] 6.88
+-8271,718 32x16 [] Báez
+-8064,627 31x13 [] 6.85
+-8100,643 51x16 [] Rosales
+-8183,627 28x13 [] 7.13
+-8224,643 59x16 [] Mendoza
+-8303,627 29x13 [] 7.05
+-8350,643 70x16 [] Aguiñagalde
+-8423,627 31x13 [] 6.92
+-8470,643 70x16 [] Pablo De la Reta
+-8182,553 30x13 [] 7.00
+-8220,569 56x16 [] Sanchez
+-8306,553 30x13 [] 6.77
+-8333,569 32x16 [] Ortiz
+-8064,479 30x13 [] 6.74
+-8096,494 42x16 [] Larrea
+-8244,479 30x13 [] 7.00
+-8271,494 34x16 [] Coria
+-8423,479 32x13 [] 6.98
+-8460,494 51x16 [] Dawson
+-8244,405 31x12 [] 6.89
+-8279,420 48x16 [] Chávez
+-8495,755 0x0 [fm-tactics-shirt-number] 13
+-8495,755 0x0 [text] Báez
+-8495,755 0x0 [fm-tactics-shirt-number] 15
+-8495,755 0x0 [text] Rosales
+-8495,755 0x0 [fm-tactics-shirt-number] 5
+-8495,755 0x0 [text] Mendoza
+-8495,755 0x0 [fm-tactics-shirt-number] 4
+-8495,755 0x0 [text] Aguiñagalde
+-8495,755 0x0 [fm-tactics-shirt-number] 3
+-8495,755 0x0 [text] De la Reta
+-8495,755 0x0 [fm-tactics-shirt-number] 5
+-8495,755 0x0 [text] Sanchez
+-8495,755 0x0 [fm-tactics-shirt-number] 16
+-8495,755 0x0 [text] Ortiz
+-8495,755 0x0 [fm-tactics-shirt-number] 10
+-8495,755 0x0 [text] Larrea
+-8495,755 0x0 [fm-tactics-shirt-number] 8
+-8495,755 0x0 [text] Coria
+-8495,755 0x0 [fm-tactics-shirt-number] 15
+-8495,755 0x0 [text] Dawson
+-8495,755 0x0 [fm-tactics-shirt-number] 10
+-8495,755 0x0 [text] Chávez
+-8495,767 480x22 [HeffemCompTeamStatsTitle] Team Stats
+-8495,798 215x15 [] Goals
+-8462,815 56x24 [text] River Plate
+-8306,819 26x16 [StatValue] 36
+-8462,838 31x24 [text] Lanús
+-8306,843 26x16 [StatValue] 28
+-8462,863 77x24 [text] Independiente
+-8306,867 26x16 [StatValue] 27
+-8462,887 30x24 [text] Colón
+-8306,891 26x16 [StatValue] 27
+-8462,911 54x24 [text] Unión (SF)
+-8306,914 26x16 [StatValue] 27
+-8255,798 214x15 [] Allowed
+-8222,815 72x24 [text] Gimnasia (LP)
+-8066,819 25x16 [StatValue] 15
+-8222,838 45x24 [text] Newell's
+-8066,843 25x16 [StatValue] 15
+-8222,863 77x24 [text] Independiente
+-8066,867 25x16 [StatValue] 16
+-8222,887 26x24 [text] Boca
+-8066,891 25x16 [StatValue] 17
+-8222,911 30x24 [text] Colón
+-8066,914 25x16 [StatValue] 17
+-8495,955 215x15 [] Average Possession
+-8462,972 85x24 [text] Estudiantes (LP)
+-8307,976 27x16 [StatValue] 58%
+-8462,997 56x24 [text] River Plate
+-8307,1000 27x16 [StatValue] 57%
+-8462,1021 30x24 [text] Colón
+-8307,1025 27x16 [StatValue] 57%
+-8462,1044 31x24 [text] Lanús
+-8307,1048 27x16 [StatValue] 55%
+-8462,1069 60x24 [text] Godoy Cruz
+-8307,1073 27x16 [StatValue] 54%
+-8255,955 214x15 [] Shutouts
+-8222,972 77x24 [text] Independiente
+-8066,976 25x16 [StatValue] 8
+-8222,997 72x24 [text] Gimnasia (LP)
+-8066,1000 25x16 [StatValue] 7
+-8222,1021 45x24 [text] Newell's
+-8066,1025 25x16 [StatValue] 7
+-8222,1044 30x24 [text] Colón
+-8066,1048 25x16 [StatValue] 7
+-8222,1069 56x24 [text] River Plate
+-8066,1073 25x16 [StatValue] 6
+-8495,1113 215x15 [] Expected Goals For
+-8462,1130 64x24 [text] San Lorenzo
+-8315,1134 35x16 [StatValue] 32.49
+-8462,1154 56x24 [text] River Plate
+-8315,1158 35x16 [StatValue] 31.62
+-8462,1178 78x24 [text] Argentinos Jrs.
+-8315,1182 35x16 [StatValue] 25.08
+-8462,1203 30x24 [text] Colón
+-8315,1206 35x16 [StatValue] 25.01
+-8462,1226 31x24 [text] Lanús
+-8315,1230 35x16 [StatValue] 24.81
+-8255,1113 214x15 [] Expected Goals Against
+-8222,1130 130x24 [text] Independiente Rivadavia
+-8076,1134 35x16 [StatValue] 28.96
+-8222,1154 60x24 [text] Godoy Cruz
+-8076,1158 35x16 [StatValue] 27.50
+-8222,1178 87x24 [text] Estudiantes (BA)
+-8076,1182 35x16 [StatValue] 25.93
+-8222,1203 46x24 [text] Platense
+-8076,1206 35x16 [StatValue] 24.77
+-8222,1226 47x24 [text] Belgrano
+-8076,1230 35x16 [StatValue] 24.26
+-8495,1271 215x15 [] Penalties Taken
+-8462,1288 46x24 [text] Platense
+-8306,1292 26x16 [StatValue] 4
+-8462,1312 90x24 [text] Arsenal (Sarandí)
+-8306,1316 26x16 [StatValue] 4
+-8462,1336 85x24 [text] Estudiantes (LP)
+-8306,1340 26x16 [StatValue] 3
+-8462,1360 77x24 [text] Independiente
+-8306,1364 26x16 [StatValue] 3
+-8462,1384 45x24 [text] Newell's
+-8306,1388 26x16 [StatValue] 3
+-8255,1271 214x15 [] Tackles Won
+-8222,1288 130x24 [text] Independiente Rivadavia
+-8066,1292 25x16 [StatValue] 202
+-8222,1312 77x24 [text] Independiente
+-8066,1316 25x16 [StatValue] 196
+-8222,1336 47x24 [text] Belgrano
+-8066,1340 25x16 [StatValue] 181
+-8222,1360 64x24 [text] San Lorenzo
+-8066,1364 25x16 [StatValue] 176
+-8222,1384 31x24 [text] Lanús
+-8066,1388 25x16 [StatValue] 173
+-8495,1429 215x15 [] Fouls Made
+-8462,1446 61x24 [text] Racing Club
+-8306,1450 26x16 [StatValue] 167
+-8462,1470 58x24 [text] Mitre (SdE)
+-8306,1474 26x16 [StatValue] 161
+-8462,1494 77x24 [text] Independiente
+-8306,1497 26x16 [StatValue] 158
+-8462,1518 60x24 [text] Godoy Cruz
+-8306,1522 26x16 [StatValue] 156
+-8462,1541 30x24 [text] Colón
+-8306,1545 26x16 [StatValue] 150
+-8255,1429 214x15 [] Goals from Corners
+-8222,1446 77x24 [text] Independiente
+-8066,1450 25x16 [StatValue] 3
+-8222,1470 26x24 [text] Boca
+-8066,1474 25x16 [StatValue] 2
+-8222,1494 72x24 [text] Gimnasia (LP)
+-8066,1497 25x16 [StatValue] 2
+-8222,1518 42x24 [text] All Boys
+-8066,1522 25x16 [StatValue] 2
+-8222,1541 44x24 [text] Banfield
+-8066,1545 25x16 [StatValue] 1
+-7966,333 500x22 [HeffemCompPlayerStatsBlockTitle] Player Stats
+-7966,363 224x15 [] Average Rating
+-7917,386 105x16 [primary-text] Juan Ignacio Toledo
+-7775,386 24x16 [text] 7.39
+-7917,414 127x16 [primary-text] Nicolás Barros Schelotto
+-7775,414 24x16 [text] 7.27
+-7917,442 82x16 [primary-text] Román Navalón
+-7775,442 24x16 [text] 7.26
+-7917,470 82x16 [primary-text] Mateo Mendoza
+-7775,470 24x16 [text] 7.25
+-7917,498 73x16 [primary-text] Alejo Acevedo
+-7775,498 24x16 [text] 7.22
+-7717,363 224x15 [] Goals
+-7667,386 105x16 [primary-text] Juan Ignacio Toledo
+-7518,386 25x16 [StatValue] 13
+-7667,414 65x16 [primary-text] Alan Alcaraz
+-7518,414 25x16 [StatValue] 11
+-7667,442 73x16 [primary-text] Luciano Addis
+-7518,442 25x16 [StatValue] 10
+-7667,470 88x16 [primary-text] Jeremías Chávez
+-7518,470 25x16 [StatValue] 10
+-7667,498 72x16 [primary-text] Damián Pérez
+-7518,498 25x16 [StatValue] 10
+-7966,541 224x15 [] Assists
+-7917,564 78x16 [primary-text] Leonardo Coria
+-7769,564 26x16 [StatValue] 11
+-7917,592 73x16 [primary-text] Mateo Seoane
+-7769,592 26x16 [StatValue] 7
+-7917,620 58x16 [primary-text] Lucas Silva
+-7769,620 26x16 [StatValue] 6
+-7917,648 91x16 [primary-text] Facundo Sanchez
+-7769,648 26x16 [StatValue] 6
+-7917,676 87x16 [primary-text] Benjamín Suárez
+-7769,676 26x16 [StatValue] 5
+-7717,541 224x15 [] Key Passes
+-7667,564 80x16 [primary-text] Mateo Mercado
+-7518,564 25x16 [StatValue] 56
+-7667,592 78x16 [primary-text] Derlis Martínez
+-7518,592 25x16 [StatValue] 46
+-7667,620 73x16 [primary-text] Alejo Acevedo
+-7518,620 25x16 [StatValue] 45
+-7667,648 61x16 [primary-text] Elías Larrea
+-7518,648 25x16 [StatValue] 43
+-7667,676 127x16 [primary-text] Nicolás Barros Schelotto
+-7518,676 25x16 [StatValue] 41
+-7966,718 224x15 [] Dribbles Made
+-7917,742 71x16 [primary-text] Thiago Mejías
+-7769,742 26x16 [StatValue] 84
+-7917,770 79x16 [primary-text] Gianluca Casco
+-7769,770 26x16 [StatValue] 82
+-7917,798 78x16 [primary-text] Nicolás Abdala
+-7769,798 26x16 [StatValue] 81
+-7917,825 78x16 [primary-text] Santiago López
+-7769,825 26x16 [StatValue] 79
+-7917,854 81x16 [primary-text] Thiago Ocampo
+-7769,854 26x16 [StatValue] 78
+-7717,718 224x15 [] Tackles Won
+-7667,742 85x16 [primary-text] Marcelo Noriega
+-7518,742 25x16 [StatValue] 34
+-7667,770 61x16 [primary-text] Martín Sosa
+-7518,770 25x16 [StatValue] 33
+-7667,798 86x16 [primary-text] Patricio Argüello
+-7518,798 25x16 [StatValue] 31
+-7667,825 78x16 [primary-text] Tomás Rosales
+-7518,825 25x16 [StatValue] 31
+-7667,854 91x16 [primary-text] Nicolás Ferrantini
+-7518,854 25x16 [StatValue] 30
+-7966,896 224x15 [] Player of Match
+-7917,919 62x16 [primary-text] Gonzalo Siri
+-7769,919 26x16 [StatValue] 5
+-7917,948 105x16 [primary-text] Juan Ignacio Toledo
+-7769,948 26x16 [StatValue] 4
+-7917,976 82x16 [primary-text] Mateo Mendoza
+-7769,976 26x16 [StatValue] 4
+-7917,1003 79x16 [primary-text] Mateo Valencia
+-7769,1003 26x16 [StatValue] 4
+-7917,1031 91x16 [primary-text] Emiliano Villareal
+-7769,1031 26x16 [StatValue] 4
+-7717,896 224x15 [] Shutouts
+-7667,919 79x16 [primary-text] Mateo Valencia
+-7518,919 25x16 [StatValue] 8
+-7667,948 68x16 [primary-text] Matías Garay
+-7518,948 25x16 [StatValue] 8
+-7667,976 97x16 [primary-text] Anderson Márquez
+-7518,976 25x16 [StatValue] 7
+-7667,1003 91x16 [primary-text] Emiliano Villareal
+-7518,1003 25x16 [StatValue] 7
+-7667,1031 69x16 [primary-text] Leandro Brey
+-7518,1031 25x16 [StatValue] 5
+-7418,333 100x20 [primary-text] Transfer Overview
+-7409,380 75x16 [navigation-tab-title-text] Transfer News
+-7314,380 125x16 [navigation-tab-title-text] Head Coach Movements
+-7386,429 172x18 [] Transfer Window Closed
+-7206,430 54x15 [] 30 days left
+-7377,476 17x20 [TotalNumberText] 40
+-7377,496 52x15 [DealText] Done Deals
+-7225,476 38x20 [TotalSpentText] €48M
+-7225,496 52x15 [SpentText] Total Spent
+-7072,476 50x20 [NetSpentText] (€34M)
+-7072,496 50x15 [NetText] Net Spend
+-7096,542 122x15 [text] Net
+-7145,542 45x15 [text] Out
+-7193,542 43x15 [text] In
+-7401,541 23x16 [text] Team
+-7385,574 56x16 [primary-text] River Plate
+-7189,574 7x16 [count-text] 1
+-7141,574 7x16 [count-text] 3
+-7078,574 31x16 [cash-text] (€6M)
+-7385,614 77x16 [primary-text] Independiente
+-7189,614 7x16 [count-text] 1
+-7141,614 7x16 [count-text] 3
+-7090,614 53x16 [cash-text] (€12.75K)
+-7385,654 29x16 [primary-text] Vélez
+-7189,654 7x16 [count-text] 3
+-7141,654 7x16 [count-text] 1
+-7080,654 33x16 [cash-text] €8.5M
+-7385,694 64x16 [primary-text] San Lorenzo
+-7189,694 7x16 [count-text] 2
+-7141,694 7x16 [count-text] 2
+-7081,694 35x16 [cash-text] €190K
+-7385,734 78x16 [primary-text] Argentinos Jrs.
+-7189,734 7x16 [zero-count-text] 0
+-7141,734 7x16 [count-text] 3
+-7082,734 39x16 [cash-text] (€2.2K)
+-7385,774 72x16 [primary-text] Gimnasia (LP)
+-7189,774 7x16 [zero-count-text] 0
+-7141,774 7x16 [count-text] 1
+-7070,774 14x16 [cash-text] €0
+-7385,814 41x16 [primary-text] Talleres
+-7189,814 7x16 [count-text] 2
+-7141,814 7x16 [count-text] 3
+-7084,814 42x16 [cash-text] (€325K)
+-7385,854 85x16 [primary-text] Estudiantes (LP)
+-7189,854 7x16 [count-text] 1
+-7141,854 7x16 [zero-count-text] 0
+-7081,854 35x16 [cash-text] €135K
+-7385,894 47x16 [primary-text] Belgrano
+-7189,894 7x16 [zero-count-text] 0
+-7141,894 7x16 [count-text] 4
+-7078,894 31x16 [cash-text] (€8M)
+-7385,934 26x16 [primary-text] Boca
+-7189,934 7x16 [count-text] 1
+-7141,934 7x16 [count-text] 2
+-7078,934 31x16 [cash-text] (€6M)
+-7385,974 30x16 [primary-text] Colón
+-7189,974 7x16 [count-text] 1
+-7141,974 7x16 [count-text] 1
+-7081,974 35x16 [cash-text] €400K
+-7385,1014 45x16 [primary-text] Newell's
+-7189,1014 7x16 [count-text] 2
+-7141,1014 7x16 [count-text] 3
+-7080,1014 33x16 [cash-text] €2.8M
+-7385,1054 69x16 [primary-text] Atl. Tucumán
+-7189,1054 7x16 [count-text] 2
+-7141,1054 7x16 [count-text] 1
+-7080,1054 33x16 [cash-text] €2.9M
+-7385,1094 61x16 [primary-text] Racing Club
+-7189,1094 7x16 [count-text] 2
+-7141,1094 7x16 [count-text] 3
+-7083,1094 41x16 [cash-text] (€4.9M)
+-8850,127 289x36 [] Club Atlético Vélez Sarsfield
+-8557,136 40x16 [text] (ID: 98)
+-8830,166 51x16 [] Argentina
+-8774,166 4x16 [] ·
+-8764,166 85x16 [] Premier Division
+-8850,190 30x24 [HeffemClubFactKey0] Status
+-8811,194 72x16 [] Professional
+-8718,190 51x24 [HeffemClubFactKey1] Reputation
+-8626,194 67x16 [] Continental
+-8850,214 34x24 [HeffemClubSquadKey0] Players
+-8807,219 14x16 [HeffemClubSquadText0] 33
+-8771,214 57x24 [HeffemClubSquadKey1] Average Age
+-8706,219 14x16 [HeffemClubSquadText1] 22
+-8670,214 75x24 [HeffemClubSquadKey2] Estimated Value
+-8587,219 90x16 [HeffemClubValueText] €200M - €290M
+-7918,131 109x18 [HeffemClubCardTitle0] SEASON
+-7918,149 109x63 [HeffemClubPosition] 3rd
+-7918,211 109x16 [HeffemClubDivision] Premier Division
+-7785,139 149x15 [HeffemClubLastKey] LAST RESULT
+-7786,157 118x17 [HeffemClubLastOpponent] SEP
+-7786,134 0x0 [HeffemClubLastHome] Vélez
+-7610,145 30x24 [] 1 - 2
+-7785,190 149x16 [HeffemClubNextKey] NEXT MATCH
+-7384,100 65x106 [HeffemClubTopNumber] 16
+-7410,142 0x0 [HeffemClubTopStat] 12 Goals
+-7410,148 84x42 [HeffemClubTopBig] 12
+-7410,190 84x15 [HeffemClubTopUnit] Goals
+-7463,217 48x21 [primary-text] Coronel
+-7478,127 152x15 [HeffemClubTopKey0] TOP GOALSCORER
+-7199,100 65x106 [HeffemClubTopNumber] 21
+-7226,142 0x0 [HeffemClubTopStat] 8 Assists
+-7226,148 84x42 [HeffemClubTopBig] 8
+-7226,190 84x15 [HeffemClubTopUnit] Assists
+-7279,217 44x21 [primary-text] Gordon
+-7294,127 152x15 [HeffemClubTopKey1] MOST ASSISTS
+-7015,100 65x106 [HeffemClubTopNumber] 21
+-7042,142 0x0 [HeffemClubTopStat] 7.07
+-7042,155 84x42 [HeffemClubTopBig] 7.07
+-7095,217 44x21 [primary-text] Gordon
+-7110,127 152x15 [HeffemClubTopKey2] AVG. RATING
+-8946,291 51x22 [HeffemClubFacilitiesTitle] FACILITIES
+-8946,498 463x32 [HeffemClubStadiumName] José Amalfitani
+-8946,533 41x15 [HeffemClubStadiumCapacityKey] Capacity
+-8900,532 144x16 [HeffemClubStadiumCapacity] 49,500 (22,000 seated)
+-8938,564 38x28 [HeffemFacilityKey0] Training
+-8700,564 27x28 [HeffemFacilityKey1] Youth
+-8938,596 87x28 [HeffemFacilityKey2] Youth Recruitment
+-8784,603 51x14 [description] Exceptional
+-8700,596 72x28 [HeffemFacilityKey3] Youth Coaching
+-8545,603 51x14 [description] Exceptional
+-8938,628 90x29 [HeffemFacilityKey4] Corporate Facilities
+-8768,635 35x14 [description] Average
+-8700,628 70x29 [HeffemFacilityKey5] Field Condition
+-8526,635 32x14 [description] Perfect
+-8946,693 411x22 [HeffemClubMatchesTitle] MATCHES
+-8936,735 70x15 [FixtureDate] Mon 27/10
+-8856,734 0x0 [primary-text] Premier Div Closing Stage
+-8810,734 60x16 [primary-text] Unión (SF)
+-8579,731 16x22 [FixtureVenueShort] A
+-8563,732 24x20 [HeffemResultLetter9] D
+-8531,734 28x16 [FixtureResultScore] 1 - 1
+-8936,772 70x15 [FixtureDate] Sun 2/11
+-8856,772 0x0 [primary-text] Premier Div Closing Stage
+-8810,772 67x16 [primary-text] Alte. Brown
+-8579,769 16x22 [FixtureVenueShort] H
+-8563,770 24x20 [HeffemResultLetter10] L
+-8531,772 28x16 [FixtureResultScore] 1 - 2
+-8936,811 70x15 [FixtureDate] Sun 9/11
+-8856,810 0x0 [primary-text] Premier Div Closing Stage
+-8810,811 33x16 [primary-text] Lanús
+-8579,807 16x21 [FixtureVenueShort] A
+-8563,808 24x20 [HeffemResultLetter10] L
+-8531,810 28x16 [FixtureResultScore] 1 - 0
+-8936,849 70x15 [FixtureDate] Sun 23/11
+-8856,848 0x0 [primary-text] Premier Div Closing Stage
+-8810,848 80x16 [primary-text] Gimnasia (LP)
+-8579,845 16x22 [FixtureVenueShort] A
+-8563,846 24x20 [HeffemResultLetter10] L
+-8531,848 28x16 [FixtureResultScore] 1 - 0
+-8936,887 70x15 [FixtureDate] Sat 29/11
+-8856,886 0x0 [primary-text] Copa Libertadores
+-8810,887 22x16 [primary-text] SEP
+-8579,883 16x22 [FixtureVenueShort] N
+-8563,884 24x20 [HeffemResultLetter10] L
+-8531,886 28x16 [FixtureResultScore] 1 - 2
+-8443,292 463x22 [HeffemClubLineupTitle] LINEUP
+-8198,733 18x16 [] 13
+-8232,734 7x13 [] 2
+-8235,751 47x16 [] Villalba
+-8241,767 24x13 [] GK
+-8213,767 33x13 [] 6.88
+-8025,653 18x16 [] 21
+-8060,639 7x13 [] 3
+-8060,655 7x13 [] 8
+-8062,671 47x16 [] Gordon
+-8067,687 24x13 [] DR
+-8040,687 31x13 [] 7.07
+-8141,653 18x16 [] 31
+-8175,655 7x13 [] 3
+-8180,671 53x16 [] Porretta
+-8184,687 24x13 [] DC
+-8156,687 33x13 [] 6.67
+-8256,653 18x16 [] 4
+-8290,639 7x13 [] 2
+-8291,655 7x13 [] 6
+-8297,671 57x16 [] Bandiera
+-8299,687 24x13 [] DC
+-8271,687 33x13 [] 6.76
+-8372,653 18x16 [] 19
+-8406,639 7x13 [] 2
+-8406,655 7x13 [] 2
+-8409,671 47x16 [] Medina
+-8415,687 23x13 [] DL
+-8389,687 33x13 [] 6.79
+-8138,587 18x16 [] 32
+-8172,574 7x13 [] 2
+-8172,588 7x13 [] 7
+-8177,605 51x16 [] Navarro
+-8182,622 26x13 [] DM
+-8152,622 32x13 [] 6.77
+-8259,587 18x16 [] 7
+-8292,574 6x13 [] 1
+-8293,588 7x13 [] 5
+-8295,605 47x16 [] Jaimon
+-8303,622 26x13 [] DM
+-8273,622 32x13 [] 6.77
+-8044,442 18x16 [] 16
+-8084,428 12x13 [] 12
+-8079,443 7x13 [] 6
+-8093,460 72x16 [] Ignacio Coronel
+-8092,476 33x13 [] AMR
+-8055,476 33x13 [] 6.89
+-8198,442 18x16 [] 6
+-8236,428 11x13 [] 11
+-8233,443 7x13 [] 4
+-8237,460 51x16 [] Villegas
+-8246,476 34x13 [] AMC
+-8208,476 33x13 [] 6.80
+-8383,433 46x14 [] 9
+-8389,427 7x13 [] 7
+-8390,442 7x13 [] 6
+-8387,459 43x16 [] Ramos
+-8400,475 33x13 [] AML
+-8364,475 33x13 [] 6.86
+-8198,362 18x16 [] 18
+-8238,349 12x13 [] 21
+-8233,363 7x13 [] 3
+-8230,380 38x16 [] Ojeda
+-8240,396 23x13 [] ST
+-8214,396 32x13 [] 7.06
+-8443,829 90x18 [primary-text] First Team Squad
+-8042,867 48x15 [text] Rating
+-8046,863 0x0 [] Average Rating
+-8137,867 75x15 [text] Position
+-8141,863 0x0 [] Position
+-8289,867 142x15 [text] Name
+-8346,867 47x15 [text] Inf
+-8350,863 0x0 [] Player Status Information
+-8439,867 68x15 [text] Picked
+-8443,863 0x0 [] Position Selected
+-8413,892 16x20 [RoleName] GK
+-8275,894 52x16 [primary-text] C. Villalba
+-8137,894 16x16 [text] GK
+-8033,894 24x16 [text] 6.88
+-8413,922 26x20 [RoleName] D (R)
+-8275,924 50x16 [primary-text] J. Gordon
+-8137,924 33x16 [text] D (RC)
+-8033,924 24x16 [text] 7.07
+-8413,952 25x20 [RoleName] D (C)
+-8275,954 60x16 [primary-text] C. Bandiera
+-8137,954 56x16 [text] D (RC), DM
+-8033,954 24x16 [text] 6.76
+-8413,982 24x20 [RoleName] D (L)
+-8338,985 16x15 [] Lst
+-8275,984 52x16 [primary-text] G. Medina
+-8137,984 38x16 [text] D (RLC)
+-8033,984 24x16 [text] 6.78
+-8413,1012 17x20 [RoleName] DM
+-8275,1014 55x16 [primary-text] A. Navarro
+-8137,1014 71x16 [text] D/WB (R), DM
+-8033,1014 24x16 [text] 6.76
+-8413,1042 17x20 [RoleName] DM
+-8340,1045 21x15 [] Wnt
+-8275,1044 50x16 [primary-text] J. Jaimon
+-8137,1044 57x16 [text] DM, M (RC)
+-8033,1044 24x16 [text] 6.76
+-8413,1072 34x20 [RoleName] AM (R)
+-8340,1074 21x15 [] Wnt
+-8275,1074 52x16 [primary-text] J. Coronel
+-8137,1074 84x16 [text] M/AM (R), ST (C)
+-8033,1074 24x16 [text] 6.88
+-8413,1102 34x20 [RoleName] AM (C)
+-8275,1104 52x16 [primary-text] J. Villegas
+-8137,1104 73x16 [text] M (C), AM (LC)
+-8033,1104 24x16 [text] 6.80
+-8413,1132 33x20 [RoleName] AM (L)
+-8340,1135 21x15 [] Wnt
+-8275,1134 58x16 [primary-text] Kiki Ramos
+-8137,1134 69x16 [text] AM (L), ST (C)
+-8033,1134 24x16 [text] 6.86
+-7940,292 435x22 [HeffemClubPeopleTitle] KEY PEOPLE
+-7874,325 310x15 [HeffemCoachRole] HEAD COACH
+-7874,341 93x24 [primary-text] Sergio Gómez
+-7852,369 45x15 [primary-text] Argentina
+-7796,369 42x15 [HeffemCoachValue5] 126 days
+-7556,330 51x36 [HeffemCoachValue4] 48%
+-7527,366 22x15 [HeffemCoachKey4] Wins
+-7940,409 14x16 [HeffemCoachValue0] 25
+-7922,410 39x15 [HeffemCoachKey0] Matches
+-7671,409 14x16 [HeffemCoachValue1] 12
+-7653,410 23x15 [HeffemCoachKey1] Wins
+-7609,409 7x16 [HeffemCoachValue2] 6
+-7598,410 29x15 [HeffemCoachKey2] Draws
+-7547,409 7x16 [HeffemCoachValue3] 7
+-7536,410 31x15 [HeffemCoachKey3] Losses
+-7931,445 170x14 [HeffemKeyRole] KEY PLAYER
+-7842,415 87x141 [HeffemKeyNumber] 13
+-7913,572 47x21 [primary-text] Villalba
+-7931,596 0x0 [primary-text] Argentina
+-7908,597 14x15 [HeffemKeyPosition] GK
+-7913,616 7x15 [HeffemKeyGoals] 0
+-7884,616 7x15 [HeffemKeyAssists] 0
+-7793,615 24x16 [text] 6.88
+-7683,442 127x13 [HeffemPersonRole0] CAPTAIN
+-7665,456 38x18 [primary-text] Gordon
+-7683,477 0x0 [primary-text] Argentina
+-7661,478 29x15 [HeffemPersonPosition0] D (RC)
+-7547,460 24x16 [text] 7.07
+-7683,512 127x13 [HeffemPersonRole1] VICE-CAPTAIN
+-7665,527 49x18 [primary-text] Bandiera
+-7683,547 0x0 [primary-text] Argentina
+-7661,548 23x15 [HeffemPersonPosition1] D (C)
+-7547,530 24x16 [text] 6.76
+-7683,582 127x13 [HeffemPersonRole2] BEST PROSPECT
+-7665,597 38x18 [primary-text] Román
+-7683,617 0x0 [primary-text] Argentina
+-7661,617 29x15 [HeffemPersonPosition2] M (LC)
+-7547,600 24x16 [text] 6.97
+-7556,600 0x0 [] -
+-7940,676 435x22 [HeffemClubKitsTitle] UNIFORMS
+-7881,912 26x16 [HeffemClubKitCaption0] Home
+-7735,912 24x16 [HeffemClubKitCaption1] Away
+-7589,912 23x16 [HeffemClubKitCaption2] Third
+-7954,280 0x0 [HeffemClubLegendsTitle] LEGENDS
+-7465,292 501x22 [HeffemClubFinancesTitle] FINANCES
+-7465,317 38x15 [HeffemFinanceKey0] Balance
+-7016,317 52x15 [HeffemFinanceKey1] Projections
+-7465,332 96x34 [HeffemFinanceValue0] €7,230,345
+-7016,332 52x16 [HeffemFinanceValue1] (€27.8M)
+-7465,429 41x16 [HeffemFinanceValue2] €1.13K
+-7420,429 35x15 [HeffemFinanceKey2] Income
+-7065,429 41x16 [HeffemFinanceValue3] €1.65K
+-7020,429 56x15 [HeffemFinanceKey3] Expenditure
+-7465,470 125x15 [HeffemFinanceKey5] Transfer Budget Remaining
+-7014,465 50x25 [HeffemFinanceValue5] €22.32M
+-7465,498 74x15 [HeffemFinanceKey4] Transfer Budget
+-7000,498 36x15 [HeffemFinanceValue4] €4.65M
+-7465,528 67x15 [HeffemFinanceKey7] Current Salary
+-7037,523 73x25 [HeffemFinanceValue7] €26.02M p/a
+-7465,556 68x15 [HeffemFinanceKey6] Payroll Budget
+-7023,556 60x15 [HeffemFinanceValue6] €24.35M p/a
+-7465,612 501x22 [HeffemClubTransfersTitle] TRANSFERS
+-7465,646 31x27 [] €11M
+-7428,650 11x23 [] In
+-7000,646 36x27 [] €48M
+-7028,650 23x23 [] Out
+-7457,687 130x0 [label] Season 2036
+-7457,687 0x0 [label] All Transfers
+-7330,692 96x14 [text] Fee
+-7374,692 34x14 [text] From
+-7461,692 78x14 [text] Player
+-7447,723 50x14 [primary-text] C. Amoroso
+-7378,722 0x0 [primary-text] IND
+-7334,723 12x14 [text] €0
+-7447,758 46x14 [primary-text] P. Ramírez
+-7378,758 0x0 [primary-text] PROG
+-7334,758 24x14 [text] €62K
+-7302,758 36x14 [text] (€105K)
+-7447,794 46x14 [primary-text] B. Perrone
+-7378,794 0x0 [primary-text] LAN
+-7334,794 24x14 [text] €87K
+-7302,794 36x14 [text] (€135K)
+-7447,830 47x14 [primary-text] G. Staricco
+-7378,829 0x0 [primary-text] DYJ
+-7334,830 29x14 [text] €850K
+-7447,867 39x14 [primary-text] J. Ramos
+-7378,865 0x0 [primary-text] MAI
+-7334,867 28x14 [text] €1.2M
+-7298,867 34x14 [text] (€1.9M)
+-7447,903 31x14 [primary-text] Dieque
+-7378,901 0x0 [primary-text] ALA
+-7334,903 29x14 [text] €230K
+-7447,939 53x14 [primary-text] J. Algañaraz
+-7378,937 0x0 [primary-text] ITA
+-7334,939 29x14 [text] €180K
+-7296,939 36x14 [text] (€235K)
+-7447,975 37x14 [primary-text] G. Ojeda
+-7378,974 0x0 [primary-text] RAC
+-7334,975 33x14 [text] €8.25M
+-7292,975 46x14 [text] (€10.25M)
+-7075,692 96x14 [text] Fee
+-7119,692 34x14 [text] To
+-7206,692 77x14 [text] Player
+-7192,723 47x14 [primary-text] J. Caminos
+-7123,722 0x0 [primary-text] ATU
+-7079,723 12x14 [text] €0
+-7192,758 51x14 [primary-text] R. González
+-7123,758 0x0 [primary-text] PMM
+-7079,758 12x14 [text] €0
+-7192,794 63x14 [primary-text] J. De Irastorza
+-7123,794 0x0 [primary-text] RIY
+-7079,794 12x14 [text] €0
+-7192,830 44x14 [primary-text] A. Benítez
+-7123,829 0x0 [primary-text] TEL
+-7079,830 33x14 [text] €12.5M
+-7192,867 47x14 [primary-text] B. Barboza
+-7123,865 0x0 [primary-text] BOU
+-7079,867 29x14 [text] €375K
+-7041,867 36x14 [text] (€475K)
+-7192,903 25x14 [primary-text] Ángel
+-7123,901 0x0 [primary-text] LEV
+-7079,903 28x14 [text] €3.1M
+-7043,903 34x14 [text] (€3.9M)
+-7192,939 41x14 [primary-text] P. Olivera
+-7123,937 0x0 [primary-text] SEP
+-7079,939 33x14 [text] €12.5M
+-7192,975 49x14 [primary-text] L. Regiardo
+-7123,974 0x0 [primary-text] TAL
+-7079,975 28x14 [text] €4.5M
+-7465,687 0x0 [InCash] €11M
+-7465,687 0x0 [OutCash] €48M
+-7940,1006 437x22 [HeffemClubHonoursTitle] TROPHIES
+-7901,1040 1x1 [HeffemCompId] 102415
+-7911,1119 13x20 [] 1
+-7898,1123 79x14 [] Copa Libertadores
+-7733,1040 1x1 [HeffemCompId] 74
+-7762,1119 13x20 [] 3
+-7748,1123 115x14 [] Premier Div Opening Stage
+-7565,1040 1x1 [HeffemCompId] 75
+-7591,1119 13x20 [] 2
+-7578,1123 111x14 [] Premier Div Closing Stage
+-7397,1040 2x1 [HeffemCompId] 102421
+-7403,1119 13x20 [] 4
+-7390,1123 71x14 [] Premier Division
+-7229,1040 1x1 [HeffemCompId] 102421
+-7235,1119 13x20 [] 2
+-7222,1123 71x14 [] Premier Division
+-7227,1140 67x14 [StageName] Opening Stage
+-7061,1040 1x1 [HeffemCompId] 102421
+-7068,1119 13x20 [] 6
+-7055,1123 71x14 [] Premier Division
+-7057,1140 63x14 [StageName] Closing Stage
+-6932,1036 0x0 [HeffemCompId] 223470
+-6932,1036 0x0 [] 1
+-6932,1036 0x0 [] Argentine League Cup Runner-Up
+-6932,1036 0x0 [HeffemCompId] 317567
+-6932,1036 0x0 [] 1
+-6932,1036 0x0 [] Copa Sudamericana Runner-Up
+-6893,1040 1x1 [HeffemCompId] 1301393
+-6908,1119 13x20 [] 1
+-6895,1123 90x14 [] Intercontinental Cup
+-6725,1040 1x1 [HeffemCompId] 14043892
+-6730,1119 13x20 [] 1
+-6717,1123 67x14 [] Copa Argentina
+-6557,1040 1x1 [HeffemCompId] 102416
+-6550,1119 13x20 [] 1
+-6537,1123 45x14 [] Super Cup
+-6389,1040 1x1 [HeffemCompId] 102418
+-6376,1119 13x20 [] 1
+-6363,1123 33x14 [] Recopa
+-6221,1040 1x1 [HeffemCompId] 14063636
+-6235,1119 13x20 [] 4
+-6222,1123 86x14 [] Argentine Supercup
+-6054,1040 2x1 [HeffemCompId] 2000298334
+-6076,1119 13x20 [] 3
+-6063,1123 104x14 [] International Super Cup
+-5885,1040 1x1 [HeffemCompId] 108508
+-5899,1119 13x20 [] 1
+-5886,1123 87x14 [] Metropolitan Zone B
+-5717,1040 1x1 [HeffemCompId] 130968
+-5731,1119 13x20 [] 1
+-5718,1123 86x14 [] Inter-American Cup
+-5588,1036 0x0 [HeffemCompId] 14251708
+-5588,1036 0x0 [] 1
+-5588,1036 0x0 [] Trofeo de Campeones Runner-Up
+-7464,1006 500x22 [HeffemClubRivalsTitle] RIVALRIES
+-7455,1041 108x14 [] Fierce · Historic
+-7455,1126 108x18 [] Ferro
+-7323,1041 108x14 [] Other · Local
+-7323,1126 108x18 [] Nueva Chicago
+-7191,1041 108x14 [] Other · Competitive
+-7191,1126 108x18 [] San Lorenzo
+-7059,1041 108x14 [] Other · Competitive
+-7059,1126 108x18 [] Huracán
+-6926,1041 108x14 [] Other · Competitive
+-6926,1126 108x18 [] Boca
+-6794,1041 108x14 [] Other · Local
+-6794,1126 108x18 [] Argentinos Jrs.
+-6662,1041 108x14 [] Other · Competitive
+-6662,1126 108x18 [] Racing Club
+-6530,1041 107x14 [] Other · Competitive
+-6530,1126 107x18 [] River Plate
+-6398,1041 108x14 [] Other · Competitive
+-6398,1126 108x18 [] Independiente
+-8904,115 100x26 [NationSiteTitleText] Argentina
+-8883,140 76x16 [primary-text] South America
+-7165,118 58x15 [] Population
+-7165,137 23x16 [] 45M
+-7081,118 57x15 [] Languages
+-7081,137 42x16 [] Spanish
+-6999,136 0x0 [] Currency
+-6999,136 0x0 [] Argentinian Peso
+-6999,118 64x15 [] Agreements
+-6999,137 28x16 [] None
+-8956,203 116x20 [] Men's National Team
+-8952,250 78x16 [] World Ranking
+-8927,265 46x33 [] 2nd
+-8960,323 417x16 [] Key Personnel
+-8936,361 59x16 [] Head Coach
+-8799,351 66x16 [primary-text] Pablo Guede
+-8811,369 74x16 [Text] 62 years old
+-8936,405 38x16 [] Captain
+-8798,395 45x16 [primary-text] Nico Paz
+-8815,414 74x15 [] M/AM (C), ST (C)
+-8936,449 61x16 [] Vice Captain
+-8798,439 91x16 [primary-text] Giuliano Simeone
+-8815,458 96x15 [] D/WB/M (R), AM (RL)
+-8936,493 52x16 [] Key Player
+-8798,483 86x16 [primary-text] Diego Albarracín
+-8815,502 69x15 [] AM (RL), ST (C)
+-8956,689 132x20 [] Women's National Team
+-8952,734 78x16 [] World Ranking
+-8927,749 54x33 [] 31st
+-8960,807 417x16 [] Key Personnel
+-8936,835 59x16 [] Head Coach
+-8855,835 5x16 [] -
+-8936,869 38x16 [] Captain
+-8798,859 87x16 [primary-text] Sofía Domínguez
+-8815,878 24x15 [] M (C)
+-8936,913 61x16 [] Vice Captain
+-8798,903 61x16 [primary-text] Kishi Núñez
+-8815,922 28x15 [] ST (C)
+-8931,958 52x16 [] Key Player
+-8798,947 58x16 [primary-text] Annika Paz
+-8815,966 28x15 [] ST (C)
+-8513,203 131x20 [] Domestic Competitions
+-8518,233 0x0 [] Men’s
+-8423,236 204x20 [] 1st
+-8358,277 140x20 [ClubText] Premier Division
+-8335,297 58x16 [] Impressive
+-8414,327 177x16 [] Champion - Club Atlético River Plate
+-8036,236 202x20 [Label] 2nd
+-7971,277 135x20 [ClubText] Second Division
+-7947,297 59x16 [] Fairly Good
+-8044,327 210x16 [] Champion - Arsenal Fútbol Club de Sarandí
+-7619,283 131x16 [] No information to display
+-8513,398 87x20 [] Domestic Clubs
+-8509,437 30x15 [] Men’s
+-8451,437 47x15 [] Women’s
+-7463,436 57x16 [] Reputation
+-7718,464 336x15 [text] Reputation
+-8062,464 334x15 [text] Division
+-8513,464 442x15 [text] Team
+-8485,487 26x24 [text] Boca
+-8030,491 85x16 [primary-text] Premier Division
+-7695,491 60x16 [] Continental
+-8485,517 56x24 [text] River Plate
+-8030,521 85x16 [primary-text] Premier Division
+-7695,521 60x16 [] Continental
+-8485,547 29x24 [text] Vélez
+-8030,550 85x16 [primary-text] Premier Division
+-7695,550 60x16 [] Continental
+-8485,577 80x24 [text] Rosario Central
+-8030,580 85x16 [primary-text] Premier Division
+-7695,580 60x16 [] Continental
+-8485,607 130x24 [text] Independiente Rivadavia
+-8030,611 85x16 [primary-text] Premier Division
+-7695,611 60x16 [] Continental
+-8485,637 41x24 [text] Talleres
+-8030,641 85x16 [primary-text] Premier Division
+-7694,641 60x16 [] Continental
+-8485,667 60x24 [text] Godoy Cruz
+-8030,670 85x16 [primary-text] Premier Division
+-7694,670 60x16 [] Continental
+-8485,697 47x24 [text] Belgrano
+-8030,700 85x16 [primary-text] Premier Division
+-7694,700 60x16 [] Continental
+-8485,727 72x24 [text] Gimnasia (LP)
+-8030,731 85x16 [primary-text] Premier Division
+-7694,731 60x16 [] Continental
+-8485,757 85x24 [text] Estudiantes (LP)
+-8030,761 85x16 [primary-text] Premier Division
+-7694,761 60x16 [] Continental
+-8485,787 69x24 [text] Atl. Tucumán
+-8030,790 85x16 [primary-text] Premier Division
+-7694,790 60x16 [] Continental
+-8513,785 109x20 [] Domestic Transfers
+-8518,824 1156x328 [NoInfoText] No information to display
+-7323,203 87x20 [] Argentina News
+-7315,376 353x38 [newsHeadlineText] Ramírez Kloster could leave Lanús due to release clause
+-7315,418 353x49 [newsBodyText] According to GiveMeSport, Maximiliano Ramírez Kloster could be on the move with the Lanús central defender's €5.5M minimum fee release clause reportedly earning the attention of foreign clubs, for whom the clause is restricted to. However, despite the player's release fee representing a significant discount on his perceived market value, there appears to be scant interest in his services from other teams.
+-7295,471 37x16 [SIText_newsitemagestring] 12h ago
+-7221,471 72x16 [SIText_category] Transfer Rumor
+-7132,471 76x16 [SIText_headlinesubtitle] Premier Division
+-7327,502 377x20 [TransferNewsMoreStoriesText] More Stories
+-7247,530 281x38 [newsHeadlineText] Sosa signs new 2-year Racing Club deal
+-7227,568 37x16 [SIText_newsitemagestring] 10h ago
+-7173,568 55x16 [SIText_headlinesubtitle] Racing Club
+-7247,618 281x38 [newsHeadlineText] Guzmán pens new 2-year Racing Club contract
+-7227,656 37x16 [SIText_newsitemagestring] 10h ago
+-7173,656 55x16 [SIText_headlinesubtitle] Racing Club
+-7247,706 281x38 [newsHeadlineText] Raponi pens new 3-year Belgrano contract
+-7227,745 37x16 [SIText_newsitemagestring] 10h ago
+-7173,745 42x16 [SIText_headlinesubtitle] Belgrano
+-7247,794 281x38 [newsHeadlineText] Marcelo Silva wanted by Rosario Central
+-7227,833 37x16 [SIText_newsitemagestring] 12h ago
+-7173,833 71x16 [SIText_headlinesubtitle] Rosario Central
+-7247,883 281x38 [newsHeadlineText] José's future at Vélez under spotlight
+-7227,921 37x16 [SIText_newsitemagestring] 13h ago
+-7173,921 25x16 [SIText_headlinesubtitle] Vélez
+-7247,970 281x38 [newsHeadlineText] Fernández injury blow for Godoy Cruz
+-7227,1008 31x16 [SIText_newsitemagestring] 1d ago
+-7179,1008 53x16 [SIText_headlinesubtitle] Godoy Cruz
+-7247,1058 281x38 [newsHeadlineText] Di Cesare retires
+-7227,1096 31x16 [SIText_newsitemagestring] 1d ago
+-7179,1096 55x16 [SIText_headlinesubtitle] Racing Club
+-7247,1146 281x38 [newsHeadlineText] Rojas retires
+-7227,1185 31x16 [SIText_newsitemagestring] 1d ago
+-7179,1185 38x16 [SIText_headlinesubtitle] All Boys
+1841,140 118x20 [text] Premier Division
+1967,140 28x20 [text] ( 2 )
+1834,161 145x16 [text] Sunday 7th December 2036
+1790,195 60x16 [primary-text] Godoy Cruz
+1891,195 31x16 [text] 15:30
+1962,195 30x16 [primary-text] Colón
+1819,230 31x16 [primary-text] Lanús
+1891,230 31x16 [text] 15:30
+1959,230 89x16 [primary-text] Independiente Rivadavia
+1841,468 118x20 [text] Premier Division
+1967,468 28x20 [text] ( 4 )
+1830,489 152x16 [text] Sunday 30th November 2036
+1820,523 30x16 [primary-text] Colón
+1892,523 28x16 [text] 2 - 1
+1962,523 78x16 [primary-text] Argentinos Jrs.
+1773,558 77x16 [primary-text] Independiente
+1887,558 38x16 [text] 1 - 2 e
+1962,558 60x16 [primary-text] Godoy Cruz
+1764,593 88x16 [primary-text] Independiente Rivadavia
+1887,593 39x16 [text] p 1 - 1
+1962,593 72x16 [primary-text] Gimnasia (LP)
+1796,628 54x16 [primary-text] Unión (SF)
+1887,628 38x16 [text] 1 - 2 e
+1962,628 31x16 [primary-text] Lanús
+1763,795 287x24 [SubTitle] Predicted League Table
+1810,825 231x15 [text] Team
+1767,825 39x15 [text] Pos.
+1767,850 7x16 [] 1
+1826,850 56x16 [] River Plate
+1767,878 7x16 [] 2
+1826,878 26x16 [] Boca
+1767,906 7x16 [] 3
+1826,906 29x16 [] Vélez
+1767,934 7x16 [] 4
+1826,934 80x16 [] Rosario Central
+1767,962 7x16 [] 5
+1826,962 64x16 [] San Lorenzo
+1767,989 7x16 [] 6
+1826,989 130x16 [] Independiente Rivadavia
+1767,1018 7x16 [] 7
+1826,1018 41x16 [] Talleres
+1767,1046 7x16 [] 8
+1826,1046 45x16 [] Newell's
+1767,1074 7x16 [] 9
+1826,1074 47x16 [] Belgrano
+1767,1102 14x16 [] 10
+1826,1102 72x16 [] Gimnasia (LP)
+1767,1130 14x16 [] 11
+1826,1130 69x16 [] Atl. Tucumán
+1767,1158 14x16 [] 12
+1826,1158 77x16 [] Independiente
+70,122 85x16 [label] Premier Division
+241,122 68x16 [label] Overall Table
+365,122 38x16 [label] Overall
+1491,122 130x16 [label] Current Season
+1666,163 22x15 [text] Form
+1614,163 14x15 [text] Pts
+1584,163 11x15 [text] GD
+1552,163 11x15 [text] Ag
+1519,163 14x15 [text] For
+1487,163 12x15 [text] Lst
+1453,163 16x15 [text] Drn
+1420,163 19x15 [text] Won
+1390,163 14x15 [text] Pld
+140,163 1241x15 [text] Team
+96,163 41x15 [text] Inf
+40,163 51x15 [text] Pos
+36,184 29x24 [Position] 1
+96,188 7x15 [LeagueFateShortText] C
+156,187 56x16 [primary-text] River Plate
+1385,185 24x20 [] 32
+1417,185 24x20 [] 19
+1449,185 24x20 [] 7
+1481,185 24x20 [] 6
+1514,185 24x20 [] 61
+1545,185 24x20 [] 36
+1577,185 24x20 [] 25
+1609,185 24x20 [] 64
+36,207 29x24 [Position] 2
+156,211 77x16 [primary-text] Independiente
+1385,209 24x20 [] 32
+1417,209 24x20 [] 19
+1449,209 24x20 [] 4
+1481,209 24x20 [] 9
+1514,209 24x20 [] 48
+1545,209 24x20 [] 33
+1577,209 24x20 [] 15
+1609,209 24x20 [] 61
+36,231 29x24 [Position] 3
+156,235 29x16 [primary-text] Vélez
+1385,233 24x21 [] 32
+1417,233 24x21 [] 17
+1449,233 24x21 [] 7
+1481,233 24x21 [] 8
+1514,233 24x21 [] 53
+1545,233 24x21 [] 32
+1577,233 24x21 [] 21
+1609,233 24x21 [] 58
+36,256 29x24 [Position] 4
+156,259 64x16 [primary-text] San Lorenzo
+1385,257 24x20 [] 32
+1417,257 24x20 [] 16
+1449,257 24x20 [] 9
+1481,257 24x20 [] 7
+1514,257 24x20 [] 49
+1545,257 24x20 [] 34
+1577,257 24x20 [] 15
+1609,257 24x20 [] 57
+36,279 29x24 [Position] 5
+156,283 78x16 [primary-text] Argentinos Jrs.
+1385,281 24x21 [] 32
+1417,281 24x21 [] 15
+1449,281 24x21 [] 9
+1481,281 24x21 [] 8
+1514,281 24x21 [] 45
+1545,281 24x21 [] 31
+1577,281 24x21 [] 14
+1609,281 24x21 [] 54
+36,304 29x24 [Position] 6
+156,307 72x16 [primary-text] Gimnasia (LP)
+1385,305 24x20 [] 32
+1417,305 24x20 [] 14
+1449,305 24x20 [] 12
+1481,305 24x20 [] 6
+1514,305 24x20 [] 40
+1545,305 24x20 [] 28
+1577,305 24x20 [] 12
+1609,305 24x20 [] 54
+36,327 29x24 [Position] 7
+156,331 41x16 [primary-text] Talleres
+1385,329 24x20 [] 32
+1417,329 24x20 [] 16
+1449,329 24x20 [] 6
+1481,329 24x20 [] 10
+1514,329 24x20 [] 46
+1545,329 24x20 [] 40
+1577,329 24x20 [] 6
+1609,329 24x20 [] 54
+36,351 29x24 [Position] 8
+156,355 85x16 [primary-text] Estudiantes (LP)
+1385,353 24x21 [] 32
+1417,353 24x21 [] 16
+1449,353 24x21 [] 6
+1481,353 24x21 [] 10
+1514,353 24x21 [] 42
+1545,353 24x21 [] 37
+1577,353 24x21 [] 5
+1609,353 24x21 [] 54
+36,376 29x24 [Position] 9
+156,379 47x16 [primary-text] Belgrano
+1385,377 24x20 [] 32
+1417,377 24x20 [] 15
+1449,377 24x20 [] 7
+1481,377 24x20 [] 10
+1514,377 24x20 [] 45
+1545,377 24x20 [] 35
+1577,377 24x20 [] 10
+1609,377 24x20 [] 52
+36,399 29x24 [Position] 10
+156,403 26x16 [primary-text] Boca
+1385,401 24x21 [] 32
+1417,401 24x21 [] 13
+1449,401 24x21 [] 12
+1481,401 24x21 [] 7
+1514,401 24x21 [] 47
+1545,401 24x21 [] 31
+1577,401 24x21 [] 16
+1609,401 24x21 [] 51
+36,424 29x24 [Position] 11
+156,427 30x16 [primary-text] Colón
+1385,425 24x20 [] 32
+1417,425 24x20 [] 16
+1449,425 24x20 [] 3
+1481,425 24x20 [] 13
+1514,425 24x20 [] 42
+1545,425 24x20 [] 38
+1577,425 24x20 [] 4
+1609,425 24x20 [] 51
+36,447 29x24 [Position] 12
+156,451 45x16 [primary-text] Newell's
+1385,449 24x20 [] 32
+1417,449 24x20 [] 12
+1449,449 24x20 [] 11
+1481,449 24x20 [] 9
+1514,449 24x20 [] 40
+1545,449 24x20 [] 36
+1577,449 24x20 [] 4
+1609,449 24x20 [] 47
+36,471 29x24 [Position] 13
+156,475 69x16 [primary-text] Atl. Tucumán
+1385,473 24x21 [] 32
+1417,473 24x21 [] 14
+1449,473 24x21 [] 5
+1481,473 24x21 [] 13
+1514,473 24x21 [] 40
+1545,473 24x21 [] 41
+1577,473 24x21 [] -1
+1609,473 24x21 [] 47
+36,496 29x24 [Position] 14
+156,499 61x16 [primary-text] Racing Club
+1385,497 24x20 [] 32
+1417,497 24x20 [] 13
+1449,497 24x20 [] 5
+1481,497 24x20 [] 14
+1514,497 24x20 [] 42
+1545,497 24x20 [] 44
+1577,497 24x20 [] -2
+1609,497 24x20 [] 44
+36,519 29x24 [Position] 15
+156,523 60x16 [primary-text] Godoy Cruz
+1385,521 24x21 [] 32
+1417,521 24x21 [] 12
+1449,521 24x21 [] 8
+1481,521 24x21 [] 12
+1514,521 24x21 [] 41
+1545,521 24x21 [] 44
+1577,521 24x21 [] -3
+1609,521 24x21 [] 44
+36,544 29x24 [Position] 16
+156,547 27x16 [primary-text] Tigre
+1385,545 24x20 [] 32
+1417,545 24x20 [] 14
+1449,545 24x20 [] 2
+1481,545 24x20 [] 16
+1514,545 24x20 [] 39
+1545,545 24x20 [] 42
+1577,545 24x20 [] -3
+1609,545 24x20 [] 44
+36,567 29x24 [Position] 17
+156,571 58x16 [primary-text] Mitre (SdE)
+1385,569 24x20 [] 32
+1417,569 24x20 [] 12
+1449,569 24x20 [] 7
+1481,569 24x20 [] 13
+1514,569 24x20 [] 45
+1545,569 24x20 [] 51
+1577,569 24x20 [] -6
+1609,569 24x20 [] 43
+36,591 29x24 [Position] 18
+156,595 43x16 [primary-text] Quilmes
+1385,593 24x21 [] 32
+1417,593 24x21 [] 11
+1449,593 24x21 [] 9
+1481,593 24x21 [] 12
+1514,593 24x21 [] 37
+1545,593 24x21 [] 40
+1577,593 24x21 [] -3
+1609,593 24x21 [] 42
+36,616 29x24 [Position] 19
+156,619 80x16 [primary-text] Rosario Central
+1385,617 24x20 [] 32
+1417,617 24x20 [] 11
+1449,617 24x20 [] 9
+1481,617 24x20 [] 12
+1514,617 24x20 [] 34
+1545,617 24x20 [] 37
+1577,617 24x20 [] -3
+1609,617 24x20 [] 42
+36,639 29x24 [Position] 20
+156,643 31x16 [primary-text] Lanús
+1385,641 24x21 [] 32
+1417,641 24x21 [] 12
+1449,641 24x21 [] 6
+1481,641 24x21 [] 14
+1514,641 24x21 [] 40
+1545,641 24x21 [] 44
+1577,641 24x21 [] -4
+1609,641 24x21 [] 42
+36,664 29x24 [Position] 21
+156,667 54x16 [primary-text] Unión (SF)
+1385,665 24x20 [] 32
+1417,665 24x20 [] 11
+1449,665 24x20 [] 8
+1481,665 24x20 [] 13
+1514,665 24x20 [] 43
+1545,665 24x20 [] 47
+1577,665 24x20 [] -4
+1609,665 24x20 [] 41
+36,687 29x24 [Position] 22
+156,691 46x16 [primary-text] Instituto
+1385,689 24x20 [] 32
+1417,689 24x20 [] 11
+1449,689 24x20 [] 8
+1481,689 24x20 [] 13
+1514,689 24x20 [] 40
+1545,689 24x20 [] 44
+1577,689 24x20 [] -4
+1609,689 24x20 [] 41
+36,711 29x24 [Position] 23
+156,715 130x16 [primary-text] Independiente Rivadavia
+1385,713 24x21 [] 32
+1417,713 24x21 [] 9
+1449,713 24x21 [] 9
+1481,713 24x21 [] 14
+1514,713 24x21 [] 36
+1545,713 24x21 [] 39
+1577,713 24x21 [] -3
+1609,713 24x21 [] 36
+36,736 29x24 [Position] 24
+156,739 44x16 [primary-text] Banfield
+1385,737 24x20 [] 32
+1417,737 24x20 [] 8
+1449,737 24x20 [] 9
+1481,737 24x20 [] 15
+1514,737 24x20 [] 32
+1545,737 24x20 [] 41
+1577,737 24x20 [] -9
+1609,737 24x20 [] 33
+36,759 29x24 [Position] 25
+156,763 60x16 [primary-text] Alte. Brown
+1385,761 24x21 [] 32
+1417,761 24x21 [] 9
+1449,761 24x21 [] 6
+1481,761 24x21 [] 17
+1514,761 24x21 [] 34
+1545,761 24x21 [] 49
+1577,761 24x21 [] -15
+1609,761 24x21 [] 33
+36,784 29x24 [Position] 26
+156,787 87x16 [primary-text] Estudiantes (BA)
+1385,785 24x20 [] 32
+1417,785 24x20 [] 10
+1449,785 24x20 [] 3
+1481,785 24x20 [] 19
+1514,785 24x20 [] 34
+1545,785 24x20 [] 50
+1577,785 24x20 [] -16
+1609,785 24x20 [] 33
+36,807 29x24 [Position] 27
+156,812 46x16 [primary-text] Platense
+1385,809 24x20 [] 32
+1417,809 24x20 [] 7
+1449,809 24x20 [] 9
+1481,809 24x20 [] 16
+1514,809 24x20 [] 31
+1545,809 24x20 [] 45
+1577,809 24x20 [] -14
+1609,809 24x20 [] 30
+36,831 29x24 [Position] 28
+156,835 114x16 [primary-text] San Martín (Tucumán)
+1385,833 24x21 [] 32
+1417,833 24x21 [] 8
+1449,833 24x21 [] 6
+1481,833 24x21 [] 18
+1514,833 24x21 [] 31
+1545,833 24x21 [] 46
+1577,833 24x21 [] -15
+1609,833 24x21 [] 30
+36,856 29x24 [Position] 29
+96,860 7x15 [LeagueFateShortText] R
+156,859 42x16 [primary-text] All Boys
+1385,857 24x20 [] 32
+1417,857 24x20 [] 7
+1449,857 24x20 [] 5
+1481,857 24x20 [] 20
+1514,857 24x20 [] 37
+1545,857 24x20 [] 57
+1577,857 24x20 [] -20
+1609,857 24x20 [] 26
+36,879 29x24 [Position] 30
+96,884 7x15 [LeagueFateShortText] R
+156,883 90x16 [primary-text] Arsenal (Sarandí)
+1385,881 24x21 [] 32
+1417,881 24x21 [] 5
+1449,881 24x21 [] 9
+1481,881 24x21 [] 18
+1514,881 24x21 [] 33
+1545,881 24x21 [] 55
+1577,881 24x21 [] -22
+1609,881 24x21 [] 24
+47,1132 16x15 [text] Ch.
+80,1132 18x15 [text] Rel.
+0,0 0x0 [] PORTAL
+0,0 0x0 [] Portal
+0,0 0x0 [] Messages
+0,0 0x0 [] Calendar
+0,0 0x0 [] Calendar
+0,0 0x0 [] Competitions
+0,0 0x0 [] Competitions Hub
+0,0 0x0 [] News
+0,0 0x0 [] Agenda
+0,0 0x0 [] CAREER
+0,0 0x0 [] Career
+0,0 0x0 [] Head Coach Vacancies
+0,0 0x0 [] SQUAD
+0,0 0x0 [] Squad
+0,0 0x0 [] Dynamics
+0,0 0x0 [] Tactics
+0,0 0x0 [] Data Hub
+0,0 0x0 [] Training
+0,0 0x0 [] Medical Center
+0,0 0x0 [] RECRUITMENT
+0,0 0x0 [] Recruitment
+0,0 0x0 [] Recruitment
+0,0 0x0 [] Players
+0,0 0x0 [] Player Database
+0,0 0x0 [] Planner
+0,0 0x0 [] Planner
+0,0 0x0 [] Registration
+0,0 0x0 [] National Shortlist
+0,0 0x0 [] Shortlists
+0,0 0x0 [] Transfers
+0,0 0x0 [] Staff Recruitment
+0,0 0x0 [] CLUB
+0,0 0x0 [] Club
+0,0 0x0 [] Staff
+0,0 0x0 [] Club Vision
+0,0 0x0 [] Finances
+0,0 0x0 [] Youth Setup
+0,0 0x0 [] NATIONAL TEAM
+0,0 0x0 [] Overview
+0,0 0x0 [] Nation Staff
+0,0 0x0 [] Youth Setup
+0,0 0x0 [] History
+0,0 0x0 [] Skin options
+0,0 0x0 [] Collapse
